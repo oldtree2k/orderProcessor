@@ -11,11 +11,14 @@ namespace orderProcessor
     {
         private const string FileName = @"E:\a.xlsx";
         private const string ExportFileName = @"E:\export.xlsx";
-        private const string Total = "总计";
+        private const string TotalDescription = "总计";
+        private const string OrdersDetailDescription = "订单详情";
+        private const string SequenceNumberDescription = "接龙号";
+        private const string BuyerDescription = "购买人";
+        private const string SumDescription = "总价";
+        private const string PaymentInfoDescription = "付款信息";
+        
 
-        private const int ColumnIndexOffset = 3;
-        private const int BuyerIndex = 1;
-        private const int SequenceNumberIndex = 2;
         // always order by orderNumber because multiple items could have same orderNumber
 
 
@@ -40,27 +43,112 @@ namespace orderProcessor
             var distinctMerchandises = flattenedOrders.GroupBy(order => order.Merchandise).Select( grp => grp.First().Merchandise).ToList();
 
 
-
-
-            Application app = new Application();
-            // creating new WorkBook within Excel application  
-            Workbook workbook = app.Workbooks.Add(Type.Missing);
-            // creating new Excelsheet in workbook  
-            Worksheet worksheet = null;
+            Application application = new Application();
             // see the excel sheet behind the program  
-            app.Visible = false;
+            application.Visible = false;
+            application.AlertBeforeOverwriting = false;
+            // creating new WorkBook within Excel application  
+            Workbook workbook = application.Workbooks.Add(Type.Missing);
+
+            // write detail
+            WriteDetail(application, workbook, distinctMerchandises, flattenedOrders);
+
+            // write dispatch
+            WriteDispatcher(application, workbook, distinctMerchandises, flattenedOrders);
+
+            // save the application  
+            workbook.SaveAs(ExportFileName, Type.Missing, Type.Missing, Type.Missing, Type.Missing, Type.Missing, Microsoft.Office.Interop.Excel.XlSaveAsAccessMode.xlExclusive, Type.Missing, Type.Missing, Type.Missing, Type.Missing);
+            // Exit from the application  
+            application.Quit();
+
+            int a = 0;
+
+        }
+
+        public static void WriteDispatcher(Application application, Workbook workbook, List<String> distinctMerchandises, List<Order> flattenedOrders)
+        {
+            const int BuyerIndex = 1;
+            const int SequenceNumberIndex = 2;
+            const int OrdersDetailIndex = 3;
+            const int SumIndex = 4;
+            const int PaymentMemoIndex = 5;
+            const int MerchandiseDisplayLength = 10;
+
+            Worksheet worksheet = workbook.Sheets.Add();
+            worksheet = workbook.ActiveSheet;
+            // changing the name of active sheet  
+            worksheet.Name = "Dispatcher";
+
+            int rowIndex = 1;
+            worksheet.Cells[rowIndex, BuyerIndex].Value = BuyerDescription;
+            worksheet.Columns[BuyerIndex].EntireColumn.ColumnWidth = 25;
+            worksheet.Cells[rowIndex, SequenceNumberIndex].Value = SequenceNumberDescription;
+            worksheet.Cells[rowIndex, OrdersDetailIndex].Value = OrdersDetailDescription;
+            worksheet.Columns[OrdersDetailIndex].EntireColumn.ColumnWidth = 80;
+            worksheet.Columns[OrdersDetailIndex].EntireColumn.WrapText = true;
+            worksheet.Cells[rowIndex, SumIndex].Value = SumDescription;
+            worksheet.Cells[rowIndex, PaymentMemoIndex].Value = PaymentInfoDescription;
+            worksheet.Columns[PaymentMemoIndex].ColumnWidth = 10;
+
+            var ordersSortedByBuyer = flattenedOrders.OrderBy(order => order.Buyer).ThenBy(order => order.SequenceNumber).ToList();
+            long lastSequenceNumber = 0;
+            string lastBuyer = "";
+            foreach (Order order in ordersSortedByBuyer)
+            {
+                String orderInfo = order.Merchandise.Substring(0, Math.Min(MerchandiseDisplayLength, order.Merchandise.Length)) + ":" + order.Quantity.ToString() + ",";
+                // if we should start a new row
+                if ((order.Buyer != lastBuyer) || (order.SequenceNumber != lastSequenceNumber))
+                {
+                    rowIndex++;
+                    worksheet.Cells[rowIndex, BuyerIndex].Value = order.Buyer;
+                    worksheet.Cells[rowIndex, SequenceNumberIndex].Value = order.SequenceNumber;
+                    worksheet.Cells[rowIndex, OrdersDetailIndex].Value = orderInfo;
+                    worksheet.Cells[rowIndex, OrdersDetailIndex].Style.WrapText = true;
+
+                    worksheet.Cells[rowIndex, SumIndex].Value = order.Amount;
+                    worksheet.Cells[rowIndex, PaymentMemoIndex].Value = "";
+
+                    lastSequenceNumber = order.SequenceNumber;
+                    lastBuyer = order.Buyer;
+                }
+                else
+                {
+                    worksheet.Cells[rowIndex, OrdersDetailIndex].Value += orderInfo;
+                    worksheet.Cells[rowIndex, SumIndex].Value += order.Amount;
+                }
+            }
+
+            rowIndex++;
+            //Add row of total
+            double sum = application.WorksheetFunction.Sum(worksheet.Columns[SumIndex]);
+            worksheet.Cells[rowIndex, BuyerIndex].Value = TotalDescription;
+            worksheet.Cells[rowIndex, SumIndex].Value = sum;
+        }
+
+        public static void WriteDetail(Application application, Workbook workbook, List<String> distinctMerchandises, List<Order> flattenedOrders)
+        {
+            const int ColumnIndexOffset = 5;
+            const int BuyerIndex = 1;
+            const int SequenceNumberIndex = 2;
+            const int OrdersDetailIndex = 3;
+            const int SumIndex = 4;
+            const int MerchandiseDisplayLength = 10;
+
             // get the reference of first sheet. By default its name is Sheet1.  
             // store its reference to worksheet  
-            worksheet = workbook.Sheets["Sheet1"];
+            Worksheet worksheet = workbook.Sheets["Sheet1"];
             worksheet = workbook.ActiveSheet;
             // changing the name of active sheet  
             worksheet.Name = "Merchandise";
 
             int rowIndex = 1;
-            worksheet.Cells[rowIndex, BuyerIndex].Value = "购买人";
+            worksheet.Cells[rowIndex, BuyerIndex].Value = BuyerDescription;
             worksheet.Columns[BuyerIndex].EntireColumn.ColumnWidth = 25;
-            worksheet.Columns[BuyerIndex].ShrinkToFit = true;
-            worksheet.Cells[rowIndex, SequenceNumberIndex].Value = "接龙号";
+            worksheet.Cells[rowIndex, SequenceNumberIndex].Value = SequenceNumberDescription;
+            worksheet.Cells[rowIndex, OrdersDetailIndex].Value = OrdersDetailDescription;
+            worksheet.Columns[OrdersDetailIndex].EntireColumn.ColumnWidth = 80;
+            worksheet.Columns[OrdersDetailIndex].EntireColumn.Style.WrapText = true;
+            worksheet.Cells[rowIndex, SumIndex].Value = SumDescription;
 
             int columnIndex = ColumnIndexOffset;
             //Add first row
@@ -68,7 +156,7 @@ namespace orderProcessor
             {
                 worksheet.Cells[rowIndex, columnIndex].Orientation = XlOrientation.xlVertical;
                 worksheet.Cells[rowIndex, columnIndex].Value = merchandise;
-                worksheet.Columns[columnIndex].Style.HorizontalAlignment = XlHAlign.xlHAlignCenter;
+                worksheet.Columns[columnIndex].EntireColumn.Style.HorizontalAlignment = XlHAlign.xlHAlignCenter;
                 worksheet.Columns[columnIndex].EntireColumn.ColumnWidth = 3;
                 columnIndex++;
             }
@@ -79,69 +167,45 @@ namespace orderProcessor
             string lastBuyer = "";
             foreach (Order order in ordersSortedByBuyer)
             {
+                columnIndex = distinctMerchandises.FindIndex(merchandise => merchandise == order.Merchandise) + ColumnIndexOffset;
+                String orderInfo = order.Merchandise.Substring(0, Math.Min(MerchandiseDisplayLength, order.Merchandise.Length)) + ":" + order.Quantity.ToString() + ",";
+                // start new row
                 if ((order.Buyer != lastBuyer) || (order.SequenceNumber != lastSequenceNumber))
                 {
                     rowIndex++;
                     worksheet.Cells[rowIndex, BuyerIndex].Value = order.Buyer;
                     worksheet.Cells[rowIndex, SequenceNumberIndex].Value = order.SequenceNumber;
+
+                    worksheet.Cells[rowIndex, OrdersDetailIndex].Value = orderInfo;
+                    worksheet.Cells[rowIndex, SumIndex].Value = order.Amount;
+
+                    worksheet.Cells[rowIndex, columnIndex].Value = order.Quantity;
+
                     lastSequenceNumber = order.SequenceNumber;
                     lastBuyer = order.Buyer;
                 }
+                else
+                {
+                    worksheet.Cells[rowIndex, OrdersDetailIndex].Value += orderInfo;
+                    worksheet.Cells[rowIndex, SumIndex].Value += order.Amount;
 
-                columnIndex = distinctMerchandises.FindIndex(merchandise => merchandise == order.Merchandise) + ColumnIndexOffset;
-                worksheet.Cells[rowIndex, columnIndex].Value = order.Quantity;
-                worksheet.Cells[rowIndex, columnIndex].Style.HorizontalAlignment = XlHAlign.xlHAlignCenter;
+                    worksheet.Cells[rowIndex, columnIndex].Value += order.Quantity;
+                }
             }
 
             rowIndex++;
             //Add row of total
             columnIndex = ColumnIndexOffset;
-            worksheet.Cells[rowIndex, BuyerIndex].Value = Total;
+            worksheet.Cells[rowIndex, BuyerIndex].Value = TotalDescription;
             foreach (string merchandise in distinctMerchandises)
             {
-                int sum = (int)app.WorksheetFunction.Sum(worksheet.Columns[columnIndex]);
+                int sum = (int)application.WorksheetFunction.Sum(worksheet.Columns[columnIndex]);
                 worksheet.Cells[rowIndex, columnIndex].Value = sum;
                 columnIndex++;
             }
 
-            // save the application  
-            workbook.SaveAs(ExportFileName, Type.Missing, Type.Missing, Type.Missing, Type.Missing, Type.Missing, Microsoft.Office.Interop.Excel.XlSaveAsAccessMode.xlExclusive, Type.Missing, Type.Missing, Type.Missing, Type.Missing);
-            // Exit from the application  
-            app.Quit();
-
-            /*
-            // If you are a commercial business and have
-            // purchased commercial licenses use the static property
-            // LicenseContext of the ExcelPackage class:
-            ExcelPackage.LicenseContext = LicenseContext.Commercial;
-
-            // If you use EPPlus in a noncommercial context
-            // according to the Polyform Noncommercial license:
-            ExcelPackage.LicenseContext = LicenseContext.NonCommercial;
-            using (ExcelPackage excelPackage = new ExcelPackage())
-            {
-                //Create the WorkSheet
-                ExcelWorksheet worksheet = excelPackage.Workbook.Worksheets.Add("Machandise");
-
-                int rowIndex = 1;
-                worksheet.Cells[rowIndex, 1].Value = "购买人";
-                worksheet.Cells[rowIndex, 2].Value = "接龙号";
-                int columnIndex = 3;
-                //Add some text to cell A1
-                foreach (string merchandise in distinctMerchandises)
-                {
-                    worksheet.Cells[rowIndex, columnIndex].Style.Ali= OfficeOpenXml.Style.ExcelVerticalAlignment.Bottom;
-                    worksheet.Cells[rowIndex, columnIndex].Value = merchandise;
-                    columnIndex++;
-                }
-                
-                //Save your file
-                FileInfo fi = new FileInfo(@"E:\Export.xlsx");
-                excelPackage.SaveAs(fi);
-            }
-            */
-
-            int a = 0;
+            double sumAmount = application.WorksheetFunction.Sum(worksheet.Columns[SumIndex]);
+            worksheet.Cells[rowIndex, SumIndex].Value = sumAmount;
 
         }
     }
