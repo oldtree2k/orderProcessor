@@ -4,6 +4,8 @@ namespace orderProcessor
 {
     public class Order
     {
+        Merchandise merchandise = null;
+
         [ExcelColumn("订单号")] //maps the "Name" property to the "Company Title" column
         public long OrderNumber { get; set; }
 
@@ -14,7 +16,18 @@ namespace orderProcessor
         public string Buyer { get; set; }
 
         [ExcelColumn("商品名称")]
-        public string Merchandise { get; set; }
+        public string MerchandiseName { get; set; }
+
+        public Merchandise Merchandise 
+        {
+            get 
+            { 
+                if (merchandise == null)
+                    this.merchandise = new Merchandise(this.MerchandiseName);
+
+                return this.merchandise;
+            }
+        }
 
         [ExcelColumn("数量")]
         public int Quantity { get; set; }
