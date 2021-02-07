@@ -13,6 +13,7 @@ namespace orderProcessor
         private const int PredefinedPriceOrderSumIndex = 4;
         private const int NeedWeightOrdersDetailIndex = 5;
         private const int NeedWeightOrderSumIndex = 6;
+        private const int OrdersSumIndex = 7;
 
         private const string BuyerDescription = "购买人";
         private const string SequenceNumberDescription = "接龙号";
@@ -22,7 +23,8 @@ namespace orderProcessor
         private const string PredefinedPriceOrdersDescription = "定价商品";
         private const string PredefinedPriceOrdersSumDescription = "定价金额";
         private const string NeedWeightOrdersDescription = "称重商品";
-        private const string NeedWeightSumDescription = "称重金额";
+        private const string NeedWeightOrdersSumDescription = "称重金额";
+        private const string OrdersSumDescription = "总金额";
 
         protected Application application;
         protected Workbook workbook;
@@ -31,7 +33,7 @@ namespace orderProcessor
         protected Worksheet worksheet;
         protected int rowIndex;
         
-        protected const int DataStartRowIndex = 2;
+        protected const int FirstDataRowIndex = 2;
 
         // always order by SequenceNumber because multiple items could have same SequenceNumber
 
@@ -64,12 +66,16 @@ namespace orderProcessor
             worksheet.Cells[rowIndex, SequenceNumberIndex].Value = SequenceNumberDescription;
             
             worksheet.Cells[rowIndex, PredefinedPriceOrdersDetailIndex].Value = PredefinedPriceOrdersDescription;
+            worksheet.Columns[PredefinedPriceOrdersDetailIndex].EntireColumn.Style.HorizontalAlignment = XlHAlign.xlHAlignLeft;
             worksheet.Columns[PredefinedPriceOrdersDetailIndex].EntireColumn.ColumnWidth = 80;
             worksheet.Cells[rowIndex, PredefinedPriceOrderSumIndex].Value = PredefinedPriceOrdersSumDescription;
 
             worksheet.Cells[rowIndex, NeedWeightOrdersDetailIndex].Value = NeedWeightOrdersDescription;
+            worksheet.Columns[NeedWeightOrdersDetailIndex].EntireColumn.Style.HorizontalAlignment = XlHAlign.xlHAlignLeft;
             worksheet.Columns[NeedWeightOrdersDetailIndex].EntireColumn.ColumnWidth = 40;
-            worksheet.Cells[rowIndex, NeedWeightOrderSumIndex].Value = NeedWeightSumDescription;
+            worksheet.Cells[rowIndex, NeedWeightOrderSumIndex].Value = NeedWeightOrdersSumDescription;
+
+            worksheet.Cells[rowIndex, OrdersSumIndex].Value = OrdersSumDescription;
 
             WriteFirstRowExtra();
         }
@@ -77,7 +83,7 @@ namespace orderProcessor
 
         private void WriteOrders()
         {
-            rowIndex = 1;
+            rowIndex = FirstDataRowIndex - 1;
             // add orders
             var ordersSortedByBuyer = flattenedOrders.OrderBy(order => order.Buyer).ThenBy(order => order.SequenceNumber).ToList();
             long lastSequenceNumber = 0;
@@ -89,6 +95,9 @@ namespace orderProcessor
                 if ((order.Buyer != lastBuyer) || (order.SequenceNumber != lastSequenceNumber))
                 {
                     rowIndex++;
+                    // set auto calculation of PredefinedPriceOrderSum + NeedWeightOrderSum = OrdersSum; 
+                    AddTwoColumns(rowIndex, PredefinedPriceOrderSumIndex, NeedWeightOrderSumIndex, OrdersSumIndex);
+
                     worksheet.Cells[rowIndex, BuyerIndex].Value = order.Buyer;
                     worksheet.Cells[rowIndex, SequenceNumberIndex].Value = order.SequenceNumber;
 
@@ -103,6 +112,7 @@ namespace orderProcessor
                         worksheet.Cells[rowIndex, PredefinedPriceOrdersDetailIndex].Value = orderInfo;
                         worksheet.Cells[rowIndex, PredefinedPriceOrderSumIndex].Value = order.Amount;
                     }
+
 
                     lastSequenceNumber = order.SequenceNumber;
                     lastBuyer = order.Buyer;
@@ -128,19 +138,28 @@ namespace orderProcessor
             //Add row of total
             worksheet.Cells[rowIndex, BuyerIndex].Value = TotalDescription;
 
-            worksheet.Cells[rowIndex, PredefinedPriceOrderSumIndex].Formula = "=Sum(" 
-                + worksheet.Cells[DataStartRowIndex, PredefinedPriceOrderSumIndex].Address
-                + ":" + worksheet.Cells[rowIndex-1, PredefinedPriceOrderSumIndex].Address + ")";
-
-            worksheet.Cells[rowIndex, NeedWeightOrderSumIndex].Formula = "=Sum("
-                + worksheet.Cells[DataStartRowIndex, NeedWeightOrderSumIndex].Address
-                + ":" + worksheet.Cells[rowIndex - 1, NeedWeightOrderSumIndex].Address + ")";
+            SetColumnSum(FirstDataRowIndex, rowIndex, PredefinedPriceOrderSumIndex);
+            SetColumnSum(FirstDataRowIndex, rowIndex, NeedWeightOrderSumIndex);
+            SetColumnSum(FirstDataRowIndex, rowIndex, OrdersSumIndex);
 
             WriteLastRowExtra();
 
             worksheet.Columns[PredefinedPriceOrdersDetailIndex].EntireColumn.WrapText = true;
             worksheet.Columns[NeedWeightOrdersDetailIndex].EntireColumn.WrapText = true;
         }
+
+        protected void SetColumnSum(int firstRowIndex, int lastRowIndex, int columnIndex)
+        {
+            worksheet.Cells[lastRowIndex, columnIndex].Formula = "=Sum("
+                + worksheet.Cells[firstRowIndex, columnIndex].Address
+                + ":" + worksheet.Cells[lastRowIndex - 1, columnIndex].Address + ")";
+        }
+
+        protected void AddTwoColumns(int rowIndex, int firstColumnIndex, int secondColumnIndex, int sumColumnIndex)
+        {
+            worksheet.Cells[rowIndex, sumColumnIndex].Formula = "=" + worksheet.Cells[rowIndex, firstColumnIndex].Address + "+" + worksheet.Cells[rowIndex, secondColumnIndex].Address;
+        }
+
 
         protected abstract void WriteFirstRowExtra();
         protected abstract void WriteLastRowExtra();

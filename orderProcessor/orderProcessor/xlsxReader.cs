@@ -4,6 +4,7 @@ using System.Text;
 using System.Linq;
 using System.IO;
 using Microsoft.Office.Interop.Excel;
+using System.Windows.Forms;
 
 namespace orderProcessor
 {
@@ -13,6 +14,7 @@ namespace orderProcessor
 
         public static void process(string fileName)
         {
+            DateTime start = DateTime.Now;
             var file = new LinqToExcel.ExcelQueryFactory(fileName);
             var orders = file.WorksheetRange<Order>("A2", "P50000", "订单数据");
 
@@ -30,7 +32,7 @@ namespace orderProcessor
             var distinctMerchandises = flattenedOrders.GroupBy(order => order.Merchandise.OriginalName).Select( grp => grp.First().Merchandise).ToList();
 
 
-            Application application = new Application();
+            Microsoft.Office.Interop.Excel.Application application = new Microsoft.Office.Interop.Excel.Application();
             // see the excel sheet behind the program  
             application.Visible = false;
             application.AlertBeforeOverwriting = false;
@@ -45,8 +47,11 @@ namespace orderProcessor
 
             // save the application  
             workbook.SaveAs(ExportFileName, Type.Missing, Type.Missing, Type.Missing, Type.Missing, Type.Missing, Microsoft.Office.Interop.Excel.XlSaveAsAccessMode.xlExclusive, Type.Missing, Type.Missing, Type.Missing, Type.Missing);
+
             // Exit from the application  
             application.Quit();
+
+            //MessageBox.Show((DateTime.Now - start).TotalSeconds.ToString());
         }
 
     }

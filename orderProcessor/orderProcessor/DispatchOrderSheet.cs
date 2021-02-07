@@ -7,7 +7,7 @@ namespace orderProcessor
     public class DispatchOrderSheet : OrderSheet
     {
         private const string PaymentInfoDescription = "付款信息";
-        private const int PaymentMemoIndex = 7;
+        private const int PaymentMemoIndex = 8;
 
         public DispatchOrderSheet(Application application, Workbook workbook, List<Merchandise> distinctMerchandises, List<Order> flattenedOrders, string worksheetName) : base(application, workbook, distinctMerchandises, flattenedOrders, worksheetName)
         { }

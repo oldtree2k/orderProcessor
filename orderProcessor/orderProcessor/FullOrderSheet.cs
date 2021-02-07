@@ -6,7 +6,7 @@ namespace orderProcessor
 {
     public class FullOrderSheet : OrderSheet
     {
-        private const int ColumnIndexOffset = 7;
+        private const int ColumnIndexOffset = 8;
 
         public FullOrderSheet(Application application, Workbook workbook, List<Merchandise> distinctMerchandises, List<Order> flattenedOrders, string worksheetName) : base(application, workbook, distinctMerchandises, flattenedOrders, worksheetName)
         { }
@@ -19,7 +19,6 @@ namespace orderProcessor
             {
                 worksheet.Cells[rowIndex, columnIndex].Orientation = XlOrientation.xlVertical;
                 worksheet.Cells[rowIndex, columnIndex].Value = merchandise.OriginalName;
-                worksheet.Columns[columnIndex].EntireColumn.Style.HorizontalAlignment = XlHAlign.xlHAlignCenter;
                 worksheet.Columns[columnIndex].EntireColumn.ColumnWidth = 3;
                 columnIndex++;
             }
@@ -31,9 +30,7 @@ namespace orderProcessor
             foreach (Merchandise merchandise in distinctMerchandises)
             {
                 // current row is last row
-                worksheet.Cells[rowIndex, columnIndex].Formula = "=Sum("
-                    + worksheet.Cells[DataStartRowIndex, columnIndex].Address
-                    + ":" + worksheet.Cells[rowIndex - 1, columnIndex].Address + ")";
+                SetColumnSum(FirstDataRowIndex, rowIndex, columnIndex);
 
                 columnIndex++;
             }
