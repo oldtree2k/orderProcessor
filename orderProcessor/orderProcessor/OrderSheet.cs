@@ -138,9 +138,9 @@ namespace orderProcessor
             //Add row of total
             worksheet.Cells[rowIndex, BuyerIndex].Value = TotalDescription;
 
-            SetColumnSum(FirstDataRowIndex, rowIndex, PredefinedPriceOrderSumIndex);
-            SetColumnSum(FirstDataRowIndex, rowIndex, NeedWeightOrderSumIndex);
-            SetColumnSum(FirstDataRowIndex, rowIndex, OrdersSumIndex);
+            SetColumnSum(FirstDataRowIndex, rowIndex-1, PredefinedPriceOrderSumIndex, rowIndex);
+            SetColumnSum(FirstDataRowIndex, rowIndex-1, NeedWeightOrderSumIndex, rowIndex);
+            SetColumnSum(FirstDataRowIndex, rowIndex-1, OrdersSumIndex, rowIndex);
 
             WriteLastRowExtra();
 
@@ -148,11 +148,11 @@ namespace orderProcessor
             worksheet.Columns[NeedWeightOrdersDetailIndex].EntireColumn.WrapText = true;
         }
 
-        protected void SetColumnSum(int firstRowIndex, int lastRowIndex, int columnIndex)
+        protected void SetColumnSum(int firstRowIndex, int lastRowIndex, int columnIndex, int sumRowIndex)
         {
-            worksheet.Cells[lastRowIndex, columnIndex].Formula = "=Sum("
+            worksheet.Cells[sumRowIndex, columnIndex].Formula = "=Sum("
                 + worksheet.Cells[firstRowIndex, columnIndex].Address
-                + ":" + worksheet.Cells[lastRowIndex - 1, columnIndex].Address + ")";
+                + ":" + worksheet.Cells[lastRowIndex , columnIndex].Address + ")";
         }
 
         protected void AddTwoColumns(int rowIndex, int firstColumnIndex, int secondColumnIndex, int sumColumnIndex)

@@ -30,7 +30,7 @@ namespace orderProcessor
             foreach (Merchandise merchandise in distinctMerchandises)
             {
                 // current row is last row
-                SetColumnSum(FirstDataRowIndex, rowIndex, columnIndex);
+                SetColumnSum(FirstDataRowIndex, rowIndex-1, columnIndex, rowIndex);
 
                 columnIndex++;
             }
