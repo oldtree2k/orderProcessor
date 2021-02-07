@@ -30,8 +30,11 @@ namespace orderProcessor
             int columnIndex = ColumnIndexOffset;
             foreach (Merchandise merchandise in distinctMerchandises)
             {
-                int sum = (int)application.WorksheetFunction.Sum(worksheet.Columns[columnIndex]);
-                worksheet.Cells[rowIndex, columnIndex].Value = sum;
+                // current row is last row
+                worksheet.Cells[rowIndex, columnIndex].Formula = "=Sum("
+                    + worksheet.Cells[DataStartRowIndex, columnIndex].Address
+                    + ":" + worksheet.Cells[rowIndex - 1, columnIndex].Address + ")";
+
                 columnIndex++;
             }
         }
