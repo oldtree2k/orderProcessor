@@ -18,7 +18,7 @@ namespace orderProcessor
         {
             OriginalName = name;
             string temp = name.Substring(0, Math.Min(ShortNameLength, name.Length));
-            ShortName = GetUntilOrOriginal(GetUntilOrOriginal(name, '('), '（');
+            ShortName = GetUntilOrOriginal(GetUntilOrOriginal(temp, '('), '（');
 
             NeedWeight = (name.Contains(NeedWeightDescription));
         }
