@@ -63,19 +63,26 @@ namespace orderProcessor
             rowIndex = 1;
             worksheet.Cells[rowIndex, BuyerIndex].Value = BuyerDescription;
             worksheet.Columns[BuyerIndex].EntireColumn.ColumnWidth = 25;
+            worksheet.Columns[NeedWeightOrdersDetailIndex].EntireColumn.Style.HorizontalAlignment = XlHAlign.xlHAlignLeft;
+
             worksheet.Cells[rowIndex, SequenceNumberIndex].Value = SequenceNumberDescription;
             
             worksheet.Cells[rowIndex, PredefinedPriceOrdersDetailIndex].Value = PredefinedPriceOrdersDescription;
             worksheet.Columns[PredefinedPriceOrdersDetailIndex].EntireColumn.Style.HorizontalAlignment = XlHAlign.xlHAlignLeft;
             worksheet.Columns[PredefinedPriceOrdersDetailIndex].EntireColumn.ColumnWidth = 80;
+
             worksheet.Cells[rowIndex, PredefinedPriceOrderSumIndex].Value = PredefinedPriceOrdersSumDescription;
+            worksheet.Columns[PredefinedPriceOrderSumIndex].EntireColumn.Style.HorizontalAlignment = XlHAlign.xlHAlignGeneral;
 
             worksheet.Cells[rowIndex, NeedWeightOrdersDetailIndex].Value = NeedWeightOrdersDescription;
             worksheet.Columns[NeedWeightOrdersDetailIndex].EntireColumn.Style.HorizontalAlignment = XlHAlign.xlHAlignLeft;
-            worksheet.Columns[NeedWeightOrdersDetailIndex].EntireColumn.ColumnWidth = 40;
+            worksheet.Columns[NeedWeightOrdersDetailIndex].EntireColumn.ColumnWidth = 30;
+            
             worksheet.Cells[rowIndex, NeedWeightOrderSumIndex].Value = NeedWeightOrdersSumDescription;
+            worksheet.Columns[NeedWeightOrderSumIndex].EntireColumn.Style.HorizontalAlignment = XlHAlign.xlHAlignGeneral;
 
             worksheet.Cells[rowIndex, OrdersSumIndex].Value = OrdersSumDescription;
+            worksheet.Columns[OrdersSumIndex].EntireColumn.Style.HorizontalAlignment = XlHAlign.xlHAlignGeneral;
 
             WriteFirstRowExtra();
         }
