@@ -46,7 +46,7 @@ namespace orderProcessor
 
             worksheet = workbook.Sheets.Add();
             worksheet = workbook.ActiveSheet;
-            
+
             // changing the name of active sheet  
             worksheet.Name = worksheetName;
         }
@@ -88,6 +88,7 @@ namespace orderProcessor
             var ordersSortedByBuyer = flattenedOrders.OrderBy(order => order.Buyer).ThenBy(order => order.SequenceNumber).ToList();
             long lastSequenceNumber = 0;
             string lastBuyer = "";
+            bool smokeColor = true;
             foreach (Order order in ordersSortedByBuyer)
             {
                 String orderInfo = order.Merchandise.ShortName + ":" + order.Quantity.ToString() + ", ";
@@ -97,6 +98,10 @@ namespace orderProcessor
                     rowIndex++;
                     // set auto calculation of PredefinedPriceOrderSum + NeedWeightOrderSum = OrdersSum; 
                     AddTwoColumns(rowIndex, PredefinedPriceOrderSumIndex, NeedWeightOrderSumIndex, OrdersSumIndex);
+
+                    if (smokeColor)
+                        worksheet.Rows[rowIndex].EntireRow.Interior.Color = System.Drawing.Color.WhiteSmoke;
+                    smokeColor = !smokeColor;
 
                     worksheet.Cells[rowIndex, BuyerIndex].Value = order.Buyer;
                     worksheet.Cells[rowIndex, SequenceNumberIndex].Value = order.SequenceNumber;
