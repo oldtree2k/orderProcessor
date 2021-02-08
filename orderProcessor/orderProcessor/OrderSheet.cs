@@ -121,7 +121,6 @@ namespace orderProcessor
             var ordersSortedByBuyer = flattenedOrders.OrderBy(order => order.Buyer).ThenBy(order => order.SequenceNumber).ToList();
             long lastSequenceNumber = 0;
             string lastBuyer = "";
-            bool smokeColor = true;
             int lastBuyerSequenceNumberFirstRow = 0;
             foreach (Order order in ordersSortedByBuyer)
             {
@@ -132,8 +131,7 @@ namespace orderProcessor
                     //new buyer and sequence number, we need set sum for last one and merge cells
                     if (lastBuyerSequenceNumberFirstRow != 0)
                     {
-                        MergeSameBuyerSequenceNumber(lastBuyerSequenceNumberFirstRow, sheetRowIndex - 1, smokeColor);
-                        smokeColor = !smokeColor;
+                        MergeSameBuyerSequenceNumber(lastBuyerSequenceNumberFirstRow, sheetRowIndex - 1);
                     }
 
                     worksheet.Cells[sheetRowIndex, BuyerColumnIndex].Value2 = order.Buyer;
@@ -161,10 +159,10 @@ namespace orderProcessor
                 WriteOrdersExtra(order);
             }
             // make sure last buyer is merged correctly.
-            MergeSameBuyerSequenceNumber(lastBuyerSequenceNumberFirstRow, sheetRowIndex, smokeColor);
+            MergeSameBuyerSequenceNumber(lastBuyerSequenceNumberFirstRow, sheetRowIndex);
         }
 
-        private void MergeSameBuyerSequenceNumber(int firstRowIndex, int lastRowIndex, bool smokeColor)
+        private void MergeSameBuyerSequenceNumber(int firstRowIndex, int lastRowIndex)
         {
             MergeRows(firstRowIndex, lastRowIndex, BuyerColumnIndex);
             MergeRows(firstRowIndex, lastRowIndex, SequenceNumberColumnIndex);
@@ -177,10 +175,6 @@ namespace orderProcessor
 
             // set auto calculation of PredefinedPriceOrderSum + NeedWeightOrderSum = OrdersSum; 
             AddTwoColumns(firstRowIndex, PredefinedPriceOrderSumColumnIndex, NeedWeightOrderSumColumnIndex, OrderSumColumnIndex);
-
-            String rows = String.Format("{0}:{1}", firstRowIndex, lastRowIndex);
-            if (smokeColor)
-                worksheet.Rows[rows].EntireRow.Interior.Color = System.Drawing.Color.AliceBlue;
         }
 
 
