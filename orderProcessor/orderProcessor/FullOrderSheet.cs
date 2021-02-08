@@ -18,7 +18,7 @@ namespace orderProcessor
             foreach (Merchandise merchandise in distinctMerchandises)
             {
                 worksheet.Cells[rowIndex, columnIndex].Orientation = XlOrientation.xlVertical;
-                worksheet.Cells[rowIndex, columnIndex].Value = merchandise.OriginalName;
+                worksheet.Cells[rowIndex, columnIndex].Value2 = merchandise.OriginalName;
                 worksheet.Columns[columnIndex].EntireColumn.ColumnWidth = 3;
                 columnIndex++;
             }
@@ -40,7 +40,7 @@ namespace orderProcessor
         {
             int columnIndex = distinctMerchandises.FindIndex(merchandise => merchandise.OriginalName == order.Merchandise.OriginalName) + ColumnIndexOffset;
             // do not need to add existing value because it is impossible to have a data at same column when we have same Buyer and same SequenceNumber
-            worksheet.Cells[rowIndex, columnIndex].Value = order.Quantity;
+            worksheet.Cells[rowIndex, columnIndex].Value2 = order.Quantity;
         }
     }
 }

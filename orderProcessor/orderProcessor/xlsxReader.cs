@@ -10,7 +10,7 @@ namespace orderProcessor
 {
     class XlsxReader
     {
-        private const string ExportFileName = @"E:\export.xlsx";
+        private const string ExportFileName = @"C:\order\export.xlsx";
 
         public static void process(string fileName)
         {
@@ -51,7 +51,7 @@ namespace orderProcessor
             // Exit from the application  
             application.Quit();
 
-            //MessageBox.Show((DateTime.Now - start).TotalSeconds.ToString());
+            MessageBox.Show((DateTime.Now - start).TotalSeconds.ToString());
         }
 
     }

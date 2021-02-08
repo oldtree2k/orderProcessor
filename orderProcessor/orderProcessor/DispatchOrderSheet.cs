@@ -14,7 +14,7 @@ namespace orderProcessor
 
         protected override void WriteFirstRowExtra()
         {
-            worksheet.Cells[rowIndex, PaymentMemoIndex].Value = PaymentInfoDescription;
+            worksheet.Cells[rowIndex, PaymentMemoIndex].Value2 = PaymentInfoDescription;
             worksheet.Columns[PaymentMemoIndex].ColumnWidth = 10;
         }
 
