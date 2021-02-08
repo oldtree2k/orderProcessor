@@ -6,14 +6,14 @@ namespace orderProcessor
 {
     public class FullOrderSheet : OrderSheet
     {
-        private const int ColumnIndexOffset = 13;
+        private const int FirstMerchandiseColumnIndex = 3;
 
         public FullOrderSheet(Application application, Workbook workbook, List<Merchandise> distinctMerchandises, List<Order> flattenedOrders, string worksheetName) : base(application, workbook, distinctMerchandises, flattenedOrders, worksheetName)
         { }
 
         protected override void WriteFirstRowExtra()
         {
-            int columnIndex = ColumnIndexOffset;
+            int columnIndex = FirstMerchandiseColumnIndex;
             //Add merchandises columns
             foreach (Merchandise merchandise in distinctMerchandises)
             {
@@ -26,7 +26,7 @@ namespace orderProcessor
 
         protected override void WriteLastRowExtra()
         {
-            int columnIndex = ColumnIndexOffset;
+            int columnIndex = FirstMerchandiseColumnIndex;
             foreach (Merchandise merchandise in distinctMerchandises)
             {
                 // current row is last row
@@ -36,11 +36,26 @@ namespace orderProcessor
             }
         }
 
-        protected override void WriteOrdersExtra(Order order)
+        protected override void WriteOrdersExtra(List<Order> ordersSortedByBuyer)
         {
-            int columnIndex = distinctMerchandises.FindIndex(merchandise => merchandise.OriginalName == order.Merchandise.OriginalName) + ColumnIndexOffset;
-            // do not need to add existing value because it is impossible to have a data at same column when we have same Buyer and same SequenceNumber
-            worksheet.Cells[sheetRowIndex, columnIndex].Value2 = order.Quantity;
+            long lastSequenceNumber = 0;
+            string lastBuyer = "";
+            foreach (Order order in ordersSortedByBuyer)
+            {
+                // start new row
+                if ((order.Buyer != lastBuyer) || (order.SequenceNumber != lastSequenceNumber))
+                {
+                    sheetRowIndex++;
+                    worksheet.Cells[sheetRowIndex, BuyerColumnIndex].Value2 = order.Buyer;
+                    worksheet.Cells[sheetRowIndex, SequenceNumberColumnIndex].Value2 = order.SequenceNumber;
+
+                    lastSequenceNumber = order.SequenceNumber;
+                    lastBuyer = order.Buyer;
+                }
+                int columnIndex = distinctMerchandises.FindIndex(merchandise => merchandise.OriginalName == order.Merchandise.OriginalName) + FirstMerchandiseColumnIndex;
+                // do not need to add existing value because it is impossible to have a data at same column when we have same Buyer and same SequenceNumber
+                worksheet.Cells[sheetRowIndex, columnIndex].Value2 = order.Quantity;
+            }
         }
     }
 }
