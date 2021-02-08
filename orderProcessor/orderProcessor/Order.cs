@@ -38,6 +38,8 @@ namespace orderProcessor
         public double Amount { get; set; }
 
 
+        [ExcelColumn("订单状态")]
+        public string OrderStatus { get; set; }
 
         [ExcelColumn("下单时间")]
         public string OrderTime { get; set; }
