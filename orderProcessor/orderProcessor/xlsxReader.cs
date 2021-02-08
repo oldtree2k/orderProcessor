@@ -45,13 +45,13 @@ namespace orderProcessor
             // write dispatch
             new DispatchOrderSheet(application, workbook, distinctMerchandises, flattenedOrders, "Dispatch").Create();
 
+            MessageBox.Show((DateTime.Now - start).TotalSeconds.ToString());
+
             // save the application  
             workbook.SaveAs(ExportFileName, Type.Missing, Type.Missing, Type.Missing, Type.Missing, Type.Missing, Microsoft.Office.Interop.Excel.XlSaveAsAccessMode.xlExclusive, Type.Missing, Type.Missing, Type.Missing, Type.Missing);
 
             // Exit from the application  
             application.Quit();
-
-            MessageBox.Show((DateTime.Now - start).TotalSeconds.ToString());
         }
 
     }
