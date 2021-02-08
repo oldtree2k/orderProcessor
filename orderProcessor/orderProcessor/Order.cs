@@ -15,6 +15,8 @@ namespace orderProcessor
         [ExcelColumn("购买人")]
         public string Buyer { get; set; }
 
+
+
         [ExcelColumn("商品名称")]
         public string MerchandiseName { get; set; }
 
@@ -34,6 +36,7 @@ namespace orderProcessor
 
         [ExcelColumn("商品金额")]
         public double Amount { get; set; }
+
 
 
         [ExcelColumn("下单时间")]
@@ -75,8 +78,6 @@ namespace orderProcessor
             thisOrder.PickupPlace = lastOrder.PickupPlace;
             thisOrder.Reciever = lastOrder.Reciever;
             thisOrder.Telephone = lastOrder.Telephone;
-            thisOrder.Buyer = lastOrder.Buyer;
-            thisOrder.Buyer = lastOrder.Buyer;
         }
 
     }
