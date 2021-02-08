@@ -66,7 +66,7 @@ namespace orderProcessor
             // openFileDialog
             // 
             this.openFileDialog.Filter = "xlsx File (*.xlsx) | *.xlsx";
-            this.openFileDialog.InitialDirectory = "C:\\\\";
+            this.openFileDialog.InitialDirectory = "C:\\\\order\\";
             this.openFileDialog.FileOk += new System.ComponentModel.CancelEventHandler(this.openFileDialog_FileOk);
             // 
             // frmMain

@@ -11,6 +11,7 @@ namespace orderProcessor
     class XlsxReader
     {
         private const string ExportFileName = @"C:\order\export.xlsx";
+        private const string OrderCancelled = "申请取消中";
 
         public static void process(string fileName)
         {
@@ -29,8 +30,8 @@ namespace orderProcessor
                        lastOrder = Order.CloneWithoutMerchandiseQuantityAmount(order);
                });
 
+            var processeddOrders = flattenedOrders.FindAll(o => o.OrderStatus != OrderCancelled);
             var distinctMerchandises = flattenedOrders.GroupBy(order => order.Merchandise.OriginalName).Select( grp => grp.First().Merchandise).ToList();
-
 
             Microsoft.Office.Interop.Excel.Application application = new Microsoft.Office.Interop.Excel.Application();
             // see the excel sheet behind the program  
@@ -40,10 +41,10 @@ namespace orderProcessor
             Workbook workbook = application.Workbooks.Add(Type.Missing);
 
             // write detail
-            new FullOrderSheet(application, workbook, distinctMerchandises, flattenedOrders, "Merchandise").Create();
+            new FullOrderSheet(application, workbook, distinctMerchandises, processeddOrders, "Merchandise").Create();
 
             // write dispatch
-            new DispatchOrderSheet(application, workbook, distinctMerchandises, flattenedOrders, "Dispatch").Create();
+            new DispatchOrderSheet(application, workbook, distinctMerchandises, processeddOrders, "Dispatch").Create();
 
             MessageBox.Show((DateTime.Now - start).TotalSeconds.ToString());
 
