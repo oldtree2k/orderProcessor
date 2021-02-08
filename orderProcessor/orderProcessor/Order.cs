@@ -38,6 +38,7 @@ namespace orderProcessor
         public double Amount { get; set; }
 
 
+
         [ExcelColumn("订单状态")]
         public string OrderStatus { get; set; }
 
@@ -73,7 +74,9 @@ namespace orderProcessor
             thisOrder.Buyer = lastOrder.Buyer;
             // do not copy Quantity
             // do not copy Merchandise
+            // do not copy MerchandiseName
             // do not copy Amount
+            thisOrder.OrderStatus = lastOrder.OrderStatus;
             thisOrder.OrderTime = lastOrder.OrderTime;
             thisOrder.UserMemo = lastOrder.UserMemo;
             thisOrder.SellerMemo = lastOrder.SellerMemo;
