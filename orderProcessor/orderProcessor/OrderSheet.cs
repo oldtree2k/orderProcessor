@@ -8,13 +8,15 @@ namespace orderProcessor
     public abstract class OrderSheet
     {
         protected const int BuyerColumnIndex = 1;
-        protected const int SequenceNumberColumnIndex = 2;
+        protected const int ReceiverColumnIndex = 2;
+        protected const int SequenceNumberColumnIndex = 3;
+        protected const int MaxOrderSheetColumnIndex = 3;
 
         private const string BuyerDescription = "购买人";
         private const string SequenceNumberDescription = "接龙号";
+        private const string ReceiverDescription = "收货人";
 
         private const string TotalDescription = "总计";
-
 
         protected Application application;
         protected Workbook workbook;
@@ -52,13 +54,18 @@ namespace orderProcessor
         {
             sheetRowIndex = 1;
             worksheet.Cells[sheetRowIndex, BuyerColumnIndex].Value2 = BuyerDescription;
-            worksheet.Columns[BuyerColumnIndex].EntireColumn.ColumnWidth = 25;
+            worksheet.Columns[BuyerColumnIndex].EntireColumn.ColumnWidth = 20;
             worksheet.Columns[BuyerColumnIndex].EntireColumn.Style.HorizontalAlignment = XlHAlign.xlHAlignLeft;
             worksheet.Columns[BuyerColumnIndex].EntireColumn.Style.VerticalAlignment = XlVAlign.xlVAlignCenter;
 
             worksheet.Cells[sheetRowIndex, SequenceNumberColumnIndex].Value2 = SequenceNumberDescription;
             worksheet.Columns[SequenceNumberColumnIndex].EntireColumn.Style.HorizontalAlignment = XlHAlign.xlHAlignGeneral;
             worksheet.Columns[SequenceNumberColumnIndex].EntireColumn.Style.VerticalAlignment = XlVAlign.xlVAlignCenter;
+
+            worksheet.Cells[sheetRowIndex, ReceiverColumnIndex].Value2 = ReceiverDescription;
+            worksheet.Columns[ReceiverColumnIndex].EntireColumn.ColumnWidth = 12;
+            worksheet.Columns[ReceiverColumnIndex].EntireColumn.Style.HorizontalAlignment = XlHAlign.xlHAlignLeft;
+            worksheet.Columns[ReceiverColumnIndex].EntireColumn.Style.VerticalAlignment = XlVAlign.xlVAlignCenter;
 
             WriteFirstRowExtra();
         }
@@ -68,7 +75,7 @@ namespace orderProcessor
         {
             sheetRowIndex = FirstDataRowIndex - 1;
             // add orders
-            var ordersSortedByBuyer = flattenedOrders.OrderBy(order => order.Buyer).ThenBy(order => order.SequenceNumber).ToList();
+            var ordersSortedByBuyer = flattenedOrders.OrderBy(order => order.Buyer).ThenBy(order => order.Reciever).ThenBy(order => order.SequenceNumber).ToList();
             WriteOrdersExtra(ordersSortedByBuyer);
         }
 
@@ -104,6 +111,14 @@ namespace orderProcessor
         protected void AddTwoColumns(int rowIndex, int firstColumnIndex, int secondColumnIndex, int sumColumnIndex)
         {
             worksheet.Cells[rowIndex, sumColumnIndex].Formula = "=" + worksheet.Cells[rowIndex, firstColumnIndex].Address + "+" + worksheet.Cells[rowIndex, secondColumnIndex].Address;
+        }
+
+        protected bool IsDifferentPerson(Order newOrder, Order lastOrder)
+        {
+            if ((lastOrder == null) || (newOrder == null)) return true;
+
+            return !((newOrder.Buyer == lastOrder.Buyer) && 
+                (lastOrder.Reciever == newOrder.Reciever));
         }
 
         protected abstract void WriteFirstRowExtra();

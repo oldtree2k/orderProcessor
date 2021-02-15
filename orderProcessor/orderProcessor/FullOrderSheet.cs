@@ -6,7 +6,7 @@ namespace orderProcessor
 {
     public class FullOrderSheet : OrderSheet
     {
-        private const int FirstMerchandiseColumnIndex = 3;
+        private const int FirstMerchandiseColumnIndex = MaxOrderSheetColumnIndex + 1;
 
         public FullOrderSheet(Application application, Workbook workbook, List<Merchandise> distinctMerchandises, List<Order> flattenedOrders, string worksheetName) : base(application, workbook, distinctMerchandises, flattenedOrders, worksheetName)
         { }
@@ -38,24 +38,32 @@ namespace orderProcessor
 
         protected override void WriteOrdersExtra(List<Order> ordersSortedByBuyer)
         {
-            long lastSequenceNumber = 0;
-            string lastBuyer = "";
+            Order lastOrder = null;
             foreach (Order order in ordersSortedByBuyer)
             {
                 // start new row
-                if ((order.Buyer != lastBuyer) || (order.SequenceNumber != lastSequenceNumber))
+                if (IsDifferentPerson(order, lastOrder))
                 {
                     sheetRowIndex++;
                     worksheet.Cells[sheetRowIndex, BuyerColumnIndex].Value2 = order.Buyer;
                     worksheet.Cells[sheetRowIndex, SequenceNumberColumnIndex].Value2 = order.SequenceNumber;
+                    worksheet.Cells[sheetRowIndex, ReceiverColumnIndex].Value2 = order.Reciever;
 
-                    lastSequenceNumber = order.SequenceNumber;
-                    lastBuyer = order.Buyer;
+                    lastOrder = Order.CloneWithoutMerchandiseQuantityAmount(order);
                 }
                 int columnIndex = distinctMerchandises.FindIndex(merchandise => merchandise.OriginalName == order.Merchandise.OriginalName) + FirstMerchandiseColumnIndex;
                 // do not need to add existing value because it is impossible to have a data at same column when we have same Buyer and same SequenceNumber
                 worksheet.Cells[sheetRowIndex, columnIndex].Value2 = order.Quantity;
             }
+        }
+
+        protected new bool IsDifferentPerson(Order newOrder, Order lastOrder)
+        {
+            if ((lastOrder == null) || (newOrder == null)) return true;
+
+            return !((newOrder.Buyer == lastOrder.Buyer) &&
+                (lastOrder.Reciever == newOrder.Reciever) &&
+                (lastOrder.SequenceNumber == newOrder.SequenceNumber));
         }
     }
 }

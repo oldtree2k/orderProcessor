@@ -11,7 +11,8 @@ namespace orderProcessor
     class XlsxReader
     {
         private const string ExportFileName = @"C:\order\export.xlsx";
-        private const string OrderCancelled = "申请取消中";
+        private const string OrderBeingCancelled = "申请取消中";
+        private const string OrderCancelled = "订单取消";
 
         public static void process(string fileName)
         {
@@ -30,7 +31,8 @@ namespace orderProcessor
                        lastOrder = Order.CloneWithoutMerchandiseQuantityAmount(order);
                });
 
-            var processeddOrders = flattenedOrders.FindAll(o => o.OrderStatus != OrderCancelled);
+            var cancelledOrders = flattenedOrders.FindAll(o => (o.OrderStatus == OrderBeingCancelled) || (o.OrderStatus == OrderCancelled));
+            var processeddOrders = flattenedOrders.FindAll(o => (o.OrderStatus != OrderBeingCancelled) && (o.OrderStatus != OrderCancelled));
             var distinctMerchandises = flattenedOrders.GroupBy(order => order.Merchandise.OriginalName).Select( grp => grp.First().Merchandise).ToList();
 
             Microsoft.Office.Interop.Excel.Application application = new Microsoft.Office.Interop.Excel.Application();
@@ -40,11 +42,14 @@ namespace orderProcessor
             // creating new WorkBook within Excel application  
             Workbook workbook = application.Workbooks.Add(Type.Missing);
 
-            // write detail
-            new FullOrderSheet(application, workbook, distinctMerchandises, processeddOrders, "Merchandise").Create();
+            // write merchandise total
+            new FullOrderSheet(application, workbook, distinctMerchandises, processeddOrders, "商品汇总").Create();
 
             // write dispatch
-            new DispatchOrderSheet(application, workbook, distinctMerchandises, processeddOrders, "Dispatch").Create();
+            new DispatchOrderSheet(application, workbook, distinctMerchandises, processeddOrders, "派送明细").Create();
+
+            // write cancelled orders
+            new DispatchOrderSheet(application, workbook, distinctMerchandises, cancelledOrders, "取消订单").Create();
 
             MessageBox.Show((DateTime.Now - start).TotalSeconds.ToString());
 

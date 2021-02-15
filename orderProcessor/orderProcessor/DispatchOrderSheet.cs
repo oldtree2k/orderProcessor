@@ -18,17 +18,17 @@ namespace orderProcessor
         private const string OrderSumDescription = "总金额";
         private const string PaymentInfoDescription = "付款信息";
 
-        private const int PredefinedPriceOrderNameColumnIndex = 3;
-        private const int PredefinedPriceOrderQuantityColumnIndex = 4;
-        private const int PredefinedPriceOrderAmountColumnIndex = 5;
-        private const int PredefinedPriceOrderSumColumnIndex = 6;
-        private const int NeedWeightOrderNameColumnIndex = 7;
-        private const int NeedWeightOrderPriceColumnIndex = 8;
-        private const int NeedWeightOrderQuantityColumnIndex = 9;
-        private const int NeedWeightOrderAmountColumnIndex = 10;
-        private const int NeedWeightOrderSumColumnIndex = 11;
-        private const int OrderSumColumnIndex = 12;
-        private const int PaymentMemoColumnIndex = 13;
+        private const int PredefinedPriceOrderNameColumnIndex = MaxOrderSheetColumnIndex + 1;
+        private const int PredefinedPriceOrderQuantityColumnIndex = MaxOrderSheetColumnIndex + 2;
+        private const int PredefinedPriceOrderAmountColumnIndex = MaxOrderSheetColumnIndex + 3;
+        private const int PredefinedPriceOrderSumColumnIndex = MaxOrderSheetColumnIndex + 4;
+        private const int NeedWeightOrderNameColumnIndex = MaxOrderSheetColumnIndex + 5;
+        private const int NeedWeightOrderPriceColumnIndex = MaxOrderSheetColumnIndex + 6;
+        private const int NeedWeightOrderQuantityColumnIndex = MaxOrderSheetColumnIndex + 7;
+        private const int NeedWeightOrderAmountColumnIndex = MaxOrderSheetColumnIndex + 8;
+        private const int NeedWeightOrderSumColumnIndex = MaxOrderSheetColumnIndex + 9;
+        private const int OrderSumColumnIndex = MaxOrderSheetColumnIndex + 10;
+        private const int PaymentMemoColumnIndex = MaxOrderSheetColumnIndex + 11;
 
         public DispatchOrderSheet(Application application, Workbook workbook, List<Merchandise> distinctMerchandises, List<Order> flattenedOrders, string worksheetName) : base(application, workbook, distinctMerchandises, flattenedOrders, worksheetName)
         { }
@@ -86,28 +86,29 @@ namespace orderProcessor
 
         protected override void WriteOrdersExtra(List<Order> ordersSortedByBuyer)
         {
-            long lastSequenceNumber = 0;
-            string lastBuyer = "";
-            int lastBuyerSequenceNumberFirstRow = 0;
+
+            Order lastOrder = null;
+            int lastPersonFirstRowIndex = 0;
             foreach (Order order in ordersSortedByBuyer)
             {
                 sheetRowIndex++;
                 // start new row
-                if ((order.Buyer != lastBuyer) || (order.SequenceNumber != lastSequenceNumber))
+                if (IsDifferentPerson(order, lastOrder))
                 {
                     //new buyer and sequence number, we need set sum and merge cells for last one
-                    if (lastBuyerSequenceNumberFirstRow != 0)
+                    if (lastPersonFirstRowIndex != 0)
                     {
-                        MergeSameBuyerSequenceNumber(lastBuyerSequenceNumberFirstRow, sheetRowIndex - 1);
+                        MergSamePerson(lastPersonFirstRowIndex, sheetRowIndex - 1);
                     }
 
                     worksheet.Cells[sheetRowIndex, BuyerColumnIndex].Value2 = order.Buyer;
-                    worksheet.Cells[sheetRowIndex, SequenceNumberColumnIndex].Value2 = order.SequenceNumber;
+                    worksheet.Cells[sheetRowIndex, ReceiverColumnIndex].Value2 = order.Reciever;
 
-                    lastSequenceNumber = order.SequenceNumber;
-                    lastBuyer = order.Buyer;
-                    lastBuyerSequenceNumberFirstRow = sheetRowIndex;
+                    lastOrder = Order.CloneWithoutMerchandiseQuantityAmount(order);
+                    lastPersonFirstRowIndex = sheetRowIndex;
                 }
+
+                worksheet.Cells[sheetRowIndex, SequenceNumberColumnIndex].Value2 = order.SequenceNumber;
 
                 // if we need to weight the merchandise, we don't put amount
                 if (order.Merchandise.NeedWeight)
@@ -124,14 +125,14 @@ namespace orderProcessor
                 }
             }
             // make sure last buyer is merged correctly.
-            MergeSameBuyerSequenceNumber(lastBuyerSequenceNumberFirstRow, sheetRowIndex);
+            MergSamePerson(lastPersonFirstRowIndex, sheetRowIndex);
 
         }
 
-        private void MergeSameBuyerSequenceNumber(int firstRowIndex, int lastRowIndex)
+        private void MergSamePerson(int firstRowIndex, int lastRowIndex)
         {
             MergeRows(firstRowIndex, lastRowIndex, BuyerColumnIndex);
-            MergeRows(firstRowIndex, lastRowIndex, SequenceNumberColumnIndex);
+            MergeRows(firstRowIndex, lastRowIndex, ReceiverColumnIndex);
             MergeRows(firstRowIndex, lastRowIndex, PredefinedPriceOrderSumColumnIndex);
             MergeRows(firstRowIndex, lastRowIndex, NeedWeightOrderSumColumnIndex);
             MergeRows(firstRowIndex, lastRowIndex, OrderSumColumnIndex);
