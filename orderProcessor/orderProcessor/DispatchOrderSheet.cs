@@ -125,13 +125,12 @@ namespace orderProcessor
                     processedOrders.Add(samePersonOrder.SequenceNumber);
                 }
 
-                if (firstRowIndexForThisPerson != lastRowIndexForThisPerson)
-                    MergSamePerson(firstRowIndexForThisPerson, lastRowIndexForThisPerson);
+                 MergSamePersonAndSetSum(firstRowIndexForThisPerson, lastRowIndexForThisPerson);
             }
 
         }
 
-        private void MergSamePerson(int firstRowIndex, int lastRowIndex)
+        private void MergSamePersonAndSetSum(int firstRowIndex, int lastRowIndex)
         {
             MergeRows(firstRowIndex, lastRowIndex, BuyerColumnIndex);
             MergeRows(firstRowIndex, lastRowIndex, ReceiverColumnIndex);
