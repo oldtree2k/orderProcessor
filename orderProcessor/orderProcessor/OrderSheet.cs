@@ -113,14 +113,7 @@ namespace orderProcessor
             worksheet.Cells[rowIndex, sumColumnIndex].Formula = "=" + worksheet.Cells[rowIndex, firstColumnIndex].Address + "+" + worksheet.Cells[rowIndex, secondColumnIndex].Address;
         }
 
-        protected bool IsDifferentPerson(Order newOrder, Order lastOrder)
-        {
-            if ((lastOrder == null) || (newOrder == null)) return true;
-
-            return !((newOrder.Buyer == lastOrder.Buyer) && 
-                (lastOrder.Reciever == newOrder.Reciever));
-        }
-
+        protected abstract bool IsDifferentPerson(Order newOrder, Order lastOrder);
         protected abstract void WriteFirstRowExtra();
         protected abstract void WriteLastRowExtra();
         protected abstract void WriteOrdersExtra(List<Order> ordersSortedByBuyer);

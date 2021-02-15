@@ -57,7 +57,7 @@ namespace orderProcessor
             }
         }
 
-        protected new bool IsDifferentPerson(Order newOrder, Order lastOrder)
+        protected override bool IsDifferentPerson(Order newOrder, Order lastOrder)
         {
             if ((lastOrder == null) || (newOrder == null)) return true;
 

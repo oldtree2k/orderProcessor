@@ -145,5 +145,12 @@ namespace orderProcessor
             AddTwoColumns(firstRowIndex, PredefinedPriceOrderSumColumnIndex, NeedWeightOrderSumColumnIndex, OrderSumColumnIndex);
         }
 
+        protected override bool IsDifferentPerson(Order newOrder, Order lastOrder)
+        {
+            if ((lastOrder == null) || (newOrder == null)) return true;
+
+            return !((newOrder.Buyer == lastOrder.Buyer) &&
+                (lastOrder.Reciever == newOrder.Reciever));
+        }
     }
 }
