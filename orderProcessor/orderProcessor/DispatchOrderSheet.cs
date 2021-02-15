@@ -14,6 +14,7 @@ namespace orderProcessor
         private const string NeedWeightOrderNameDescription = "称重商品";
         private const string NeedWeightOrderPriceDescription = "称重单价";
         private const string NeedWeightOrderQuantityDescription = "称重数量";
+        private const string NeedWeightOrderWeightDescription = "称重重量";
         private const string NeedWeightOrderAmountDescription = "称重金额";
         private const string NeedWeightOrderSumDescription = "称重合计";
         private const string OrderSumDescription = "总金额";
@@ -26,10 +27,11 @@ namespace orderProcessor
         private const int NeedWeightOrderNameColumnIndex = MaxOrderSheetColumnIndex + 5;
         private const int NeedWeightOrderPriceColumnIndex = MaxOrderSheetColumnIndex + 6;
         private const int NeedWeightOrderQuantityColumnIndex = MaxOrderSheetColumnIndex + 7;
-        private const int NeedWeightOrderAmountColumnIndex = MaxOrderSheetColumnIndex + 8;
-        private const int NeedWeightOrderSumColumnIndex = MaxOrderSheetColumnIndex + 9;
-        private const int OrderSumColumnIndex = MaxOrderSheetColumnIndex + 10;
-        private const int PaymentMemoColumnIndex = MaxOrderSheetColumnIndex + 11;
+        private const int NeedWeightOrderWeightColumnIndex = MaxOrderSheetColumnIndex + 8;
+        private const int NeedWeightOrderAmountColumnIndex = MaxOrderSheetColumnIndex + 9;
+        private const int NeedWeightOrderSumColumnIndex = MaxOrderSheetColumnIndex + 10;
+        private const int OrderSumColumnIndex = MaxOrderSheetColumnIndex + 11;
+        private const int PaymentMemoColumnIndex = MaxOrderSheetColumnIndex + 12;
 
         public DispatchOrderSheet(Application application, Workbook workbook, List<Merchandise> distinctMerchandises, List<Order> flattenedOrders, string worksheetName) : base(application, workbook, distinctMerchandises, flattenedOrders, worksheetName)
         { }
@@ -60,6 +62,10 @@ namespace orderProcessor
             worksheet.Cells[sheetRowIndex, NeedWeightOrderQuantityColumnIndex].Value2 = NeedWeightOrderQuantityDescription;
             worksheet.Columns[NeedWeightOrderQuantityColumnIndex].EntireColumn.Style.HorizontalAlignment = XlHAlign.xlHAlignGeneral;
 
+            worksheet.Cells[sheetRowIndex, NeedWeightOrderWeightColumnIndex].Value2 = NeedWeightOrderWeightDescription;
+            worksheet.Columns[NeedWeightOrderWeightColumnIndex].EntireColumn.Style.HorizontalAlignment = XlHAlign.xlHAlignGeneral;
+
+
             worksheet.Cells[sheetRowIndex, NeedWeightOrderAmountColumnIndex].Value2 = NeedWeightOrderAmountDescription;
             worksheet.Columns[NeedWeightOrderAmountColumnIndex].EntireColumn.Style.HorizontalAlignment = XlHAlign.xlHAlignGeneral;
 
@@ -88,6 +94,7 @@ namespace orderProcessor
         protected override void WriteOrdersExtra(List<Order> sortedOrders)
         {
             HashSet<long> processedOrders = new HashSet<long>();
+            bool greyRow = true;
             foreach (Order order in sortedOrders)
             {
                 if (processedOrders.Contains(order.SequenceNumber))
@@ -114,6 +121,11 @@ namespace orderProcessor
                         worksheet.Cells[sheetRowIndex, NeedWeightOrderNameColumnIndex].Value2 = samePersonOrder.Merchandise.ShortName;
                         worksheet.Cells[sheetRowIndex, NeedWeightOrderQuantityColumnIndex].Value2 = samePersonOrder.Quantity;
                         worksheet.Cells[sheetRowIndex, NeedWeightOrderPriceColumnIndex].Value2 = samePersonOrder.Amount / samePersonOrder.Quantity;
+
+                        // for need weight order, amount = price * weight
+                        worksheet.Cells[sheetRowIndex, NeedWeightOrderAmountColumnIndex].Formula = "="
+                           + worksheet.Cells[sheetRowIndex, NeedWeightOrderPriceColumnIndex].Address
+                           + "*" + worksheet.Cells[sheetRowIndex, NeedWeightOrderWeightColumnIndex].Address;
                     }
                     else
                     {
@@ -123,21 +135,27 @@ namespace orderProcessor
                     }
 
                     processedOrders.Add(samePersonOrder.SequenceNumber);
+                    if (greyRow)
+                        worksheet.Rows[sheetRowIndex].EntireRow.Interior.Color = System.Drawing.Color.LightGray;
                 }
 
-                 MergSamePersonAndSetSum(firstRowIndexForThisPerson, lastRowIndexForThisPerson);
+                greyRow = !greyRow;
+                MergSamePersonAndSetSum(firstRowIndexForThisPerson, lastRowIndexForThisPerson);
             }
 
         }
 
         private void MergSamePersonAndSetSum(int firstRowIndex, int lastRowIndex)
         {
-            MergeRows(firstRowIndex, lastRowIndex, BuyerColumnIndex);
-            MergeRows(firstRowIndex, lastRowIndex, ReceiverColumnIndex);
-            MergeRows(firstRowIndex, lastRowIndex, PredefinedPriceOrderSumColumnIndex);
-            MergeRows(firstRowIndex, lastRowIndex, NeedWeightOrderSumColumnIndex);
-            MergeRows(firstRowIndex, lastRowIndex, OrderSumColumnIndex);
-            MergeRows(firstRowIndex, lastRowIndex, PaymentMemoColumnIndex);
+            if (firstRowIndex != lastRowIndex)
+            {
+                MergeRows(firstRowIndex, lastRowIndex, BuyerColumnIndex);
+                MergeRows(firstRowIndex, lastRowIndex, ReceiverColumnIndex);
+                MergeRows(firstRowIndex, lastRowIndex, PredefinedPriceOrderSumColumnIndex);
+                MergeRows(firstRowIndex, lastRowIndex, NeedWeightOrderSumColumnIndex);
+                MergeRows(firstRowIndex, lastRowIndex, OrderSumColumnIndex);
+                MergeRows(firstRowIndex, lastRowIndex, PaymentMemoColumnIndex);
+            }
 
             SetColumnSum(firstRowIndex, lastRowIndex, PredefinedPriceOrderAmountColumnIndex, firstRowIndex, PredefinedPriceOrderSumColumnIndex);
             SetColumnSum(firstRowIndex, lastRowIndex, NeedWeightOrderAmountColumnIndex, firstRowIndex, NeedWeightOrderSumColumnIndex);
