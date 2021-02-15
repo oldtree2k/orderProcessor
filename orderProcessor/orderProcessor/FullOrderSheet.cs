@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Linq;
 using Microsoft.Office.Interop.Excel;
 
 namespace orderProcessor
@@ -64,6 +65,11 @@ namespace orderProcessor
             return !((newOrder.Buyer == lastOrder.Buyer) &&
                 (lastOrder.Reciever == newOrder.Reciever) &&
                 (lastOrder.SequenceNumber == newOrder.SequenceNumber));
+        }
+
+        protected override List<Order> SortOrders(List<Order> unsortedOrders)
+        {
+            return unsortedOrders.OrderBy(order => order.Buyer).ThenBy(order => order.Reciever).ThenBy(order => order.SequenceNumber).ToList();
         }
     }
 }

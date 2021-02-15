@@ -60,7 +60,6 @@ namespace orderProcessor
 
             worksheet.Cells[sheetRowIndex, SequenceNumberColumnIndex].Value2 = SequenceNumberDescription;
             worksheet.Columns[SequenceNumberColumnIndex].EntireColumn.Style.HorizontalAlignment = XlHAlign.xlHAlignGeneral;
-            worksheet.Columns[SequenceNumberColumnIndex].EntireColumn.Style.VerticalAlignment = XlVAlign.xlVAlignCenter;
 
             worksheet.Cells[sheetRowIndex, ReceiverColumnIndex].Value2 = ReceiverDescription;
             worksheet.Columns[ReceiverColumnIndex].EntireColumn.ColumnWidth = 12;
@@ -75,8 +74,8 @@ namespace orderProcessor
         {
             sheetRowIndex = FirstDataRowIndex - 1;
             // add orders
-            var ordersSortedByBuyer = flattenedOrders.OrderBy(order => order.Buyer).ThenBy(order => order.Reciever).ThenBy(order => order.SequenceNumber).ToList();
-            WriteOrdersExtra(ordersSortedByBuyer);
+            var sortedOrders = SortOrders(flattenedOrders);
+            WriteOrdersExtra(sortedOrders);
         }
 
         private void WriteLastRow()
@@ -113,6 +112,7 @@ namespace orderProcessor
             worksheet.Cells[rowIndex, sumColumnIndex].Formula = "=" + worksheet.Cells[rowIndex, firstColumnIndex].Address + "+" + worksheet.Cells[rowIndex, secondColumnIndex].Address;
         }
 
+        protected abstract List<Order> SortOrders(List<Order> unsortedOrders);
         protected abstract bool IsDifferentPerson(Order newOrder, Order lastOrder);
         protected abstract void WriteFirstRowExtra();
         protected abstract void WriteLastRowExtra();
