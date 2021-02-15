@@ -85,48 +85,49 @@ namespace orderProcessor
             worksheet.Columns[NeedWeightOrderNameColumnIndex].EntireColumn.WrapText = true;
         }
 
-        protected override void WriteOrdersExtra(List<Order> ordersSortedByBuyer)
+        protected override void WriteOrdersExtra(List<Order> sortedOrders)
         {
-
-            Order lastOrder = null;
-            int lastPersonFirstRowIndex = 0;
-            foreach (Order order in ordersSortedByBuyer)
+            HashSet<long> processedOrders = new HashSet<long>();
+            foreach (Order order in sortedOrders)
             {
-                sheetRowIndex++;
-                // start new row
-                if (IsDifferentPerson(order, lastOrder))
+                if (processedOrders.Contains(order.SequenceNumber))
+                    continue;
+
+                int firstRowIndexForThisPerson = sheetRowIndex + 1;
+                List<Order> samePersonOrders = sortedOrders.FindAll(o => (o.Buyer == order.Buyer) && (o.Reciever == order.Reciever)).OrderBy(o => order.SequenceNumber).ToList();
+                int lastRowIndexForThisPerson = sheetRowIndex + samePersonOrders.Count;
+                foreach (Order samePersonOrder in samePersonOrders)
                 {
-                    //new buyer and sequence number, we need set sum and merge cells for last one
-                    if (lastPersonFirstRowIndex != 0)
+                    sheetRowIndex++;
+                    // only set Buyer and Reciever for first row for same person
+                    if ( sheetRowIndex == firstRowIndexForThisPerson)
                     {
-                        MergSamePerson(lastPersonFirstRowIndex, sheetRowIndex - 1);
+                        worksheet.Cells[sheetRowIndex, BuyerColumnIndex].Value2 = samePersonOrder.Buyer;
+                        worksheet.Cells[sheetRowIndex, ReceiverColumnIndex].Value2 = samePersonOrder.Reciever;
                     }
 
-                    worksheet.Cells[sheetRowIndex, BuyerColumnIndex].Value2 = order.Buyer;
-                    worksheet.Cells[sheetRowIndex, ReceiverColumnIndex].Value2 = order.Reciever;
+                    worksheet.Cells[sheetRowIndex, SequenceNumberColumnIndex].Value2 = samePersonOrder.SequenceNumber;
 
-                    lastOrder = Order.CloneWithoutMerchandiseQuantityAmount(order);
-                    lastPersonFirstRowIndex = sheetRowIndex;
+                    // if we need to weight the merchandise, we don't put amount
+                    if (samePersonOrder.Merchandise.NeedWeight)
+                    {
+                        worksheet.Cells[sheetRowIndex, NeedWeightOrderNameColumnIndex].Value2 = samePersonOrder.Merchandise.ShortName;
+                        worksheet.Cells[sheetRowIndex, NeedWeightOrderQuantityColumnIndex].Value2 = samePersonOrder.Quantity;
+                        worksheet.Cells[sheetRowIndex, NeedWeightOrderPriceColumnIndex].Value2 = samePersonOrder.Amount / samePersonOrder.Quantity;
+                    }
+                    else
+                    {
+                        worksheet.Cells[sheetRowIndex, PredefinedPriceOrderNameColumnIndex].Value2 = samePersonOrder.Merchandise.ShortName;
+                        worksheet.Cells[sheetRowIndex, PredefinedPriceOrderQuantityColumnIndex].Value2 = samePersonOrder.Quantity;
+                        worksheet.Cells[sheetRowIndex, PredefinedPriceOrderAmountColumnIndex].Value2 = samePersonOrder.Amount;
+                    }
+
+                    processedOrders.Add(samePersonOrder.SequenceNumber);
                 }
 
-                worksheet.Cells[sheetRowIndex, SequenceNumberColumnIndex].Value2 = order.SequenceNumber;
-
-                // if we need to weight the merchandise, we don't put amount
-                if (order.Merchandise.NeedWeight)
-                {
-                    worksheet.Cells[sheetRowIndex, NeedWeightOrderNameColumnIndex].Value2 = order.Merchandise.ShortName;
-                    worksheet.Cells[sheetRowIndex, NeedWeightOrderQuantityColumnIndex].Value2 = order.Quantity;
-                    worksheet.Cells[sheetRowIndex, NeedWeightOrderPriceColumnIndex].Value2 = order.Amount / order.Quantity;
-                }
-                else
-                {
-                    worksheet.Cells[sheetRowIndex, PredefinedPriceOrderNameColumnIndex].Value2 = order.Merchandise.ShortName;
-                    worksheet.Cells[sheetRowIndex, PredefinedPriceOrderQuantityColumnIndex].Value2 = order.Quantity;
-                    worksheet.Cells[sheetRowIndex, PredefinedPriceOrderAmountColumnIndex].Value2 = order.Amount;
-                }
+                if (firstRowIndexForThisPerson != lastRowIndexForThisPerson)
+                    MergSamePerson(firstRowIndexForThisPerson, lastRowIndexForThisPerson);
             }
-            // make sure last buyer is merged correctly.
-            MergSamePerson(lastPersonFirstRowIndex, sheetRowIndex);
 
         }
 
@@ -146,17 +147,9 @@ namespace orderProcessor
             AddTwoColumns(firstRowIndex, PredefinedPriceOrderSumColumnIndex, NeedWeightOrderSumColumnIndex, OrderSumColumnIndex);
         }
 
-        protected override bool IsDifferentPerson(Order newOrder, Order lastOrder)
-        {
-            if ((lastOrder == null) || (newOrder == null)) return true;
-
-            return !((newOrder.Buyer == lastOrder.Buyer) &&
-                (lastOrder.Reciever == newOrder.Reciever));
-        }
-
         protected override List<Order> SortOrders(List<Order> unsortedOrders)
         {
-            return unsortedOrders.OrderBy(order => order.Buyer).ThenBy(order => order.Reciever).ThenBy(order => order.SequenceNumber).ToList();
+            return unsortedOrders.OrderBy(order => order.SequenceNumber).ToList();
         }
     }
 }

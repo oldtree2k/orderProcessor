@@ -37,10 +37,10 @@ namespace orderProcessor
             }
         }
 
-        protected override void WriteOrdersExtra(List<Order> ordersSortedByBuyer)
+        protected override void WriteOrdersExtra(List<Order> sortedOrders)
         {
             Order lastOrder = null;
-            foreach (Order order in ordersSortedByBuyer)
+            foreach (Order order in sortedOrders)
             {
                 // start new row
                 if (IsDifferentPerson(order, lastOrder))
@@ -58,18 +58,16 @@ namespace orderProcessor
             }
         }
 
-        protected override bool IsDifferentPerson(Order newOrder, Order lastOrder)
+        protected bool IsDifferentPerson(Order newOrder, Order lastOrder)
         {
             if ((lastOrder == null) || (newOrder == null)) return true;
 
-            return !((newOrder.Buyer == lastOrder.Buyer) &&
-                (lastOrder.Reciever == newOrder.Reciever) &&
-                (lastOrder.SequenceNumber == newOrder.SequenceNumber));
+            return !(lastOrder.SequenceNumber == newOrder.SequenceNumber);
         }
 
         protected override List<Order> SortOrders(List<Order> unsortedOrders)
         {
-            return unsortedOrders.OrderBy(order => order.Buyer).ThenBy(order => order.Reciever).ThenBy(order => order.SequenceNumber).ToList();
+            return unsortedOrders.OrderBy(order => order.SequenceNumber).ToList();
         }
     }
 }
