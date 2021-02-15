@@ -64,6 +64,7 @@ namespace orderProcessor
 
             worksheet.Cells[sheetRowIndex, NeedWeightOrderWeightColumnIndex].Value2 = NeedWeightOrderWeightDescription;
             worksheet.Columns[NeedWeightOrderWeightColumnIndex].EntireColumn.Style.HorizontalAlignment = XlHAlign.xlHAlignGeneral;
+            //worksheet.Cells[sheetRowIndex, NeedWeightOrderWeightColumnIndex].Locked = true;  // the sheet has to be protected. 
 
             worksheet.Cells[sheetRowIndex, NeedWeightOrderAmountColumnIndex].Value2 = NeedWeightOrderAmountDescription;
             worksheet.Columns[NeedWeightOrderAmountColumnIndex].EntireColumn.Style.HorizontalAlignment = XlHAlign.xlHAlignGeneral;
