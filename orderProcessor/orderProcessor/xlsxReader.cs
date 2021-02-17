@@ -13,6 +13,7 @@ namespace orderProcessor
         private const string ExportFileName = @"C:\order\export.xlsx";
         private const string OrderBeingCancelled = "申请取消中";
         private const string OrderCancelled = "订单取消";
+        private const string OrderFinished = "订单完成";
 
         public static void process(string fileName)
         {
@@ -32,7 +33,8 @@ namespace orderProcessor
                });
 
             var cancelledOrders = flattenedOrders.FindAll(o => (o.OrderStatus == OrderBeingCancelled) || (o.OrderStatus == OrderCancelled));
-            var processeddOrders = flattenedOrders.FindAll(o => (o.OrderStatus != OrderBeingCancelled) && (o.OrderStatus != OrderCancelled));
+            var finishedOrders = flattenedOrders.FindAll(o => (o.OrderStatus == OrderFinished));
+            var processeddOrders = flattenedOrders.FindAll(o => (o.OrderStatus != OrderBeingCancelled) && (o.OrderStatus != OrderCancelled) && (o.OrderStatus != OrderFinished));
             var distinctMerchandises = flattenedOrders.GroupBy(order => order.Merchandise.OriginalName).Select( grp => grp.First().Merchandise).ToList();
 
             Microsoft.Office.Interop.Excel.Application application = new Microsoft.Office.Interop.Excel.Application();
@@ -50,6 +52,9 @@ namespace orderProcessor
 
             // write cancelled orders
             new DispatchOrderSheet(application, workbook, distinctMerchandises, cancelledOrders, "取消订单").Create();
+
+            // write cancelled orders
+            new DispatchOrderSheet(application, workbook, distinctMerchandises, finishedOrders, "完成订单").Create();
 
             MessageBox.Show((DateTime.Now - start).TotalSeconds.ToString());
 

@@ -101,7 +101,7 @@ namespace orderProcessor
                     continue;
 
                 int firstRowIndexForThisPerson = sheetRowIndex + 1;
-                List<Order> samePersonOrders = sortedOrders.FindAll(o => (o.Buyer == order.Buyer) && (o.Reciever == order.Reciever)).OrderBy(o => order.SequenceNumber).ToList();
+                List<Order> samePersonOrders = sortedOrders.FindAll(o => CompareTrimCaseInsensitive(o.Buyer, order.Buyer) && CompareTrimCaseInsensitive(o.Reciever, order.Reciever)).OrderBy(o => order.SequenceNumber).ToList();
                 int lastRowIndexForThisPerson = sheetRowIndex + samePersonOrders.Count;
                 foreach (Order samePersonOrder in samePersonOrders)
                 {
@@ -161,6 +161,11 @@ namespace orderProcessor
 
             // set auto calculation of PredefinedPriceOrderSum + NeedWeightOrderSum = OrdersSum; 
             AddTwoColumns(firstRowIndex, PredefinedPriceOrderSumColumnIndex, NeedWeightOrderSumColumnIndex, OrderSumColumnIndex);
+        }
+
+        private bool CompareTrimCaseInsensitive(string first, string second)
+        {
+            return first.ToUpper().Trim() == second.ToUpper().Trim();
         }
 
         protected override List<Order> SortOrders(List<Order> unsortedOrders)
