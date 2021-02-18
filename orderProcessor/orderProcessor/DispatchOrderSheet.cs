@@ -42,7 +42,7 @@ namespace orderProcessor
         {
             worksheet.Cells[sheetRowIndex, PredefinedPriceOrderNameColumnIndex].Value2 = PredefinedPriceOrderNameDescription;
             worksheet.Columns[PredefinedPriceOrderNameColumnIndex].EntireColumn.Style.HorizontalAlignment = XlHAlign.xlHAlignLeft;
-            worksheet.Columns[PredefinedPriceOrderNameColumnIndex].EntireColumn.ColumnWidth = 25;
+            worksheet.Columns[PredefinedPriceOrderNameColumnIndex].EntireColumn.ColumnWidth = 22;
 
             worksheet.Cells[sheetRowIndex, PredefinedPriceOrderQuantityColumnIndex].Value2 = PredefinedPriceOrderQuantityDescription;
             worksheet.Columns[PredefinedPriceOrderQuantityColumnIndex].EntireColumn.Style.HorizontalAlignment = XlHAlign.xlHAlignGeneral;
@@ -56,7 +56,7 @@ namespace orderProcessor
 
             worksheet.Cells[sheetRowIndex, NeedWeightOrderNameColumnIndex].Value2 = NeedWeightOrderNameDescription;
             worksheet.Columns[NeedWeightOrderNameColumnIndex].EntireColumn.Style.HorizontalAlignment = XlHAlign.xlHAlignLeft;
-            worksheet.Columns[NeedWeightOrderNameColumnIndex].EntireColumn.ColumnWidth = 25;
+            worksheet.Columns[NeedWeightOrderNameColumnIndex].EntireColumn.ColumnWidth = 22;
 
             worksheet.Cells[sheetRowIndex, NeedWeightOrderPriceColumnIndex].Value2 = NeedWeightOrderPriceDescription;
             worksheet.Columns[NeedWeightOrderPriceColumnIndex].EntireColumn.Style.HorizontalAlignment = XlHAlign.xlHAlignGeneral;
