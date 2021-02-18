@@ -5,11 +5,11 @@ using Microsoft.Office.Interop.Excel;
 
 namespace orderProcessor
 {
-    public class FullOrderSheet : OrderSheet
+    public class MerchandiseOrderSheet : OrderSheet
     {
         private const int FirstMerchandiseColumnIndex = MaxOrderSheetColumnIndex + 1;
 
-        public FullOrderSheet(Application application, Workbook workbook, List<Merchandise> distinctMerchandises, List<Order> flattenedOrders, string worksheetName) : base(application, workbook, distinctMerchandises, flattenedOrders, worksheetName)
+        public MerchandiseOrderSheet(Application application, Workbook workbook, List<Merchandise> distinctMerchandises, List<Order> flattenedOrders, string worksheetName) : base(application, workbook, distinctMerchandises, flattenedOrders, worksheetName)
         { }
 
         protected override void WriteFirstRowExtra()

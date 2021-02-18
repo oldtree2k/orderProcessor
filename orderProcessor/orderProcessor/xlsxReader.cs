@@ -45,7 +45,7 @@ namespace orderProcessor
             Workbook workbook = application.Workbooks.Add(Type.Missing);
 
             // write merchandise total
-            new FullOrderSheet(application, workbook, distinctMerchandises, processeddOrders, "商品汇总").Create();
+            new MerchandiseOrderSheet(application, workbook, distinctMerchandises, processeddOrders, "商品汇总").Create();
 
             // write dispatch
             new DispatchOrderSheet(application, workbook, distinctMerchandises, processeddOrders, "派送明细").Create();

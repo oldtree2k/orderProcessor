@@ -73,7 +73,7 @@
     <Compile Include="FormMain.Designer.cs">
       <DependentUpon>FormMain.cs</DependentUpon>
     </Compile>
-    <Compile Include="FullOrderSheet.cs" />
+    <Compile Include="MerchandiseOrderSheet.cs" />
     <Compile Include="Merchandise.cs" />
     <Compile Include="Order.cs" />
     <Compile Include="DispatchOrderSheet.cs" />

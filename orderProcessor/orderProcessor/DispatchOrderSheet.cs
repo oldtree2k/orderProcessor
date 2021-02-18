@@ -106,8 +106,8 @@ namespace orderProcessor
                     continue;
 
                 int firstRowIndexForThisPerson = sheetRowIndex + 1;
-                var samePersonOrdersGroupBySequenceNumber = sortedOrders.
-                    FindAll(o => CompareTrimCaseInsensitive(o.Buyer, order.Buyer) && CompareTrimCaseInsensitive(o.Reciever, order.Reciever))
+                var samePersonOrdersGroupBySequenceNumber = sortedOrders
+                    .FindAll(o => CompareTrimCaseInsensitive(o.Buyer, order.Buyer) && CompareTrimCaseInsensitive(o.Reciever, order.Reciever))
                     .GroupBy(o => o.SequenceNumber)
                     .OrderBy(o => o.Key);
 
