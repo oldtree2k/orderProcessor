@@ -35,7 +35,7 @@ namespace orderProcessor
             var cancelledOrders = flattenedOrders.FindAll(o => (o.OrderStatus == OrderBeingCancelled) || (o.OrderStatus == OrderCancelled));
             var finishedOrders = flattenedOrders.FindAll(o => (o.OrderStatus == OrderFinished));
             var processeddOrders = flattenedOrders.FindAll(o => (o.OrderStatus != OrderBeingCancelled) && (o.OrderStatus != OrderCancelled) && (o.OrderStatus != OrderFinished));
-            var distinctMerchandises = flattenedOrders.GroupBy(order => order.Merchandise.OriginalName).Select( grp => grp.First().Merchandise).ToList();
+            var distinctMerchandises = flattenedOrders.GroupBy(order => order.Merchandise.OriginalName).Select( grp => grp.First().Merchandise).OrderBy(m => m.OriginalName).ToList();
 
             Microsoft.Office.Interop.Excel.Application application = new Microsoft.Office.Interop.Excel.Application();
             // see the excel sheet behind the program  
