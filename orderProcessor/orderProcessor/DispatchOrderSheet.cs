@@ -19,6 +19,7 @@ namespace orderProcessor
         private const string NeedWeightOrderSumDescription = "称重合计";
         private const string OrderSumDescription = "总金额";
         private const string PaymentInfoDescription = "付款信息";
+        private const string UserMemoDescription = "用户备注";
 
         private const int PredefinedPriceOrderNameColumnIndex = MaxOrderSheetColumnIndex + 1;
         private const int PredefinedPriceOrderQuantityColumnIndex = MaxOrderSheetColumnIndex + 2;
@@ -31,7 +32,8 @@ namespace orderProcessor
         private const int NeedWeightOrderAmountColumnIndex = MaxOrderSheetColumnIndex + 9;
         private const int NeedWeightOrderSumColumnIndex = MaxOrderSheetColumnIndex + 10;
         private const int OrderSumColumnIndex = MaxOrderSheetColumnIndex + 11;
-        private const int PaymentMemoColumnIndex = MaxOrderSheetColumnIndex + 12;
+        private const int UserMemoColumnIndex = MaxOrderSheetColumnIndex + 12;
+        private const int PaymentMemoColumnIndex = MaxOrderSheetColumnIndex + 13;
 
         public DispatchOrderSheet(Application application, Workbook workbook, List<Merchandise> distinctMerchandises, List<Order> flattenedOrders, string worksheetName) : base(application, workbook, distinctMerchandises, flattenedOrders, worksheetName)
         { }
@@ -77,8 +79,11 @@ namespace orderProcessor
             worksheet.Columns[OrderSumColumnIndex].EntireColumn.Style.HorizontalAlignment = XlHAlign.xlHAlignGeneral;
             worksheet.Columns[OrderSumColumnIndex].EntireColumn.Style.VerticalAlignment = XlVAlign.xlVAlignCenter;
 
+            worksheet.Cells[sheetRowIndex, UserMemoColumnIndex].Value2 = UserMemoDescription;
+            worksheet.Columns[UserMemoColumnIndex].EntireColumn.Style.HorizontalAlignment = XlHAlign.xlHAlignLeft;
+
             worksheet.Cells[sheetRowIndex, PaymentMemoColumnIndex].Value2 = PaymentInfoDescription;
-            worksheet.Columns[PaymentMemoColumnIndex].ColumnWidth = 10;
+            worksheet.Columns[PaymentMemoColumnIndex].EntireColumn.Style.HorizontalAlignment = XlHAlign.xlHAlignLeft;
         }
 
         protected override void WriteLastRowExtra()
@@ -134,6 +139,7 @@ namespace orderProcessor
                         worksheet.Cells[sheetRowIndex, PredefinedPriceOrderAmountColumnIndex].Value2 = samePersonOrder.Amount;
                     }
 
+                    worksheet.Cells[sheetRowIndex, UserMemoColumnIndex].Value2 = samePersonOrder.UserMemo;
                     processedOrders.Add(samePersonOrder.SequenceNumber);
                     if (greyRow)
                         worksheet.Rows[sheetRowIndex].EntireRow.Interior.Color = System.Drawing.Color.LightGray;
