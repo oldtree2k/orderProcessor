@@ -16,7 +16,7 @@ namespace orderProcessor
         private const string SequenceNumberDescription = "接龙号";
         private const string ReceiverDescription = "收货人";
 
-        private const string TotalDescription = "总计";
+        protected const string TotalDescription = "总计";
 
         protected Application application;
         protected Workbook workbook;

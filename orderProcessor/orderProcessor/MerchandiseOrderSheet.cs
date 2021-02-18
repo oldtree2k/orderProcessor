@@ -8,6 +8,7 @@ namespace orderProcessor
     public class MerchandiseOrderSheet : OrderSheet
     {
         private const int FirstMerchandiseColumnIndex = MaxOrderSheetColumnIndex + 1;
+        private const int ExtraRowIndexForTotal = 2;
 
         public MerchandiseOrderSheet(Application application, Workbook workbook, List<Merchandise> distinctSortedMerchandises, List<Order> sortedOrders, string worksheetName) : base(application, workbook, distinctSortedMerchandises, sortedOrders, worksheetName)
         { }
@@ -27,12 +28,15 @@ namespace orderProcessor
 
         protected override void WriteSumRowsExtra(int sheetRowIndex)
         {
+            worksheet.Cells[ExtraRowIndexForTotal, BuyerColumnIndex].Value2 = TotalDescription;
+
             int columnIndex = FirstMerchandiseColumnIndex;
             foreach (Merchandise merchandise in distinctSortedMerchandises)
             {
                 // current row is last row
                 SetColumnSum(getFirstDataRow(), sheetRowIndex-1, columnIndex, sheetRowIndex);
-
+                worksheet.Cells[ExtraRowIndexForTotal, columnIndex].Formula = "="
+                               + worksheet.Cells[sheetRowIndex, columnIndex].Address;
                 columnIndex++;
             }
         }
