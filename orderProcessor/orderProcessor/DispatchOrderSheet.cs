@@ -35,10 +35,10 @@ namespace orderProcessor
         private const int UserMemoColumnIndex = MaxOrderSheetColumnIndex + 12;
         private const int PaymentMemoColumnIndex = MaxOrderSheetColumnIndex + 13;
 
-        public DispatchOrderSheet(Application application, Workbook workbook, List<Merchandise> distinctMerchandises, List<Order> flattenedOrders, string worksheetName) : base(application, workbook, distinctMerchandises, flattenedOrders, worksheetName)
+        public DispatchOrderSheet(Application application, Workbook workbook, List<Merchandise> distinctSortedMerchandises, List<Order> sortedOrders, string worksheetName) : base(application, workbook, distinctSortedMerchandises, sortedOrders, worksheetName)
         { }
 
-        protected override void WriteFirstRowExtra()
+        protected override void WriteFirstRowExtra(int sheetRowIndex)
         {
             worksheet.Cells[sheetRowIndex, PredefinedPriceOrderNameColumnIndex].Value2 = PredefinedPriceOrderNameDescription;
             worksheet.Columns[PredefinedPriceOrderNameColumnIndex].EntireColumn.Style.HorizontalAlignment = XlHAlign.xlHAlignLeft;
@@ -86,17 +86,17 @@ namespace orderProcessor
             worksheet.Columns[PaymentMemoColumnIndex].EntireColumn.Style.HorizontalAlignment = XlHAlign.xlHAlignLeft;
         }
 
-        protected override void WriteLastRowExtra()
+        protected override void WriteSumRowsExtra(int sheetRowIndex)
         {
-            SetColumnSum(FirstDataRowIndex, sheetRowIndex - 1, PredefinedPriceOrderSumColumnIndex, sheetRowIndex);
-            SetColumnSum(FirstDataRowIndex, sheetRowIndex - 1, NeedWeightOrderSumColumnIndex, sheetRowIndex);
-            SetColumnSum(FirstDataRowIndex, sheetRowIndex - 1, OrderSumColumnIndex, sheetRowIndex);
+            SetColumnSum(getFirstDataRow(), sheetRowIndex - 1, PredefinedPriceOrderSumColumnIndex, sheetRowIndex);
+            SetColumnSum(getFirstDataRow(), sheetRowIndex - 1, NeedWeightOrderSumColumnIndex, sheetRowIndex);
+            SetColumnSum(getFirstDataRow(), sheetRowIndex - 1, OrderSumColumnIndex, sheetRowIndex);
 
             worksheet.Columns[PredefinedPriceOrderNameColumnIndex].EntireColumn.WrapText = true;
             worksheet.Columns[NeedWeightOrderNameColumnIndex].EntireColumn.WrapText = true;
         }
 
-        protected override void WriteOrdersExtra(List<Order> sortedOrders)
+        protected override int WriteOrdersExtra(int sheetRowIndex)
         {
             HashSet<long> processedOrders = new HashSet<long>();
             bool greyRow = true;
@@ -105,7 +105,7 @@ namespace orderProcessor
                 if (processedOrders.Contains(order.SequenceNumber))
                     continue;
 
-                int firstRowIndexForThisPerson = sheetRowIndex + 1;
+                int firstRowIndexForThisPerson = sheetRowIndex;
                 var samePersonOrdersGroupBySequenceNumber = sortedOrders
                     .FindAll(o => CompareTrimCaseInsensitive(o.Buyer, order.Buyer) && CompareTrimCaseInsensitive(o.Reciever, order.Reciever))
                     .GroupBy(o => o.SequenceNumber)
@@ -113,10 +113,9 @@ namespace orderProcessor
 
                 foreach (IGrouping<long, Order> samePersonOrdersForThisSequenceNumber in samePersonOrdersGroupBySequenceNumber)
                 {
-                    int firstRowIndexForThisSequenceNumber = sheetRowIndex + 1;
+                    int firstRowIndexForThisSequenceNumber = sheetRowIndex;
                     foreach (Order samePersonOrder in samePersonOrdersForThisSequenceNumber)
                     {
-                        sheetRowIndex++;
                         // only set Buyer and Reciever for first row for same person
                         if (sheetRowIndex == firstRowIndexForThisPerson)
                         {
@@ -157,16 +156,18 @@ namespace orderProcessor
                             worksheet.Rows[sheetRowIndex].EntireRow.Interior.Color = System.Drawing.Color.LightGray;
                             worksheet.Rows[sheetRowIndex].EntireRow.Borders.Color = System.Drawing.Color.Black;
                         }
-                            
+                        sheetRowIndex++;
                     }
-                    MergeRows(firstRowIndexForThisSequenceNumber, sheetRowIndex , SequenceNumberColumnIndex);
-                    MergeRows(firstRowIndexForThisSequenceNumber, sheetRowIndex, UserMemoColumnIndex);
+                    MergeRows(firstRowIndexForThisSequenceNumber, sheetRowIndex - 1 , SequenceNumberColumnIndex);
+                    MergeRows(firstRowIndexForThisSequenceNumber, sheetRowIndex - 1, UserMemoColumnIndex);
 
-            }
+                }
 
-            greyRow = !greyRow;
-            MergSamePersonAndSetSum(firstRowIndexForThisPerson, sheetRowIndex);
+                greyRow = !greyRow;
+                MergSamePersonAndSetSum(firstRowIndexForThisPerson, sheetRowIndex - 1);
             }
+            return sheetRowIndex;
+
         }
 
         private void MergSamePersonAndSetSum(int firstRowIndex, int lastRowIndex)
@@ -193,9 +194,10 @@ namespace orderProcessor
             return first.ToUpper().Trim() == second.ToUpper().Trim();
         }
 
-        protected override List<Order> SortOrders(List<Order> unsortedOrders)
+        protected override int getFirstDataRow()
         {
-            return unsortedOrders.OrderBy(order => order.SequenceNumber).ToList();
+            return 2;
         }
+
     }
 }

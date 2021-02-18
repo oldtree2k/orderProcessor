@@ -9,14 +9,14 @@ namespace orderProcessor
     {
         private const int FirstMerchandiseColumnIndex = MaxOrderSheetColumnIndex + 1;
 
-        public MerchandiseOrderSheet(Application application, Workbook workbook, List<Merchandise> distinctMerchandises, List<Order> flattenedOrders, string worksheetName) : base(application, workbook, distinctMerchandises, flattenedOrders, worksheetName)
+        public MerchandiseOrderSheet(Application application, Workbook workbook, List<Merchandise> distinctSortedMerchandises, List<Order> sortedOrders, string worksheetName) : base(application, workbook, distinctSortedMerchandises, sortedOrders, worksheetName)
         { }
 
-        protected override void WriteFirstRowExtra()
+        protected override void WriteFirstRowExtra(int sheetRowIndex)
         {
             int columnIndex = FirstMerchandiseColumnIndex;
             //Add merchandises columns
-            foreach (Merchandise merchandise in distinctMerchandises)
+            foreach (Merchandise merchandise in distinctSortedMerchandises)
             {
                 worksheet.Cells[sheetRowIndex, columnIndex].Orientation = XlOrientation.xlVertical;
                 worksheet.Cells[sheetRowIndex, columnIndex].Value2 = merchandise.OriginalName;
@@ -25,21 +25,22 @@ namespace orderProcessor
             }
         }
 
-        protected override void WriteLastRowExtra()
+        protected override void WriteSumRowsExtra(int sheetRowIndex)
         {
             int columnIndex = FirstMerchandiseColumnIndex;
-            foreach (Merchandise merchandise in distinctMerchandises)
+            foreach (Merchandise merchandise in distinctSortedMerchandises)
             {
                 // current row is last row
-                SetColumnSum(FirstDataRowIndex, sheetRowIndex-1, columnIndex, sheetRowIndex);
+                SetColumnSum(getFirstDataRow(), sheetRowIndex-1, columnIndex, sheetRowIndex);
 
                 columnIndex++;
             }
         }
 
-        protected override void WriteOrdersExtra(List<Order> sortedOrders)
+        protected override int WriteOrdersExtra(int sheetRowIndex)
         {
             Order lastOrder = null;
+            sheetRowIndex--;
             foreach (Order order in sortedOrders)
             {
                 // start new row
@@ -52,10 +53,12 @@ namespace orderProcessor
 
                     lastOrder = Order.CloneWithoutMerchandiseQuantityAmount(order);
                 }
-                int columnIndex = distinctMerchandises.FindIndex(merchandise => merchandise.OriginalName == order.Merchandise.OriginalName) + FirstMerchandiseColumnIndex;
+                int columnIndex = distinctSortedMerchandises.FindIndex(merchandise => merchandise.OriginalName == order.Merchandise.OriginalName) + FirstMerchandiseColumnIndex;
                 // do not need to add existing value because it is impossible to have a data at same column when we have same Buyer and same SequenceNumber
                 worksheet.Cells[sheetRowIndex, columnIndex].Value2 = order.Quantity;
             }
+            sheetRowIndex++;
+            return sheetRowIndex;
         }
 
         protected bool IsDifferentPerson(Order newOrder, Order lastOrder)
@@ -65,9 +68,9 @@ namespace orderProcessor
             return !(lastOrder.SequenceNumber == newOrder.SequenceNumber);
         }
 
-        protected override List<Order> SortOrders(List<Order> unsortedOrders)
+        protected override int getFirstDataRow()
         {
-            return unsortedOrders.OrderBy(order => order.SequenceNumber).ToList();
+            return 3;
         }
     }
 }

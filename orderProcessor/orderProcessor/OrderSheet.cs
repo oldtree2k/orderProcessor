@@ -20,21 +20,18 @@ namespace orderProcessor
 
         protected Application application;
         protected Workbook workbook;
-        protected List<Merchandise> distinctMerchandises;
-        protected List<Order> flattenedOrders;
+        protected List<Merchandise> distinctSortedMerchandises;
+        protected List<Order> sortedOrders;
         protected Worksheet worksheet;
-        protected int sheetRowIndex;
-        
-        protected const int FirstDataRowIndex = 2;
 
         // always order by SequenceNumber because multiple items could have same SequenceNumber
 
-        public OrderSheet(Application application, Workbook workbook, List<Merchandise> distinctMerchandises, List<Order> flattenedOrders, string worksheetName)
+        public OrderSheet(Application application, Workbook workbook, List<Merchandise> distinctSortedMerchandises, List<Order> sortedOrders, string worksheetName)
         {
             this.application = application;
             this.workbook = workbook;
-            this.distinctMerchandises = distinctMerchandises;
-            this.flattenedOrders = flattenedOrders;
+            this.distinctSortedMerchandises = distinctSortedMerchandises;
+            this.sortedOrders = sortedOrders;
 
             worksheet = workbook.Sheets.Add();
             worksheet = workbook.ActiveSheet;
@@ -45,12 +42,10 @@ namespace orderProcessor
 
         public void Create()
         {
-            WriteFirstRow();
-            WriteOrders();
-            WriteLastRow();
+            WriteFirstRow(1);
         }
 
-        private void WriteFirstRow()
+        private void WriteFirstRow(int sheetRowIndex)
         {
             sheetRowIndex = 1;
             worksheet.Cells[sheetRowIndex, BuyerColumnIndex].Value2 = BuyerDescription;
@@ -66,25 +61,24 @@ namespace orderProcessor
             worksheet.Columns[ReceiverColumnIndex].EntireColumn.Style.HorizontalAlignment = XlHAlign.xlHAlignLeft;
             worksheet.Columns[ReceiverColumnIndex].EntireColumn.Style.VerticalAlignment = XlVAlign.xlVAlignCenter;
 
-            WriteFirstRowExtra();
+            WriteFirstRowExtra(sheetRowIndex);
+
+            WriteOrders();
         }
 
 
         private void WriteOrders()
         {
-            sheetRowIndex = FirstDataRowIndex - 1;
-            // add orders
-            var sortedOrders = SortOrders(flattenedOrders);
-            WriteOrdersExtra(sortedOrders);
+            int sheetRowIndex = WriteOrdersExtra(getFirstDataRow());
+            WriteSumRows(sheetRowIndex);
         }
 
-        private void WriteLastRow()
+        private void WriteSumRows(int sheetRowIndex)
         {
-            sheetRowIndex++;
             //Add row of total
             worksheet.Cells[sheetRowIndex, BuyerColumnIndex].Value2 = TotalDescription;
 
-            WriteLastRowExtra();
+            WriteSumRowsExtra(sheetRowIndex);
 
         }
 
@@ -112,9 +106,9 @@ namespace orderProcessor
             worksheet.Cells[rowIndex, sumColumnIndex].Formula = "=" + worksheet.Cells[rowIndex, firstColumnIndex].Address + "+" + worksheet.Cells[rowIndex, secondColumnIndex].Address;
         }
 
-        protected abstract List<Order> SortOrders(List<Order> unsortedOrders);
-        protected abstract void WriteFirstRowExtra();
-        protected abstract void WriteLastRowExtra();
-        protected abstract void WriteOrdersExtra(List<Order> ordersSortedByBuyer);
+        protected abstract int getFirstDataRow();
+        protected abstract void WriteFirstRowExtra(int sheetRowIndex);
+        protected abstract void WriteSumRowsExtra(int sheetRowIndex);
+        protected abstract int WriteOrdersExtra(int sheetRowIndex);
     }
 }
