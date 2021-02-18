@@ -7,9 +7,9 @@ namespace orderProcessor
 {
     public abstract class OrderSheet
     {
-        protected const int SequenceNumberColumnIndex = 1;
-        protected const int BuyerColumnIndex = 2;
-        protected const int ReceiverColumnIndex = 3;
+        protected const int BuyerColumnIndex = 1;
+        protected const int ReceiverColumnIndex = 2;
+        protected const int SequenceNumberColumnIndex = 3;
         protected const int MaxOrderSheetColumnIndex = 3;
 
         private const string BuyerDescription = "购买人";
