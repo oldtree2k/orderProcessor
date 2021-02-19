@@ -35,6 +35,8 @@ namespace orderProcessor
         private const int UserMemoColumnIndex = MaxOrderSheetColumnIndex + 12;
         private const int PaymentMemoColumnIndex = MaxOrderSheetColumnIndex + 13;
 
+        private const int FirstDataRowIndex = 2;
+
         public DispatchOrderSheet(Application application, Workbook workbook, List<Merchandise> distinctSortedMerchandises, List<Order> sortedOrders, string worksheetName) : base(application, workbook, distinctSortedMerchandises, sortedOrders, worksheetName)
         { }
 
@@ -88,16 +90,17 @@ namespace orderProcessor
 
         protected override void WriteSumRowsExtra(int sheetRowIndex)
         {
-            SetColumnSum(getFirstDataRow(), sheetRowIndex - 1, PredefinedPriceOrderSumColumnIndex, sheetRowIndex);
-            SetColumnSum(getFirstDataRow(), sheetRowIndex - 1, NeedWeightOrderSumColumnIndex, sheetRowIndex);
-            SetColumnSum(getFirstDataRow(), sheetRowIndex - 1, OrderSumColumnIndex, sheetRowIndex);
+            SetColumnSum(FirstDataRowIndex, sheetRowIndex - 1, PredefinedPriceOrderSumColumnIndex, sheetRowIndex);
+            SetColumnSum(FirstDataRowIndex, sheetRowIndex - 1, NeedWeightOrderSumColumnIndex, sheetRowIndex);
+            SetColumnSum(FirstDataRowIndex, sheetRowIndex - 1, OrderSumColumnIndex, sheetRowIndex);
 
             worksheet.Columns[PredefinedPriceOrderNameColumnIndex].EntireColumn.WrapText = true;
             worksheet.Columns[NeedWeightOrderNameColumnIndex].EntireColumn.WrapText = true;
         }
 
-        protected override int WriteOrdersExtra(int sheetRowIndex)
+        protected override int WriteOrdersExtra()
         {
+            int sheetRowIndex = FirstDataRowIndex;
             HashSet<long> processedOrders = new HashSet<long>();
             bool greyRow = true;
             foreach (Order order in sortedOrders)
@@ -193,11 +196,5 @@ namespace orderProcessor
         {
             return first.ToUpper().Trim() == second.ToUpper().Trim();
         }
-
-        protected override int getFirstDataRow()
-        {
-            return 2;
-        }
-
     }
 }

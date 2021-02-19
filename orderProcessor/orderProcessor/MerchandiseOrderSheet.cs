@@ -9,6 +9,7 @@ namespace orderProcessor
     {
         private const int FirstMerchandiseColumnIndex = MaxOrderSheetColumnIndex + 1;
         private const int ExtraRowIndexForTotal = 2;
+        private const int FirstDataRowIndex = 3;
 
         public MerchandiseOrderSheet(Application application, Workbook workbook, List<Merchandise> distinctSortedMerchandises, List<Order> sortedOrders, string worksheetName) : base(application, workbook, distinctSortedMerchandises, sortedOrders, worksheetName)
         { }
@@ -34,15 +35,16 @@ namespace orderProcessor
             foreach (Merchandise merchandise in distinctSortedMerchandises)
             {
                 // current row is last row
-                SetColumnSum(getFirstDataRow(), sheetRowIndex-1, columnIndex, sheetRowIndex);
+                SetColumnSum(FirstDataRowIndex, sheetRowIndex-1, columnIndex, sheetRowIndex);
                 worksheet.Cells[ExtraRowIndexForTotal, columnIndex].Formula = "="
                                + worksheet.Cells[sheetRowIndex, columnIndex].Address;
                 columnIndex++;
             }
         }
 
-        protected override int WriteOrdersExtra(int sheetRowIndex)
+        protected override int WriteOrdersExtra()
         {
+            int sheetRowIndex = FirstDataRowIndex;
             Order lastOrder = null;
             sheetRowIndex--;
             foreach (Order order in sortedOrders)
@@ -70,11 +72,6 @@ namespace orderProcessor
             if ((lastOrder == null) || (newOrder == null)) return true;
 
             return !(lastOrder.SequenceNumber == newOrder.SequenceNumber);
-        }
-
-        protected override int getFirstDataRow()
-        {
-            return 3;
         }
     }
 }

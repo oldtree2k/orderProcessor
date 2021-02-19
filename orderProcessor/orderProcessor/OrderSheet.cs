@@ -69,7 +69,7 @@ namespace orderProcessor
 
         private void WriteOrders()
         {
-            int sheetRowIndex = WriteOrdersExtra(getFirstDataRow());
+            int sheetRowIndex = WriteOrdersExtra();
             WriteSumRows(sheetRowIndex);
         }
 
@@ -106,9 +106,8 @@ namespace orderProcessor
             worksheet.Cells[rowIndex, sumColumnIndex].Formula = "=" + worksheet.Cells[rowIndex, firstColumnIndex].Address + "+" + worksheet.Cells[rowIndex, secondColumnIndex].Address;
         }
 
-        protected abstract int getFirstDataRow();
         protected abstract void WriteFirstRowExtra(int sheetRowIndex);
         protected abstract void WriteSumRowsExtra(int sheetRowIndex);
-        protected abstract int WriteOrdersExtra(int sheetRowIndex);
+        protected abstract int WriteOrdersExtra();
     }
 }
