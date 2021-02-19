@@ -110,7 +110,7 @@ namespace orderProcessor
 
                 int firstRowIndexForThisPerson = sheetRowIndex;
                 var samePersonOrdersGroupBySequenceNumber = sortedOrders
-                    .FindAll(o => CompareTrimCaseInsensitive(o.Buyer, order.Buyer) && CompareTrimCaseInsensitive(o.Reciever, order.Reciever))
+                    .FindAll(o => (o.Buyer == order.Buyer) && (o.Reciever == order.Reciever))
                     .GroupBy(o => o.SequenceNumber)
                     .OrderBy(o => o.Key);
 
@@ -190,11 +190,6 @@ namespace orderProcessor
 
             // set auto calculation of PredefinedPriceOrderSum + NeedWeightOrderSum = OrdersSum; 
             AddTwoColumns(firstRowIndex, PredefinedPriceOrderSumColumnIndex, NeedWeightOrderSumColumnIndex, OrderSumColumnIndex);
-        }
-
-        private bool CompareTrimCaseInsensitive(string first, string second)
-        {
-            return first.ToUpper().Trim() == second.ToUpper().Trim();
         }
     }
 }

@@ -5,6 +5,8 @@ namespace orderProcessor
     public class Order
     {
         Merchandise merchandise = null;
+        private string buyer;
+        private string receiver;
 
         [ExcelColumn("订单号")] //maps the "Name" property to the "Company Title" column
         public long OrderNumber { get; set; }
@@ -13,9 +15,15 @@ namespace orderProcessor
         public long SequenceNumber { get; set; }
 
         [ExcelColumn("购买人")]
-        public string Buyer { get; set; }
-
-
+        public string Buyer 
+        {
+            get { return buyer; }
+            set 
+            { 
+                if (value != null)
+                    this.buyer = LowerAndTrim(value); 
+            } 
+        }
 
         [ExcelColumn("商品名称")]
         public string MerchandiseName { get; set; }
@@ -55,7 +63,14 @@ namespace orderProcessor
         public string PickupPlace { get; set; }
 
         [ExcelColumn("收货人")]
-        public string Reciever { get; set; }
+        public string Reciever 
+        {
+            get { return this.receiver; }
+            set 
+            {
+                if (value != null)
+                    this.receiver = LowerAndTrim(value); } 
+        }
 
         [ExcelColumn("联系电话")]
         public string Telephone { get; set; }
@@ -83,6 +98,11 @@ namespace orderProcessor
             thisOrder.PickupPlace = lastOrder.PickupPlace;
             thisOrder.Reciever = lastOrder.Reciever;
             thisOrder.Telephone = lastOrder.Telephone;
+        }
+
+        private string LowerAndTrim(string temp)
+        {
+            return temp.ToLower().Trim();
         }
 
     }
