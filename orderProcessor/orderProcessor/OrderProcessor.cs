@@ -8,6 +8,8 @@ namespace orderProcessor
 {
     class OrderProcessor
     {
+        public const string WorkbookUnarrived = "未到商品明细";
+
         private const string ExportFileName = @"C:\order\export.xlsx";
         private const string UnarrivedFileName = @"C:\order\unarrived.xlsx";
 
@@ -49,7 +51,6 @@ namespace orderProcessor
             application.Visible = false;
             application.AlertBeforeOverwriting = false;
 
-/*
             // creating new WorkBook within Excel application  
             Workbook workbook = application.Workbooks.Add(Type.Missing);
 
@@ -70,11 +71,11 @@ namespace orderProcessor
 
             // save the application  
             workbook.SaveAs(ExportFileName, Type.Missing, Type.Missing, Type.Missing, Type.Missing, Type.Missing, XlSaveAsAccessMode.xlExclusive, Type.Missing, Type.Missing, Type.Missing, Type.Missing);
-*/
+
             // creating new WorkBook within Excel application  
             Workbook workbookUnarrived = application.Workbooks.Add(Type.Missing);
             // unarrived merchandises orders
-            new UnarrivedOrderSheet(application, workbookUnarrived, distinctMerchandises, unarrivedOrders, "未到商品明细").Create();
+            new UnarrivedOrderSheet(application, workbookUnarrived, distinctMerchandises, unarrivedOrders, WorkbookUnarrived).Create();
             // save the application  
             workbookUnarrived.SaveAs(UnarrivedFileName, Type.Missing, Type.Missing, Type.Missing, Type.Missing, Type.Missing, XlSaveAsAccessMode.xlExclusive, Type.Missing, Type.Missing, Type.Missing, Type.Missing);
 
