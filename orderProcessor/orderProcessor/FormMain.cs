@@ -13,6 +13,8 @@ namespace orderProcessor
 {
     public partial class frmMain : Form
     {
+        Controller controller = Controller.getInstance();
+
         public frmMain()
         {
             InitializeComponent();
@@ -32,15 +34,43 @@ namespace orderProcessor
             openFileDialog.ShowDialog();
         }
 
-        private void btnProcess_Click(object sender, EventArgs e)
+        private void btnLoad_Click(object sender, EventArgs e)
         {
             if (File.Exists(tbFileName.Text))
             {
+                btnLoad.Enabled = false;
                 btnProcess.Enabled = false;
-                XlsxReader.process(tbFileName.Text);
+                controller.LoadFile(tbFileName.Text);
+
+                new FormMerchandise(controller).ShowDialog();
+
+                lvUnarrivedMerchandises.Columns.Add("商品名称", 300, HorizontalAlignment.Left);
+                lvUnarrivedMerchandises.View = View.List;
+                List<string> merchandises = controller.GetUnarrivedMerchandises();
+                ListViewItem[] items = new ListViewItem[merchandises.Count];
+                int index = 0;
+                merchandises.ForEach(m =>
+                {
+                    items[index] = new ListViewItem(m);
+                    index++;
+                });
+                lvUnarrivedMerchandises.Items.AddRange(items);
+
+                btnLoad.Enabled = true;
                 btnProcess.Enabled = true;
             }
                 
+        }
+
+        private void btnProcess_Click(object sender, EventArgs e)
+        {
+            btnLoad.Enabled = false;
+            btnProcess.Enabled = false;
+
+            controller.Process();
+
+            btnLoad.Enabled = true;
+            btnProcess.Enabled = true;
         }
     }
 }
