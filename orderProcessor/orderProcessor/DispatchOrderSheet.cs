@@ -8,7 +8,8 @@ namespace orderProcessor
     public class DispatchOrderSheet : OrderSheet
     {
         private const string UserMemoDescription = "用户备注";
-        private const string PredefinedPriceOrderNameDescription = "定价商品";
+        private const string PredefinedPriceOrderNameDescription = "商品";
+        private const string PredefinedPriceOrderPriceDescription = "单价";
         private const string PredefinedPriceOrderQuantityDescription = "数量";
         private const string PredefinedPriceOrderAmountDescription = "小计";
         private const string PredefinedPriceOrderSumDescription = "合计";
@@ -16,10 +17,11 @@ namespace orderProcessor
 
         private const int UserMemoColumnIndex = MaxOrderSheetColumnIndex + 1;
         private const int PredefinedPriceOrderNameColumnIndex = MaxOrderSheetColumnIndex + 2;
-        private const int PredefinedPriceOrderQuantityColumnIndex = MaxOrderSheetColumnIndex + 3;
-        private const int PredefinedPriceOrderAmountColumnIndex = MaxOrderSheetColumnIndex + 4;
-        private const int PredefinedPriceOrderSumColumnIndex = MaxOrderSheetColumnIndex + 5;
-        private const int PaymentMemoColumnIndex = MaxOrderSheetColumnIndex + 6;
+        private const int PredefinedPriceOrderPriceColumnIndex = MaxOrderSheetColumnIndex + 3;
+        private const int PredefinedPriceOrderQuantityColumnIndex = MaxOrderSheetColumnIndex + 4;
+        private const int PredefinedPriceOrderAmountColumnIndex = MaxOrderSheetColumnIndex + 5;
+        private const int PredefinedPriceOrderSumColumnIndex = MaxOrderSheetColumnIndex + 6;
+        private const int PaymentMemoColumnIndex = MaxOrderSheetColumnIndex + 7;
 
         private const int FirstDataRowIndex = 2;
 
@@ -34,6 +36,9 @@ namespace orderProcessor
             worksheet.Cells[sheetRowIndex, PredefinedPriceOrderNameColumnIndex].Value2 = PredefinedPriceOrderNameDescription;
             worksheet.Columns[PredefinedPriceOrderNameColumnIndex].EntireColumn.Style.HorizontalAlignment = XlHAlign.xlHAlignLeft;
             worksheet.Columns[PredefinedPriceOrderNameColumnIndex].EntireColumn.ColumnWidth = 22;
+
+            worksheet.Cells[sheetRowIndex, PredefinedPriceOrderPriceColumnIndex].Value2 = PredefinedPriceOrderPriceDescription;
+            worksheet.Columns[PredefinedPriceOrderPriceColumnIndex].EntireColumn.Style.HorizontalAlignment = XlHAlign.xlHAlignGeneral;
 
             worksheet.Cells[sheetRowIndex, PredefinedPriceOrderQuantityColumnIndex].Value2 = PredefinedPriceOrderQuantityDescription;
             worksheet.Columns[PredefinedPriceOrderQuantityColumnIndex].EntireColumn.Style.HorizontalAlignment = XlHAlign.xlHAlignGeneral;
@@ -89,6 +94,7 @@ namespace orderProcessor
                         }
 
                         worksheet.Cells[sheetRowIndex, PredefinedPriceOrderNameColumnIndex].Value2 = samePersonOrder.Merchandise.ShortName;
+                        worksheet.Cells[sheetRowIndex, PredefinedPriceOrderPriceColumnIndex].Value2 = samePersonOrder.Amount / samePersonOrder.Quantity;
                         worksheet.Cells[sheetRowIndex, PredefinedPriceOrderQuantityColumnIndex].Value2 = samePersonOrder.Quantity;
                         double amount = samePersonOrder.Merchandise.NeedWeight ? 0 : samePersonOrder.Amount;
                         worksheet.Cells[sheetRowIndex, PredefinedPriceOrderAmountColumnIndex].Value2 = amount;
