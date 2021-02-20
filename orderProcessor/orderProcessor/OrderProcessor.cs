@@ -9,6 +9,7 @@ namespace orderProcessor
     class OrderProcessor
     {
         private const string ExportFileName = @"C:\order\export.xlsx";
+        private const string UnarrivedFileName = @"C:\order\unarrived.xlsx";
 
         private const string OrderBeingCancelled = "申请取消中";
         private const string OrderCancelled = "订单取消";
@@ -57,9 +58,6 @@ namespace orderProcessor
             new DispatchOrderSheet(application, workbook, distinctMerchandises, barrhavenGroupedOrders, "巴屯派送明细").Create();
             new DispatchOrderSheet(application, workbook, distinctMerchandises, kanataGroupedOrders, "卡屯派送明细").Create();
 
-            // unarrived merchandises orders
-            new DispatchOrderSheet(application, workbook, distinctMerchandises, unarrivedOrders, "未到商品明细").Create();
-
             // write cancelled orders
             new DispatchOrderSheet(application, workbook, distinctMerchandises, cancelledOrders, "取消订单").Create();
 
@@ -69,7 +67,15 @@ namespace orderProcessor
             MessageBox.Show((DateTime.Now - start).TotalSeconds.ToString());
 
             // save the application  
-            workbook.SaveAs(ExportFileName, Type.Missing, Type.Missing, Type.Missing, Type.Missing, Type.Missing, Microsoft.Office.Interop.Excel.XlSaveAsAccessMode.xlExclusive, Type.Missing, Type.Missing, Type.Missing, Type.Missing);
+            workbook.SaveAs(ExportFileName, Type.Missing, Type.Missing, Type.Missing, Type.Missing, Type.Missing, XlSaveAsAccessMode.xlExclusive, Type.Missing, Type.Missing, Type.Missing, Type.Missing);
+
+            // creating new WorkBook within Excel application  
+            Workbook workbookUnarrived = application.Workbooks.Add(Type.Missing);
+            // unarrived merchandises orders
+            new DispatchOrderSheet(application, workbookUnarrived, distinctMerchandises, unarrivedOrders, "未到商品明细").Create();
+            // save the application  
+            workbookUnarrived.SaveAs(UnarrivedFileName, Type.Missing, Type.Missing, Type.Missing, Type.Missing, Type.Missing, XlSaveAsAccessMode.xlExclusive, Type.Missing, Type.Missing, Type.Missing, Type.Missing);
+
 
             // Exit from the application  
             application.Quit();
