@@ -37,7 +37,7 @@ namespace orderProcessor
             var processedOrders = originalOrders.FindAll(o => (o.OrderStatus != OrderBeingCancelled) && (o.OrderStatus != OrderCancelled) && (o.OrderStatus != OrderFinished));
 
             var arrivedOrders = processedOrders.Where(o => !unarrivedMerchandises.Contains(o.Merchandise.OriginalName));
-            var unarrivedOrders = processedOrders.Where(o => unarrivedMerchandises.Contains(o.Merchandise.OriginalName));
+            var unarrivedOrders = processedOrders.Where(o => unarrivedMerchandises.Contains(o.Merchandise.OriginalName)).ToList();
 
             var groupedOrders = arrivedOrders.GroupBy(o => new { o.Buyer, o.Reciever });
             var barrhavenGroupedOrders = groupedOrders.Where(ordersInAGroup => ordersInAGroup.Any(o => o.MerchandiseName == BarrhavenOrder)).SelectMany(gOrder => gOrder).ToList();
@@ -56,6 +56,9 @@ namespace orderProcessor
             // write dispatch
             new DispatchOrderSheet(application, workbook, distinctMerchandises, barrhavenGroupedOrders, "巴屯派送明细").Create();
             new DispatchOrderSheet(application, workbook, distinctMerchandises, kanataGroupedOrders, "卡屯派送明细").Create();
+
+            // unarrived merchandises orders
+            new DispatchOrderSheet(application, workbook, distinctMerchandises, unarrivedOrders, "未到商品明细").Create();
 
             // write cancelled orders
             new DispatchOrderSheet(application, workbook, distinctMerchandises, cancelledOrders, "取消订单").Create();
