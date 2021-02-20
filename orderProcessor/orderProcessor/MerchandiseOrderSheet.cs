@@ -29,6 +29,8 @@ namespace orderProcessor
 
         protected override void WriteSumRowsExtra(int sheetRowIndex)
         {
+            //Add row of total
+            worksheet.Cells[sheetRowIndex, BuyerColumnIndex].Value2 = TotalDescription;
             worksheet.Cells[ExtraRowIndexForTotal, BuyerColumnIndex].Value2 = TotalDescription;
 
             int columnIndex = FirstMerchandiseColumnIndex;

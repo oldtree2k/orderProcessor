@@ -31,6 +31,12 @@ namespace orderProcessor
             orderProcessor = new OrderProcessor(xlsxReader.Load(fileName));
         }
 
+        public void LoadUnarrivedFile(string fileName)
+        {
+            orderProcessor = new OrderProcessor(xlsxReader.LoadUnarrived(fileName));
+        }
+
+
         public List<Merchandise> GetMerchandises()
         {
             return orderProcessor.getDistinctMerchandises();

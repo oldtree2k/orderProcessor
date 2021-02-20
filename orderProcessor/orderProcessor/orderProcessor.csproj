@@ -88,6 +88,7 @@
     <Compile Include="OrderSheet.cs" />
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="UnarrivedOrderSheet.cs" />
     <Compile Include="XlsxReader.cs" />
     <EmbeddedResource Include="FormMain.resx">
       <DependentUpon>FormMain.cs</DependentUpon>

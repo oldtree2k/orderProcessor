@@ -1,4 +1,5 @@
-﻿using System.Collections.Generic;
+﻿using LinqToExcel.Query;
+using System.Collections.Generic;
 using System.Linq;
 
 namespace orderProcessor
@@ -10,17 +11,29 @@ namespace orderProcessor
             var file = new LinqToExcel.ExcelQueryFactory(fileName);
             var orders = file.WorksheetRange<Order>("A2", "P50000", "订单数据");
 
+            return normalize(orders);
+        }
+
+        public List<Order> LoadUnarrived(string fileName)
+        {
+            var file = new LinqToExcel.ExcelQueryFactory(fileName);
+            var orders = file.WorksheetRange<Order>("A1", "P50000", "未到商品明细");
+
+            return normalize(orders);
+        }
+
+        private List<Order> normalize(ExcelQueryable<Order> orders)
+        {
             // fill the empty fields when one order has multiple entries.
             Order lastOrder = null;
             var normalizedOrders = orders.ToList();
             normalizedOrders.ForEach(order =>
-               {
-                   if (order.OrderNumber == 0)
-                       Order.CopyWithoutMerchandiseQuantityAmount(order, lastOrder);
-                   else
-                       lastOrder = Order.CloneWithoutMerchandiseQuantityAmount(order);
-               });
-
+            {
+                if (order.OrderNumber == 0)
+                    Order.CopyWithoutMerchandiseQuantityAmount(order, lastOrder);
+                else
+                    lastOrder = Order.CloneWithoutMerchandiseQuantityAmount(order);
+            });
             return normalizedOrders;
         }
     }

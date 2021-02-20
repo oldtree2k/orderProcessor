@@ -47,7 +47,6 @@ namespace orderProcessor
 
         private void WriteFirstRow(int sheetRowIndex)
         {
-            sheetRowIndex = 1;
             worksheet.Cells[sheetRowIndex, BuyerColumnIndex].Value2 = BuyerDescription;
             worksheet.Columns[BuyerColumnIndex].EntireColumn.ColumnWidth = 20;
             worksheet.Columns[BuyerColumnIndex].EntireColumn.Style.HorizontalAlignment = XlHAlign.xlHAlignLeft;
@@ -75,9 +74,6 @@ namespace orderProcessor
 
         private void WriteSumRows(int sheetRowIndex)
         {
-            //Add row of total
-            worksheet.Cells[sheetRowIndex, BuyerColumnIndex].Value2 = TotalDescription;
-
             WriteSumRowsExtra(sheetRowIndex);
 
         }

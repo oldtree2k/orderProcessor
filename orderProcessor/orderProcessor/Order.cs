@@ -1,4 +1,5 @@
 ﻿using LinqToExcel.Attributes;
+using System;
 
 namespace orderProcessor
 {
@@ -51,7 +52,7 @@ namespace orderProcessor
         public string OrderStatus { get; set; }
 
         [ExcelColumn("下单时间")]
-        public string OrderTime { get; set; }
+        public DateTime OrderTime { get; set; }
 
         [ExcelColumn("用户备注")]
         public string UserMemo { get; set; }

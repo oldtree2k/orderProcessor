@@ -53,6 +53,9 @@ namespace orderProcessor
 
         protected override void WriteSumRowsExtra(int sheetRowIndex)
         {
+            //Add row of total
+            worksheet.Cells[sheetRowIndex, BuyerColumnIndex].Value2 = TotalDescription;
+
             SetColumnSum(FirstDataRowIndex, sheetRowIndex - 1, PredefinedPriceOrderSumColumnIndex, sheetRowIndex);
             worksheet.Columns[PredefinedPriceOrderNameColumnIndex].EntireColumn.WrapText = true;
         }

@@ -48,6 +48,8 @@ namespace orderProcessor
             // see the excel sheet behind the program  
             application.Visible = false;
             application.AlertBeforeOverwriting = false;
+
+/*
             // creating new WorkBook within Excel application  
             Workbook workbook = application.Workbooks.Add(Type.Missing);
 
@@ -68,14 +70,13 @@ namespace orderProcessor
 
             // save the application  
             workbook.SaveAs(ExportFileName, Type.Missing, Type.Missing, Type.Missing, Type.Missing, Type.Missing, XlSaveAsAccessMode.xlExclusive, Type.Missing, Type.Missing, Type.Missing, Type.Missing);
-
+*/
             // creating new WorkBook within Excel application  
             Workbook workbookUnarrived = application.Workbooks.Add(Type.Missing);
             // unarrived merchandises orders
-            new DispatchOrderSheet(application, workbookUnarrived, distinctMerchandises, unarrivedOrders, "未到商品明细").Create();
+            new UnarrivedOrderSheet(application, workbookUnarrived, distinctMerchandises, unarrivedOrders, "未到商品明细").Create();
             // save the application  
             workbookUnarrived.SaveAs(UnarrivedFileName, Type.Missing, Type.Missing, Type.Missing, Type.Missing, Type.Missing, XlSaveAsAccessMode.xlExclusive, Type.Missing, Type.Missing, Type.Missing, Type.Missing);
-
 
             // Exit from the application  
             application.Quit();
