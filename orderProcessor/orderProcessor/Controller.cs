@@ -10,15 +10,15 @@ namespace orderProcessor
     {
         private static Controller controller = null;
         private OrderProcessor orderProcessor = null;
-        private XlsxReader xlsxReader;
-        private List<string> unarrivedMerchandises;
+        private readonly XlsxReader xlsxReader;
+        private Dictionary<string, int> unarrivedMerchandises = new Dictionary<string, int>();
 
         private Controller()
         {
             xlsxReader = new XlsxReader();
         }
 
-        public static Controller getInstance()
+        public static Controller GetInstance()
         {
             if (controller == null)
                 controller = new Controller();
@@ -39,22 +39,23 @@ namespace orderProcessor
 
         public List<Merchandise> GetMerchandises()
         {
-            return orderProcessor.getDistinctMerchandises();
+            return orderProcessor.GetDistinctMerchandises();
         }
 
-        public void SetUnarrivedMerchandises(List<string> unarrivedMerchandises)
+        public void SetUnarrivedMerchandises(Dictionary<string, int> unarrivedMerchandises)
         {
             this.unarrivedMerchandises = unarrivedMerchandises;
         }
 
-        public List<string> GetUnarrivedMerchandises()
+        public Dictionary<string, int> GetUnarrivedMerchandises()
         {
             return this.unarrivedMerchandises;
         }
 
         public void Process()
         {
-            orderProcessor.process(unarrivedMerchandises);
+            if (orderProcessor != null)
+            orderProcessor.Process(unarrivedMerchandises);
         }
 
 

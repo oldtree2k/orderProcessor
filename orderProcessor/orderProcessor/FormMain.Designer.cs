@@ -1,7 +1,7 @@
 ﻿
 namespace orderProcessor
 {
-    partial class frmMain
+    partial class FormMain
     {
         /// <summary>
         /// Required designer variable.
@@ -114,7 +114,6 @@ namespace orderProcessor
             this.Controls.Add(this.tbFileName);
             this.Name = "frmMain";
             this.Text = "Order Processor";
-            this.Load += new System.EventHandler(this.Form1_Load);
             this.ResumeLayout(false);
             this.PerformLayout();
 

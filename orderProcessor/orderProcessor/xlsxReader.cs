@@ -11,7 +11,7 @@ namespace orderProcessor
             var file = new LinqToExcel.ExcelQueryFactory(fileName);
             var orders = file.WorksheetRange<Order>("A2", "P50000", "订单数据");
 
-            return normalize(orders);
+            return Normalize(orders);
         }
 
         public List<Order> LoadUnarrived(string fileName)
@@ -19,10 +19,10 @@ namespace orderProcessor
             var file = new LinqToExcel.ExcelQueryFactory(fileName);
             var orders = file.WorksheetRange<Order>("A1", "P50000", OrderProcessor.WorkbookUnarrived);
 
-            return normalize(orders);
+            return Normalize(orders);
         }
 
-        private List<Order> normalize(ExcelQueryable<Order> orders)
+        private List<Order> Normalize(ExcelQueryable<Order> orders)
         {
             // fill the empty fields when one order has multiple entries.
             Order lastOrder = null;

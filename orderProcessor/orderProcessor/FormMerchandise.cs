@@ -12,7 +12,7 @@ namespace orderProcessor
 {
     public partial class FormMerchandise : Form
     {
-        private Controller controller;
+        private readonly Controller controller;
         public FormMerchandise(Controller controller)
         {
             this.controller = controller;
@@ -21,14 +21,19 @@ namespace orderProcessor
 
         private void FormMerchandise_Load(object sender, EventArgs e)
         {
+            lvMerchandises.Columns.Add("到货数量", 100, HorizontalAlignment.Left);
             lvMerchandises.Columns.Add("商品名称", 300, HorizontalAlignment.Left);
-            lvMerchandises.View = View.List;
+            lvMerchandises.View = View.Details;
+            lvMerchandises.LabelEdit = true;
             List<Merchandise> merchandises = controller.GetMerchandises();
             ListViewItem[] items = new ListViewItem[merchandises.Count];
             int index = 0;
             merchandises.ForEach(m =>
             {
-                items[index] = new ListViewItem(m.OriginalName);
+                string[] item = new string[2];
+                item[0] = "0";
+                item[1] = m.OriginalName;
+                items[index] = new ListViewItem(item);
                 index++;
             });
             lvMerchandises.Items.AddRange(items);
@@ -36,10 +41,20 @@ namespace orderProcessor
 
         private void btnOk_Click(object sender, EventArgs e)
         {
-            List<string> unarrivedMerchandises = new List<string>();
+            Dictionary<string, int> unarrivedMerchandises = new Dictionary<string, int>();
             foreach (ListViewItem item in lvMerchandises.CheckedItems)
             {
-                unarrivedMerchandises.Add(item.Text);
+                int arrivedNumber;
+                try
+                {
+                    arrivedNumber = Int32.Parse(item.SubItems[0].Text);
+                }
+                catch (FormatException)
+                {
+                    arrivedNumber = 0;
+                }
+
+                unarrivedMerchandises.Add(item.SubItems[1].Text, arrivedNumber);
             }
             controller.SetUnarrivedMerchandises(unarrivedMerchandises);
 

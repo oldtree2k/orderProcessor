@@ -11,17 +11,13 @@ using System.Windows.Forms;
 
 namespace orderProcessor
 {
-    public partial class frmMain : Form
+    public partial class FormMain : Form
     {
-        Controller controller = Controller.getInstance();
+        readonly Controller controller = Controller.GetInstance();
 
-        public frmMain()
+        public FormMain()
         {
             InitializeComponent();
-        }
-
-        private void Form1_Load(object sender, EventArgs e)
-        {
         }
 
         private void openFileDialog_FileOk(object sender, CancelEventArgs e)
@@ -44,16 +40,19 @@ namespace orderProcessor
 
                 new FormMerchandise(controller).ShowDialog();
 
+                lvUnarrivedMerchandises.Items.Clear();
+                lvUnarrivedMerchandises.Columns.Clear();
                 lvUnarrivedMerchandises.Columns.Add("商品名称", 300, HorizontalAlignment.Left);
-                lvUnarrivedMerchandises.View = View.List;
-                List<string> merchandises = controller.GetUnarrivedMerchandises();
-                ListViewItem[] items = new ListViewItem[merchandises.Count];
+                lvUnarrivedMerchandises.Columns.Add("到货数量", 100, HorizontalAlignment.Left);
+                lvUnarrivedMerchandises.View = View.Details;
+                Dictionary<string, int> unarrivedMerchandises = controller.GetUnarrivedMerchandises();
+                ListViewItem[] items = new ListViewItem[unarrivedMerchandises.Count];
                 int index = 0;
-                merchandises.ForEach(m =>
+                foreach (KeyValuePair<string, int> unarrivedMerchandise in unarrivedMerchandises)
                 {
-                    items[index] = new ListViewItem(m);
+                    items[index] = new ListViewItem(new string[] { unarrivedMerchandise.Key, unarrivedMerchandise.Value.ToString() }); ;
                     index++;
-                });
+                }
                 lvUnarrivedMerchandises.Items.AddRange(items);
 
                 btnLoad.Enabled = true;

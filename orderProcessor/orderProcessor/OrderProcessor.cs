@@ -26,12 +26,12 @@ namespace orderProcessor
             distinctMerchandises = originalOrders.GroupBy(order => order.Merchandise.OriginalName).Select(grp => grp.First().Merchandise).OrderBy(m => m.OriginalName).ToList();
         }
 
-        public List<Merchandise> getDistinctMerchandises()
+        public List<Merchandise> GetDistinctMerchandises()
         {
             return distinctMerchandises;
         }
 
-        public void process(List<string> unarrivedMerchandises)
+        public void Process(Dictionary<string, int> unarrivedMerchandises)
         {
             DateTime start = DateTime.Now;
 
@@ -39,8 +39,9 @@ namespace orderProcessor
             var finishedOrders = originalOrders.FindAll(o => (o.OrderStatus == OrderFinished));
             var processedOrders = originalOrders.FindAll(o => (o.OrderStatus != OrderBeingCancelled) && (o.OrderStatus != OrderCancelled) && (o.OrderStatus != OrderFinished));
 
-            var arrivedOrders = processedOrders.Where(o => !unarrivedMerchandises.Contains(o.Merchandise.OriginalName));
-            var unarrivedOrders = processedOrders.Where(o => unarrivedMerchandises.Contains(o.Merchandise.OriginalName)).ToList();
+            
+            var arrivedOrders = processedOrders.Where(o => !unarrivedMerchandises.Keys.Contains(o.Merchandise.OriginalName));
+            var unarrivedOrders = processedOrders.Where(o => unarrivedMerchandises.Keys.Contains(o.Merchandise.OriginalName)).ToList();
 
             var groupedOrders = arrivedOrders.GroupBy(o => new { o.Buyer, o.Reciever });
             var barrhavenGroupedOrders = groupedOrders.Where(ordersInAGroup => ordersInAGroup.Any(o => o.MerchandiseName == BarrhavenOrder)).SelectMany(gOrder => gOrder).ToList();
