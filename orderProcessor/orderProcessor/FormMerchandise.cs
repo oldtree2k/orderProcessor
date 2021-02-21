@@ -44,17 +44,17 @@ namespace orderProcessor
             Dictionary<string, int> unarrivedMerchandises = new Dictionary<string, int>();
             foreach (ListViewItem item in lvMerchandises.CheckedItems)
             {
-                int arrivedNumber;
+                int arrivedQuantity;
                 try
                 {
-                    arrivedNumber = Int32.Parse(item.SubItems[0].Text);
+                    arrivedQuantity = Int32.Parse(item.SubItems[0].Text);
                 }
                 catch (FormatException)
                 {
-                    arrivedNumber = 0;
+                    arrivedQuantity = 0;
                 }
 
-                unarrivedMerchandises.Add(item.SubItems[1].Text, arrivedNumber);
+                unarrivedMerchandises.Add(item.SubItems[1].Text, arrivedQuantity);
             }
             controller.SetUnarrivedMerchandises(unarrivedMerchandises);
 
