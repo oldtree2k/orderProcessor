@@ -53,7 +53,6 @@ namespace orderProcessor
                 dataTableMerchandiseRow.Name = m.OriginalName;
                 dataTableMerchandiseRow.ArrivedQuantity = 0;
                 merchandiseDataSet.DataTableMerchandise.AddDataTableMerchandiseRow(dataTableMerchandiseRow);
-
             });
 
             bindingSourceUnarrivedMerchandises.DataSource = merchandiseDataSet.DataTableMerchandise;

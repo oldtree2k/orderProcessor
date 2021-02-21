@@ -16,7 +16,7 @@ namespace orderProcessor
         private const string OrderBeingCancelled = "申请取消中";
         private const string OrderCancelled = "订单取消";
         private const string OrderFinished = "订单完成";
-        private const string BarrhavenOrder = "日本万上金箔梅子酒";
+        private const string BarrhavenOrderMerchandiseName = "日本万上金箔梅子酒";
         private readonly List<Order> originalOrders;
         private readonly List<Merchandise> distinctMerchandises;
 
@@ -44,8 +44,8 @@ namespace orderProcessor
             var unarrivedOrders = processedOrders.Where(o => unarrivedMerchandises.Keys.Contains(o.Merchandise.OriginalName)).ToList();
 
             var groupedOrders = arrivedOrders.GroupBy(o => new { o.Buyer, o.Reciever });
-            var barrhavenGroupedOrders = groupedOrders.Where(ordersInAGroup => ordersInAGroup.Any(o => o.MerchandiseName == BarrhavenOrder)).SelectMany(gOrder => gOrder).ToList();
-            var kanataGroupedOrders = groupedOrders.Where(ordersInAGroup => !ordersInAGroup.Any(o => o.MerchandiseName == BarrhavenOrder)).SelectMany(gOrder => gOrder).ToList();
+            var barrhavenGroupedOrders = groupedOrders.Where(ordersInAGroup => ordersInAGroup.Any(o => o.Merchandise.OriginalName == BarrhavenOrderMerchandiseName)).SelectMany(gOrder => gOrder).ToList();
+            var kanataGroupedOrders = groupedOrders.Where(ordersInAGroup => !ordersInAGroup.Any(o => o.Merchandise.OriginalName == BarrhavenOrderMerchandiseName)).SelectMany(gOrder => gOrder).ToList();
 
             var application = new Microsoft.Office.Interop.Excel.Application
             {

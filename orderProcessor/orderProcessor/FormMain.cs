@@ -58,7 +58,6 @@ namespace orderProcessor
                 btnLoad.Enabled = true;
                 btnProcess.Enabled = true;
             }
-                
         }
 
         private void btnProcess_Click(object sender, EventArgs e)

@@ -26,6 +26,7 @@ namespace orderProcessor
             } 
         }
 
+        // this column should be only used when reading or writing files
         [ExcelColumn("商品名称")]
         public string MerchandiseName { get; set; }
 

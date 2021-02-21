@@ -77,7 +77,7 @@ namespace orderProcessor
             this.lvUnarrivedMerchandises.HideSelection = false;
             this.lvUnarrivedMerchandises.Location = new System.Drawing.Point(16, 127);
             this.lvUnarrivedMerchandises.Name = "lvUnarrivedMerchandises";
-            this.lvUnarrivedMerchandises.Size = new System.Drawing.Size(935, 294);
+            this.lvUnarrivedMerchandises.Size = new System.Drawing.Size(935, 454);
             this.lvUnarrivedMerchandises.TabIndex = 3;
             this.lvUnarrivedMerchandises.UseCompatibleStateImageBehavior = false;
             // 
@@ -93,7 +93,7 @@ namespace orderProcessor
             // btnProcess
             // 
             this.btnProcess.Enabled = false;
-            this.btnProcess.Location = new System.Drawing.Point(976, 371);
+            this.btnProcess.Location = new System.Drawing.Point(976, 546);
             this.btnProcess.Name = "btnProcess";
             this.btnProcess.Size = new System.Drawing.Size(172, 35);
             this.btnProcess.TabIndex = 5;
@@ -101,18 +101,18 @@ namespace orderProcessor
             this.btnProcess.UseVisualStyleBackColor = true;
             this.btnProcess.Click += new System.EventHandler(this.btnProcess_Click);
             // 
-            // frmMain
+            // FormMain
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(9F, 20F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(1187, 480);
+            this.ClientSize = new System.Drawing.Size(1187, 617);
             this.Controls.Add(this.btnProcess);
             this.Controls.Add(this.lbUnarrivedMerchandises);
             this.Controls.Add(this.lvUnarrivedMerchandises);
             this.Controls.Add(this.lbFileName);
             this.Controls.Add(this.btnLoad);
             this.Controls.Add(this.tbFileName);
-            this.Name = "frmMain";
+            this.Name = "FormMain";
             this.Text = "Order Processor";
             this.ResumeLayout(false);
             this.PerformLayout();
