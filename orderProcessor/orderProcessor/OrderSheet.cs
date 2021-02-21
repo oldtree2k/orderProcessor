@@ -48,15 +48,16 @@ namespace orderProcessor
         private void WriteFirstRow(int sheetRowIndex)
         {
             worksheet.Cells[sheetRowIndex, BuyerColumnIndex].Value2 = BuyerDescription;
-            worksheet.Columns[BuyerColumnIndex].EntireColumn.ColumnWidth = 20;
+            worksheet.Columns[BuyerColumnIndex].EntireColumn.ColumnWidth = 15;
             worksheet.Columns[BuyerColumnIndex].EntireColumn.Style.HorizontalAlignment = XlHAlign.xlHAlignLeft;
             worksheet.Columns[BuyerColumnIndex].EntireColumn.Style.VerticalAlignment = XlVAlign.xlVAlignCenter;
+            worksheet.Columns[BuyerColumnIndex].EntireColumn.WrapText = true;
 
             worksheet.Cells[sheetRowIndex, SequenceNumberColumnIndex].Value2 = SequenceNumberDescription;
             worksheet.Columns[SequenceNumberColumnIndex].EntireColumn.Style.HorizontalAlignment = XlHAlign.xlHAlignGeneral;
 
             worksheet.Cells[sheetRowIndex, ReceiverColumnIndex].Value2 = ReceiverDescription;
-            worksheet.Columns[ReceiverColumnIndex].EntireColumn.ColumnWidth = 12;
+            worksheet.Columns[ReceiverColumnIndex].EntireColumn.ColumnWidth = 10;
             worksheet.Columns[ReceiverColumnIndex].EntireColumn.Style.HorizontalAlignment = XlHAlign.xlHAlignLeft;
             worksheet.Columns[ReceiverColumnIndex].EntireColumn.Style.VerticalAlignment = XlVAlign.xlVAlignCenter;
 

@@ -30,8 +30,9 @@ namespace orderProcessor
 
         protected override void WriteFirstRowExtra(int sheetRowIndex)
         {
-            worksheet.Cells[sheetRowIndex, PaymentMemoColumnIndex].Value2 = PaymentInfoDescription;
-            worksheet.Columns[PaymentMemoColumnIndex].EntireColumn.Style.HorizontalAlignment = XlHAlign.xlHAlignLeft;
+            worksheet.Cells[sheetRowIndex, UserMemoColumnIndex].Value2 = UserMemoDescription;
+            worksheet.Columns[UserMemoColumnIndex].EntireColumn.Style.HorizontalAlignment = XlHAlign.xlHAlignLeft;
+            worksheet.Columns[UserMemoColumnIndex].EntireColumn.ColumnWidth = 10;
 
             worksheet.Cells[sheetRowIndex, PredefinedPriceOrderNameColumnIndex].Value2 = PredefinedPriceOrderNameDescription;
             worksheet.Columns[PredefinedPriceOrderNameColumnIndex].EntireColumn.Style.HorizontalAlignment = XlHAlign.xlHAlignLeft;
@@ -49,6 +50,9 @@ namespace orderProcessor
             worksheet.Cells[sheetRowIndex, PredefinedPriceOrderSumColumnIndex].Value2 = PredefinedPriceOrderSumDescription;
             worksheet.Columns[PredefinedPriceOrderSumColumnIndex].EntireColumn.Style.HorizontalAlignment = XlHAlign.xlHAlignGeneral;
             worksheet.Columns[PredefinedPriceOrderSumColumnIndex].EntireColumn.Style.VerticalAlignment = XlVAlign.xlVAlignCenter;
+
+            worksheet.Cells[sheetRowIndex, PaymentMemoColumnIndex].Value2 = PaymentInfoDescription;
+            worksheet.Columns[PaymentMemoColumnIndex].EntireColumn.Style.HorizontalAlignment = XlHAlign.xlHAlignLeft;
         }
 
         protected override void WriteSumRowsExtra(int sheetRowIndex)
@@ -57,7 +61,6 @@ namespace orderProcessor
             worksheet.Cells[sheetRowIndex, BuyerColumnIndex].Value2 = TotalDescription;
 
             SetColumnSum(FirstDataRowIndex, sheetRowIndex - 1, PredefinedPriceOrderSumColumnIndex, sheetRowIndex);
-            worksheet.Columns[PredefinedPriceOrderNameColumnIndex].EntireColumn.WrapText = true;
         }
 
         protected override int WriteOrdersExtra()
