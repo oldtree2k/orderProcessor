@@ -47,10 +47,12 @@ namespace orderProcessor
             var barrhavenGroupedOrders = groupedOrders.Where(ordersInAGroup => ordersInAGroup.Any(o => o.MerchandiseName == BarrhavenOrder)).SelectMany(gOrder => gOrder).ToList();
             var kanataGroupedOrders = groupedOrders.Where(ordersInAGroup => !ordersInAGroup.Any(o => o.MerchandiseName == BarrhavenOrder)).SelectMany(gOrder => gOrder).ToList();
 
-            Microsoft.Office.Interop.Excel.Application application = new Microsoft.Office.Interop.Excel.Application();
-            // see the excel sheet behind the program  
-            application.Visible = false;
-            application.AlertBeforeOverwriting = false;
+            var application = new Microsoft.Office.Interop.Excel.Application
+            {
+                // see the excel sheet behind the program  
+                Visible = false,
+                AlertBeforeOverwriting = false
+            };
 
             // creating new WorkBook within Excel application  
             Workbook workbook = application.Workbooks.Add(Type.Missing);

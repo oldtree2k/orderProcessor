@@ -29,27 +29,21 @@ namespace orderProcessor
         /// </summary>
         private void InitializeComponent()
         {
-            this.lvMerchandises = new System.Windows.Forms.ListView();
+            this.components = new System.ComponentModel.Container();
             this.lbSelect = new System.Windows.Forms.Label();
             this.btnOK = new System.Windows.Forms.Button();
+            this.dataGridViewUnarrivedMerchandises = new System.Windows.Forms.DataGridView();
+            this.bindingSourceUnarrivedMerchandises = new System.Windows.Forms.BindingSource(this.components);
+            this.merchandiseDataSet = new orderProcessor.MerchandiseDataSet();
+            ((System.ComponentModel.ISupportInitialize)(this.dataGridViewUnarrivedMerchandises)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.bindingSourceUnarrivedMerchandises)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.merchandiseDataSet)).BeginInit();
             this.SuspendLayout();
-            // 
-            // lvMerchandises
-            // 
-            this.lvMerchandises.CheckBoxes = true;
-            this.lvMerchandises.FullRowSelect = true;
-            this.lvMerchandises.GridLines = true;
-            this.lvMerchandises.HideSelection = false;
-            this.lvMerchandises.Location = new System.Drawing.Point(16, 63);
-            this.lvMerchandises.Name = "lvMerchandises";
-            this.lvMerchandises.Size = new System.Drawing.Size(1638, 717);
-            this.lvMerchandises.TabIndex = 0;
-            this.lvMerchandises.UseCompatibleStateImageBehavior = false;
             // 
             // lbSelect
             // 
             this.lbSelect.AutoSize = true;
-            this.lbSelect.Location = new System.Drawing.Point(12, 40);
+            this.lbSelect.Location = new System.Drawing.Point(12, 11);
             this.lbSelect.Name = "lbSelect";
             this.lbSelect.Size = new System.Drawing.Size(153, 20);
             this.lbSelect.TabIndex = 1;
@@ -57,7 +51,7 @@ namespace orderProcessor
             // 
             // btnOK
             // 
-            this.btnOK.Location = new System.Drawing.Point(1524, 798);
+            this.btnOK.Location = new System.Drawing.Point(864, 892);
             this.btnOK.Name = "btnOK";
             this.btnOK.Size = new System.Drawing.Size(130, 40);
             this.btnOK.TabIndex = 2;
@@ -65,26 +59,47 @@ namespace orderProcessor
             this.btnOK.UseVisualStyleBackColor = true;
             this.btnOK.Click += new System.EventHandler(this.btnOk_Click);
             // 
+            // dataGridViewUnarrivedMerchandises
+            // 
+            this.dataGridViewUnarrivedMerchandises.AllowUserToAddRows = false;
+            this.dataGridViewUnarrivedMerchandises.AllowUserToDeleteRows = false;
+            this.dataGridViewUnarrivedMerchandises.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            this.dataGridViewUnarrivedMerchandises.Location = new System.Drawing.Point(12, 34);
+            this.dataGridViewUnarrivedMerchandises.Name = "dataGridViewUnarrivedMerchandises";
+            this.dataGridViewUnarrivedMerchandises.RowHeadersWidth = 62;
+            this.dataGridViewUnarrivedMerchandises.RowTemplate.Height = 28;
+            this.dataGridViewUnarrivedMerchandises.Size = new System.Drawing.Size(982, 842);
+            this.dataGridViewUnarrivedMerchandises.TabIndex = 3;
+            // 
+            // merchandiseDataSet
+            // 
+            this.merchandiseDataSet.DataSetName = "MerchandiseDataSet";
+            this.merchandiseDataSet.SchemaSerializationMode = System.Data.SchemaSerializationMode.IncludeSchema;
+            // 
             // FormMerchandise
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(9F, 20F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(1675, 868);
+            this.ClientSize = new System.Drawing.Size(1009, 945);
+            this.Controls.Add(this.dataGridViewUnarrivedMerchandises);
             this.Controls.Add(this.btnOK);
             this.Controls.Add(this.lbSelect);
-            this.Controls.Add(this.lvMerchandises);
             this.Name = "FormMerchandise";
             this.Text = "FormMerchandise";
             this.Load += new System.EventHandler(this.FormMerchandise_Load);
+            ((System.ComponentModel.ISupportInitialize)(this.dataGridViewUnarrivedMerchandises)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.bindingSourceUnarrivedMerchandises)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.merchandiseDataSet)).EndInit();
             this.ResumeLayout(false);
             this.PerformLayout();
 
         }
 
         #endregion
-
-        private System.Windows.Forms.ListView lvMerchandises;
         private System.Windows.Forms.Label lbSelect;
         private System.Windows.Forms.Button btnOK;
+        private System.Windows.Forms.DataGridView dataGridViewUnarrivedMerchandises;
+        private System.Windows.Forms.BindingSource bindingSourceUnarrivedMerchandises;
+        private MerchandiseDataSet merchandiseDataSet;
     }
 }

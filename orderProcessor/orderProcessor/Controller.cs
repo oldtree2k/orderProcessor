@@ -37,7 +37,7 @@ namespace orderProcessor
         }
 
 
-        public List<Merchandise> GetMerchandises()
+        public List<Merchandise> GetAllMerchandises()
         {
             return orderProcessor.GetDistinctMerchandises();
         }

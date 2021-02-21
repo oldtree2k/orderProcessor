@@ -21,41 +21,55 @@ namespace orderProcessor
 
         private void FormMerchandise_Load(object sender, EventArgs e)
         {
-            lvMerchandises.Columns.Add("到货数量", 100, HorizontalAlignment.Left);
-            lvMerchandises.Columns.Add("商品名称", 300, HorizontalAlignment.Left);
-            lvMerchandises.View = View.Details;
-            lvMerchandises.LabelEdit = true;
-            List<Merchandise> merchandises = controller.GetMerchandises();
-            ListViewItem[] items = new ListViewItem[merchandises.Count];
-            int index = 0;
+            DataGridViewCheckBoxColumn unarrivedColumn = new DataGridViewCheckBoxColumn
+            {
+                HeaderText = "未到",
+                DataPropertyName = "NotArrived"
+            };
+            dataGridViewUnarrivedMerchandises.Columns.Add(unarrivedColumn);
+            DataGridViewTextBoxColumn merchandiseNameColumn = new DataGridViewTextBoxColumn
+            {
+                HeaderText = "商品名称",
+                Width = 350,
+                DataPropertyName = "Name",
+                ReadOnly = true
+            };
+            dataGridViewUnarrivedMerchandises.Columns.Add(merchandiseNameColumn);
+            DataGridViewTextBoxColumn arrivedQuantityColumn = new DataGridViewTextBoxColumn
+            {
+                HeaderText = "到货数量",
+                DataPropertyName = "ArrivedQuantity",
+                ReadOnly = false
+            };
+            dataGridViewUnarrivedMerchandises.Columns.Add(arrivedQuantityColumn);
+
+            dataGridViewUnarrivedMerchandises.EditMode = DataGridViewEditMode.EditOnEnter;
+
+            List<Merchandise> merchandises = controller.GetAllMerchandises();
             merchandises.ForEach(m =>
             {
-                string[] item = new string[2];
-                item[0] = "0";
-                item[1] = m.OriginalName;
-                items[index] = new ListViewItem(item);
-                index++;
+                MerchandiseDataSet.DataTableMerchandiseRow dataTableMerchandiseRow = merchandiseDataSet.DataTableMerchandise.NewDataTableMerchandiseRow();
+                dataTableMerchandiseRow.NotArrived = false;
+                dataTableMerchandiseRow.Name = m.OriginalName;
+                dataTableMerchandiseRow.ArrivedQuantity = 0;
+                merchandiseDataSet.DataTableMerchandise.AddDataTableMerchandiseRow(dataTableMerchandiseRow);
+
             });
-            lvMerchandises.Items.AddRange(items);
+
+            bindingSourceUnarrivedMerchandises.DataSource = merchandiseDataSet.DataTableMerchandise;
+            dataGridViewUnarrivedMerchandises.DataSource = bindingSourceUnarrivedMerchandises;
+
         }
 
         private void btnOk_Click(object sender, EventArgs e)
         {
             Dictionary<string, int> unarrivedMerchandises = new Dictionary<string, int>();
-            foreach (ListViewItem item in lvMerchandises.CheckedItems)
-            {
-                int arrivedQuantity;
-                try
-                {
-                    arrivedQuantity = Int32.Parse(item.SubItems[0].Text);
-                }
-                catch (FormatException)
-                {
-                    arrivedQuantity = 0;
-                }
 
-                unarrivedMerchandises.Add(item.SubItems[1].Text, arrivedQuantity);
-            }
+            merchandiseDataSet.DataTableMerchandise.ToList().ForEach(row => 
+            {
+                if (row.NotArrived)
+                    unarrivedMerchandises.Add(row.Name, row.ArrivedQuantity);
+            });
             controller.SetUnarrivedMerchandises(unarrivedMerchandises);
 
             this.Close();

@@ -80,6 +80,11 @@
     <Compile Include="FormMerchandise.Designer.cs">
       <DependentUpon>FormMerchandise.cs</DependentUpon>
     </Compile>
+    <Compile Include="MerchandiseDataSet.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>MerchandiseDataSet.xsd</DependentUpon>
+    </Compile>
     <Compile Include="MerchandiseOrderSheet.cs" />
     <Compile Include="Merchandise.cs" />
     <Compile Include="Order.cs" />
@@ -105,6 +110,17 @@
       <AutoGen>True</AutoGen>
       <DependentUpon>Resources.resx</DependentUpon>
     </Compile>
+    <None Include="MerchandiseDataSet.xsc">
+      <DependentUpon>MerchandiseDataSet.xsd</DependentUpon>
+    </None>
+    <None Include="MerchandiseDataSet.xsd">
+      <SubType>Designer</SubType>
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>MerchandiseDataSet.Designer.cs</LastGenOutput>
+    </None>
+    <None Include="MerchandiseDataSet.xss">
+      <DependentUpon>MerchandiseDataSet.xsd</DependentUpon>
+    </None>
     <None Include="packages.config" />
     <None Include="Properties\Settings.settings">
       <Generator>SettingsSingleFileGenerator</Generator>
