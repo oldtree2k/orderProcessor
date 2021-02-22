@@ -9,12 +9,12 @@ namespace orderProcessor
 {
     public class Controller
     {
-        private static Controller controller = null;
-        private OrderProcessor orderProcessor = null;
+        private static Controller controller;
+        private OrderProcessor orderProcessor;
         private readonly XlsxReader xlsxReader;
         private Dictionary<string, int> unarrivedMerchandisesForThisWeek = new Dictionary<string, int>();
-        private List<Order> orders;
-        private List<Merchandise> distinctMerchandises;
+        private List<Order> orders = new List<Order>();
+        private List<Merchandise> distinctMerchandises = new List<Merchandise>();
 
         private Controller()
         {
