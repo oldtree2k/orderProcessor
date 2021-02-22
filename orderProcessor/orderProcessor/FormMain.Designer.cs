@@ -36,11 +36,14 @@ namespace orderProcessor
             this.lvUnarrivedMerchandises = new System.Windows.Forms.ListView();
             this.lbUnarrivedMerchandises = new System.Windows.Forms.Label();
             this.btnProcess = new System.Windows.Forms.Button();
+            this.labelUnarrivedOrdersFileName = new System.Windows.Forms.Label();
+            this.tbUnarrivedOrdersFileName = new System.Windows.Forms.TextBox();
+            this.openUnarrivedOrdersFileDialog = new System.Windows.Forms.OpenFileDialog();
             this.SuspendLayout();
             // 
             // tbFileName
             // 
-            this.tbFileName.Location = new System.Drawing.Point(12, 57);
+            this.tbFileName.Location = new System.Drawing.Point(12, 35);
             this.tbFileName.Name = "tbFileName";
             this.tbFileName.Size = new System.Drawing.Size(939, 26);
             this.tbFileName.TabIndex = 0;
@@ -49,7 +52,7 @@ namespace orderProcessor
             // 
             // btnLoad
             // 
-            this.btnLoad.Location = new System.Drawing.Point(976, 48);
+            this.btnLoad.Location = new System.Drawing.Point(976, 35);
             this.btnLoad.Name = "btnLoad";
             this.btnLoad.Size = new System.Drawing.Size(172, 35);
             this.btnLoad.TabIndex = 1;
@@ -60,7 +63,7 @@ namespace orderProcessor
             // lbFileName
             // 
             this.lbFileName.AutoSize = true;
-            this.lbFileName.Location = new System.Drawing.Point(12, 31);
+            this.lbFileName.Location = new System.Drawing.Point(12, 9);
             this.lbFileName.Name = "lbFileName";
             this.lbFileName.Size = new System.Drawing.Size(73, 20);
             this.lbFileName.TabIndex = 2;
@@ -75,16 +78,16 @@ namespace orderProcessor
             // lvUnarrivedMerchandises
             // 
             this.lvUnarrivedMerchandises.HideSelection = false;
-            this.lvUnarrivedMerchandises.Location = new System.Drawing.Point(16, 127);
+            this.lvUnarrivedMerchandises.Location = new System.Drawing.Point(12, 165);
             this.lvUnarrivedMerchandises.Name = "lvUnarrivedMerchandises";
-            this.lvUnarrivedMerchandises.Size = new System.Drawing.Size(935, 454);
+            this.lvUnarrivedMerchandises.Size = new System.Drawing.Size(939, 454);
             this.lvUnarrivedMerchandises.TabIndex = 3;
             this.lvUnarrivedMerchandises.UseCompatibleStateImageBehavior = false;
             // 
             // lbUnarrivedMerchandises
             // 
             this.lbUnarrivedMerchandises.AutoSize = true;
-            this.lbUnarrivedMerchandises.Location = new System.Drawing.Point(20, 101);
+            this.lbUnarrivedMerchandises.Location = new System.Drawing.Point(12, 142);
             this.lbUnarrivedMerchandises.Name = "lbUnarrivedMerchandises";
             this.lbUnarrivedMerchandises.Size = new System.Drawing.Size(89, 20);
             this.lbUnarrivedMerchandises.TabIndex = 4;
@@ -93,7 +96,7 @@ namespace orderProcessor
             // btnProcess
             // 
             this.btnProcess.Enabled = false;
-            this.btnProcess.Location = new System.Drawing.Point(976, 546);
+            this.btnProcess.Location = new System.Drawing.Point(976, 584);
             this.btnProcess.Name = "btnProcess";
             this.btnProcess.Size = new System.Drawing.Size(172, 35);
             this.btnProcess.TabIndex = 5;
@@ -101,11 +104,36 @@ namespace orderProcessor
             this.btnProcess.UseVisualStyleBackColor = true;
             this.btnProcess.Click += new System.EventHandler(this.btnProcess_Click);
             // 
+            // labelUnarrivedOrdersFileName
+            // 
+            this.labelUnarrivedOrdersFileName.AutoSize = true;
+            this.labelUnarrivedOrdersFileName.Location = new System.Drawing.Point(12, 76);
+            this.labelUnarrivedOrdersFileName.Name = "labelUnarrivedOrdersFileName";
+            this.labelUnarrivedOrdersFileName.Size = new System.Drawing.Size(169, 20);
+            this.labelUnarrivedOrdersFileName.TabIndex = 7;
+            this.labelUnarrivedOrdersFileName.Text = "上周未到商品文件名：";
+            // 
+            // tbUnarrivedOrdersFileName
+            // 
+            this.tbUnarrivedOrdersFileName.Location = new System.Drawing.Point(12, 102);
+            this.tbUnarrivedOrdersFileName.Name = "tbUnarrivedOrdersFileName";
+            this.tbUnarrivedOrdersFileName.Size = new System.Drawing.Size(939, 26);
+            this.tbUnarrivedOrdersFileName.TabIndex = 6;
+            this.tbUnarrivedOrdersFileName.Text = "C:\\order\\unarrived.xlsx";
+            this.tbUnarrivedOrdersFileName.DoubleClick += new System.EventHandler(this.tbUnarrivedOrdersFileName_DoubleClick);
+            // 
+            // openUnarrivedOrdersFileDialog
+            // 
+            this.openUnarrivedOrdersFileDialog.Filter = "xlsx File (*.xlsx) | *.xlsx";
+            this.openUnarrivedOrdersFileDialog.InitialDirectory = "C:\\\\order\\";
+            // 
             // FormMain
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(9F, 20F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(1187, 617);
+            this.ClientSize = new System.Drawing.Size(1160, 638);
+            this.Controls.Add(this.labelUnarrivedOrdersFileName);
+            this.Controls.Add(this.tbUnarrivedOrdersFileName);
             this.Controls.Add(this.btnProcess);
             this.Controls.Add(this.lbUnarrivedMerchandises);
             this.Controls.Add(this.lvUnarrivedMerchandises);
@@ -128,6 +156,9 @@ namespace orderProcessor
         private System.Windows.Forms.ListView lvUnarrivedMerchandises;
         private System.Windows.Forms.Label lbUnarrivedMerchandises;
         private System.Windows.Forms.Button btnProcess;
+        private System.Windows.Forms.Label labelUnarrivedOrdersFileName;
+        private System.Windows.Forms.TextBox tbUnarrivedOrdersFileName;
+        private System.Windows.Forms.OpenFileDialog openUnarrivedOrdersFileDialog;
     }
 }
 

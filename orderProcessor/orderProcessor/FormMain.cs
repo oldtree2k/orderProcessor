@@ -70,5 +70,10 @@ namespace orderProcessor
             btnLoad.Enabled = true;
             btnProcess.Enabled = true;
         }
+
+        private void tbUnarrivedOrdersFileName_DoubleClick(object sender, EventArgs e)
+        {
+
+        }
     }
 }
