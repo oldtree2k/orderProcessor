@@ -69,7 +69,7 @@ namespace orderProcessor
                 if (row.NotArrived)
                     unarrivedMerchandises.Add(row.Name, row.ArrivedQuantity);
             });
-            controller.SetUnarrivedMerchandises(unarrivedMerchandises);
+            controller.SetUnarrivedMerchandisesForThisWeek(unarrivedMerchandises);
 
             this.Close();
         }

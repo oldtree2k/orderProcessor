@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -11,11 +12,14 @@ namespace orderProcessor
         private static Controller controller = null;
         private OrderProcessor orderProcessor = null;
         private readonly XlsxReader xlsxReader;
-        private Dictionary<string, int> unarrivedMerchandises = new Dictionary<string, int>();
+        private Dictionary<string, int> unarrivedMerchandisesForThisWeek = new Dictionary<string, int>();
+        private List<Order> orders;
+        private List<Merchandise> distinctMerchandises;
 
         private Controller()
         {
             xlsxReader = new XlsxReader();
+            orderProcessor = new OrderProcessor();
         }
 
         public static Controller GetInstance()
@@ -26,36 +30,52 @@ namespace orderProcessor
             return controller;
         }
 
-        public void LoadFile(string fileName)
+        public bool LoadFiles(string fileName, string unarrivedOrdersFileNameFromLastWeek)
         {
-            orderProcessor = new OrderProcessor(xlsxReader.Load(fileName));
-        }
+            List<Order> ordersInThisWeek;
+            List<Order> unarrivedOrdersFromLastWeek;
+            if (File.Exists(fileName))
+            {
+                ordersInThisWeek = xlsxReader.Load(fileName);
 
-        public void LoadUnarrivedFile(string fileName)
-        {
-            orderProcessor = new OrderProcessor(xlsxReader.LoadUnarrived(fileName));
+                if (String.IsNullOrEmpty(unarrivedOrdersFileNameFromLastWeek))
+                    unarrivedOrdersFromLastWeek = new List<Order>();
+                else
+                    if (File.Exists(unarrivedOrdersFileNameFromLastWeek))
+                        unarrivedOrdersFromLastWeek = xlsxReader.LoadUnarrived(unarrivedOrdersFileNameFromLastWeek);
+                    else
+                        return false;
+
+                unarrivedOrdersFromLastWeek.ForEach(o => o.SequenceNumber = -o.SequenceNumber);
+                ordersInThisWeek.AddRange(unarrivedOrdersFromLastWeek);
+                orders = ordersInThisWeek.OrderBy(o => o.SequenceNumber).ToList();
+                distinctMerchandises = orders.GroupBy(order => order.Merchandise.OriginalName).Select(grp => grp.First().Merchandise).OrderBy(m => m.OriginalName).ToList();
+
+                return true;
+            }
+            return false;
+
         }
 
 
         public List<Merchandise> GetAllMerchandises()
         {
-            return orderProcessor.GetDistinctMerchandises();
+            return distinctMerchandises;
         }
 
-        public void SetUnarrivedMerchandises(Dictionary<string, int> unarrivedMerchandises)
+        public void SetUnarrivedMerchandisesForThisWeek(Dictionary<string, int> unarrivedMerchandisesForThisWeek)
         {
-            this.unarrivedMerchandises = unarrivedMerchandises;
+            this.unarrivedMerchandisesForThisWeek = unarrivedMerchandisesForThisWeek;
         }
 
         public Dictionary<string, int> GetUnarrivedMerchandises()
         {
-            return this.unarrivedMerchandises;
+            return this.unarrivedMerchandisesForThisWeek;
         }
 
         public void Process()
         {
-            if (orderProcessor != null)
-            orderProcessor.Process(unarrivedMerchandises);
+            orderProcessor.Process(orders, distinctMerchandises, unarrivedMerchandisesForThisWeek);
         }
 
 

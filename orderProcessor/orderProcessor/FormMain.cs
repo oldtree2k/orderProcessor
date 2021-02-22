@@ -1,12 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.ComponentModel;
-using System.Data;
-using System.Drawing;
-using System.IO;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using System.Windows.Forms;
 
 namespace orderProcessor
@@ -32,32 +26,38 @@ namespace orderProcessor
 
         private void btnLoad_Click(object sender, EventArgs e)
         {
-            if (File.Exists(tbFileName.Text))
+            btnLoad.Enabled = false;
+            btnProcess.Enabled = false;
+
+            string fileName = tbFileName.Text;
+            string unarrivedOrdersFileNameFromLastWeek = tbUnarrivedOrdersFileNameFromLastWeek.Text;
+
+            if (!controller.LoadFiles(fileName, unarrivedOrdersFileNameFromLastWeek))
             {
-                btnLoad.Enabled = false;
-                btnProcess.Enabled = false;
-                controller.LoadFile(tbFileName.Text);
-
-                new FormMerchandise(controller).ShowDialog();
-
-                lvUnarrivedMerchandises.Items.Clear();
-                lvUnarrivedMerchandises.Columns.Clear();
-                lvUnarrivedMerchandises.Columns.Add("商品名称", 300, HorizontalAlignment.Left);
-                lvUnarrivedMerchandises.Columns.Add("到货数量", 100, HorizontalAlignment.Left);
-                lvUnarrivedMerchandises.View = View.Details;
-                Dictionary<string, int> unarrivedMerchandises = controller.GetUnarrivedMerchandises();
-                ListViewItem[] items = new ListViewItem[unarrivedMerchandises.Count];
-                int index = 0;
-                foreach (KeyValuePair<string, int> unarrivedMerchandise in unarrivedMerchandises)
-                {
-                    items[index] = new ListViewItem(new string[] { unarrivedMerchandise.Key, unarrivedMerchandise.Value.ToString() }); ;
-                    index++;
-                }
-                lvUnarrivedMerchandises.Items.AddRange(items);
-
                 btnLoad.Enabled = true;
-                btnProcess.Enabled = true;
+                btnProcess.Enabled = false;
+                return;
             }
+
+            new FormMerchandise(controller).ShowDialog();
+
+            lvUnarrivedMerchandises.Items.Clear();
+            lvUnarrivedMerchandises.Columns.Clear();
+            lvUnarrivedMerchandises.Columns.Add("商品名称", 300, HorizontalAlignment.Left);
+            lvUnarrivedMerchandises.Columns.Add("到货数量", 100, HorizontalAlignment.Left);
+            lvUnarrivedMerchandises.View = View.Details;
+            Dictionary<string, int> unarrivedMerchandises = controller.GetUnarrivedMerchandises();
+            ListViewItem[] items = new ListViewItem[unarrivedMerchandises.Count];
+            int index = 0;
+            foreach (KeyValuePair<string, int> unarrivedMerchandise in unarrivedMerchandises)
+            {
+                items[index] = new ListViewItem(new string[] { unarrivedMerchandise.Key, unarrivedMerchandise.Value.ToString() }); ;
+                index++;
+            }
+            lvUnarrivedMerchandises.Items.AddRange(items);
+
+            btnLoad.Enabled = true;
+            btnProcess.Enabled = true;
         }
 
         private void btnProcess_Click(object sender, EventArgs e)
@@ -73,7 +73,12 @@ namespace orderProcessor
 
         private void tbUnarrivedOrdersFileName_DoubleClick(object sender, EventArgs e)
         {
+            openUnarrivedOrdersFileDialog.ShowDialog();
+        }
 
+        private void openUnarrivedOrdersFileDialog_FileOk(object sender, CancelEventArgs e)
+        {
+            tbUnarrivedOrdersFileNameFromLastWeek.Text = openUnarrivedOrdersFileDialog.FileName;
         }
     }
 }

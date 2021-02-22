@@ -17,7 +17,7 @@ namespace orderProcessor
         public List<Order> LoadUnarrived(string fileName)
         {
             var file = new LinqToExcel.ExcelQueryFactory(fileName);
-            var orders = file.WorksheetRange<Order>("A1", "P50000", OrderProcessor.WorkbookUnarrived);
+            var orders = file.WorksheetRange<Order>("A1", "P50000", OrderProcessor.WorksheetUnarrived);
 
             return Normalize(orders);
         }
