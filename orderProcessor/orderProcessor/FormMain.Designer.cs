@@ -44,7 +44,7 @@ namespace orderProcessor
             this.tbFileName.Name = "tbFileName";
             this.tbFileName.Size = new System.Drawing.Size(939, 26);
             this.tbFileName.TabIndex = 0;
-            this.tbFileName.Text = "C:\\order\\0218.xlsx";
+            this.tbFileName.Text = "C:\\order\\0221.xlsx";
             this.tbFileName.DoubleClick += new System.EventHandler(this.tbFileName_DoubleClick);
             // 
             // btnLoad

@@ -16,7 +16,7 @@ namespace orderProcessor
         private const string OrderBeingCancelled = "申请取消中";
         private const string OrderCancelled = "订单取消";
         private const string OrderFinished = "订单完成";
-        private const string BarrhavenOrderMerchandiseName = "日本万上金箔梅子酒";
+        private const string BarrhavenOrderIndicator = "巴屯";
         private readonly List<Order> originalOrders;
         private readonly List<Merchandise> distinctMerchandises;
 
@@ -44,8 +44,10 @@ namespace orderProcessor
             var unarrivedOrders = processedOrders.Where(o => unarrivedMerchandises.Keys.Contains(o.Merchandise.OriginalName)).ToList();
 
             var groupedOrders = arrivedOrders.GroupBy(o => new { o.Buyer, o.Reciever });
-            var barrhavenGroupedOrders = groupedOrders.Where(ordersInAGroup => ordersInAGroup.Any(o => o.Merchandise.OriginalName == BarrhavenOrderMerchandiseName)).SelectMany(gOrder => gOrder).ToList();
-            var kanataGroupedOrders = groupedOrders.Where(ordersInAGroup => !ordersInAGroup.Any(o => o.Merchandise.OriginalName == BarrhavenOrderMerchandiseName)).SelectMany(gOrder => gOrder).ToList();
+            var barrhavenGroupedOrders = groupedOrders.Where(ordersInAGroup => ordersInAGroup.Any(o => o.Merchandise.OriginalName.Contains(BarrhavenOrderIndicator) || o.UserMemo.Contains(BarrhavenOrderIndicator)))
+                                                        .SelectMany(gOrder => gOrder).ToList();
+            var kanataGroupedOrders = groupedOrders.Where(ordersInAGroup => !ordersInAGroup.Any(o => o.Merchandise.OriginalName.Contains(BarrhavenOrderIndicator) || o.UserMemo.Contains(BarrhavenOrderIndicator))) 
+                                                        .SelectMany(gOrder => gOrder).ToList();
 
             var application = new Microsoft.Office.Interop.Excel.Application
             {
@@ -60,15 +62,17 @@ namespace orderProcessor
             // write merchandise total
             new MerchandiseOrderSheet(application, workbook, distinctMerchandises, processedOrders, "商品汇总").Create();
 
-            // write dispatch
-            new DispatchOrderSheet(application, workbook, distinctMerchandises, barrhavenGroupedOrders, "巴屯派送明细").Create();
-            new DispatchOrderSheet(application, workbook, distinctMerchandises, kanataGroupedOrders, "卡屯派送明细").Create();
+            // write barrhaven dispatch
+            GenerateDispatchOrders(application, workbook, barrhavenGroupedOrders, "巴屯派送明细");
+
+            // write kanata dispatch
+            GenerateDispatchOrders(application, workbook, kanataGroupedOrders, "卡屯派送明细");
 
             // write cancelled orders
-            new DispatchOrderSheet(application, workbook, distinctMerchandises, cancelledOrders, "取消订单").Create();
+            GenerateDispatchOrders(application, workbook, cancelledOrders, "取消订单");
 
             // write cancelled orders
-            new DispatchOrderSheet(application, workbook, distinctMerchandises, finishedOrders, "完成订单").Create();
+            GenerateDispatchOrders(application, workbook, finishedOrders, "完成订单");
 
             MessageBox.Show((DateTime.Now - start).TotalSeconds.ToString());
 
@@ -76,14 +80,23 @@ namespace orderProcessor
             workbook.SaveAs(ExportFileName, Type.Missing, Type.Missing, Type.Missing, Type.Missing, Type.Missing, XlSaveAsAccessMode.xlExclusive, Type.Missing, Type.Missing, Type.Missing, Type.Missing);
 
             // creating new WorkBook within Excel application  
-            Workbook workbookUnarrived = application.Workbooks.Add(Type.Missing);
-            // unarrived merchandises orders
-            new UnarrivedOrderSheet(application, workbookUnarrived, distinctMerchandises, unarrivedOrders, WorkbookUnarrived).Create();
-            // save the application  
-            workbookUnarrived.SaveAs(UnarrivedFileName, Type.Missing, Type.Missing, Type.Missing, Type.Missing, Type.Missing, XlSaveAsAccessMode.xlExclusive, Type.Missing, Type.Missing, Type.Missing, Type.Missing);
+            if (unarrivedOrders.Count > 0)
+            {
+                Workbook workbookUnarrived = application.Workbooks.Add(Type.Missing);
+                // unarrived merchandises orders
+                new UnarrivedOrderSheet(application, workbookUnarrived, distinctMerchandises, unarrivedOrders, WorkbookUnarrived).Create();
+                // save the application  
+                workbookUnarrived.SaveAs(UnarrivedFileName, Type.Missing, Type.Missing, Type.Missing, Type.Missing, Type.Missing, XlSaveAsAccessMode.xlExclusive, Type.Missing, Type.Missing, Type.Missing, Type.Missing);
+            }
 
             // Exit from the application  
             application.Quit();
+        }
+        private void GenerateDispatchOrders(Microsoft.Office.Interop.Excel.Application application, Workbook workbook, List<Order> orders, string sheetName)
+        {
+            if (orders.Count > 0)
+                new DispatchOrderSheet(application, workbook, distinctMerchandises, orders, sheetName).Create();
+
         }
     }
 }

@@ -9,16 +9,16 @@ namespace orderProcessor
     {
         private const string UserMemoDescription = "用户备注";
         private const string PredefinedPriceOrderNameDescription = "商品";
-        private const string PredefinedPriceOrderPriceDescription = "单价";
         private const string PredefinedPriceOrderQuantityDescription = "数量";
+        private const string PredefinedPriceOrderPriceDescription = "单价";
         private const string PredefinedPriceOrderAmountDescription = "小计";
         private const string PredefinedPriceOrderSumDescription = "合计";
         private const string PaymentInfoDescription = "付款信息";
 
         private const int UserMemoColumnIndex = MaxOrderSheetColumnIndex + 1;
         private const int PredefinedPriceOrderNameColumnIndex = MaxOrderSheetColumnIndex + 2;
-        private const int PredefinedPriceOrderPriceColumnIndex = MaxOrderSheetColumnIndex + 3;
-        private const int PredefinedPriceOrderQuantityColumnIndex = MaxOrderSheetColumnIndex + 4;
+        private const int PredefinedPriceOrderQuantityColumnIndex = MaxOrderSheetColumnIndex + 3;
+        private const int PredefinedPriceOrderPriceColumnIndex = MaxOrderSheetColumnIndex + 4;
         private const int PredefinedPriceOrderAmountColumnIndex = MaxOrderSheetColumnIndex + 5;
         private const int PredefinedPriceOrderSumColumnIndex = MaxOrderSheetColumnIndex + 6;
         private const int PaymentMemoColumnIndex = MaxOrderSheetColumnIndex + 7;
@@ -33,6 +33,8 @@ namespace orderProcessor
             worksheet.Cells[sheetRowIndex, UserMemoColumnIndex].Value2 = UserMemoDescription;
             worksheet.Columns[UserMemoColumnIndex].EntireColumn.Style.HorizontalAlignment = XlHAlign.xlHAlignLeft;
             worksheet.Columns[UserMemoColumnIndex].EntireColumn.ColumnWidth = 10;
+            worksheet.Columns[UserMemoColumnIndex].EntireColumn.Style.VerticalAlignment = XlVAlign.xlVAlignCenter;
+            worksheet.Columns[UserMemoColumnIndex].EntireColumn.WrapText = true;
 
             worksheet.Cells[sheetRowIndex, PredefinedPriceOrderNameColumnIndex].Value2 = PredefinedPriceOrderNameDescription;
             worksheet.Columns[PredefinedPriceOrderNameColumnIndex].EntireColumn.Style.HorizontalAlignment = XlHAlign.xlHAlignLeft;
