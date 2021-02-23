@@ -10,11 +10,12 @@ namespace orderProcessor
     public class Controller
     {
         private static Controller controller;
-        private OrderProcessor orderProcessor;
+        private readonly OrderProcessor orderProcessor;
         private readonly XlsxReader xlsxReader;
         private Dictionary<string, int> unarrivedMerchandisesForThisWeek = new Dictionary<string, int>();
         private List<Order> orders = new List<Order>();
         private List<Merchandise> distinctMerchandises = new List<Merchandise>();
+        private const int OldOrderSubstractStep = 1000;
 
         private Controller()
         {
@@ -46,7 +47,7 @@ namespace orderProcessor
                     else
                         return false;
 
-                unarrivedOrdersFromLastWeek.ForEach(o => o.SequenceNumber = -o.SequenceNumber);
+                unarrivedOrdersFromLastWeek.ForEach(o => o.SequenceNumber -= OldOrderSubstractStep);
                 ordersInThisWeek.AddRange(unarrivedOrdersFromLastWeek);
                 orders = ordersInThisWeek.OrderBy(o => o.SequenceNumber).ToList();
                 distinctMerchandises = orders.GroupBy(order => order.Merchandise.OriginalName).Select(grp => grp.First().Merchandise).OrderBy(m => m.OriginalName).ToList();
@@ -75,7 +76,7 @@ namespace orderProcessor
 
         public void Process()
         {
-            orderProcessor.Process(orders, distinctMerchandises, unarrivedMerchandisesForThisWeek);
+            orderProcessor.Process(orders, distinctMerchandises, new Dictionary<string, int>(unarrivedMerchandisesForThisWeek));
         }
 
 

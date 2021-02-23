@@ -23,6 +23,8 @@ namespace orderProcessor
         private const string OrderFinished = "订单完成";
         private const string BarrhavenOrderIndicator = "巴屯";
 
+        private const string SellerMemoOriginalQuantity = "原订";
+
         public OrderProcessor()
         {
         }
@@ -35,8 +37,47 @@ namespace orderProcessor
             var finishedOrders = orders.FindAll(o => (o.OrderStatus == OrderFinished));
             var ongoingOrders = orders.FindAll(o => (o.OrderStatus != OrderBeingCancelled) && (o.OrderStatus != OrderCancelled) && (o.OrderStatus != OrderFinished));
 
-            var arrivedOrders = ongoingOrders.Where(o => !unarrivedMerchandisesForThisWeek.Keys.Contains(o.Merchandise.OriginalName));
-            var unarrivedOrders = ongoingOrders.Where(o => unarrivedMerchandisesForThisWeek.Keys.Contains(o.Merchandise.OriginalName)).ToList();
+            List<Order> arrivedOrders = new List<Order>();
+            List<Order> unarrivedOrders = new List<Order>();
+            foreach (Order order in ongoingOrders)
+            {
+                string unarrivedMerchandiseName = order.Merchandise.OriginalName;
+                if (unarrivedMerchandisesForThisWeek.Keys.Contains(unarrivedMerchandiseName))
+                {
+                    if (unarrivedMerchandisesForThisWeek[unarrivedMerchandiseName] > 0)
+                    {
+                        // split orders if the remaining quantity is less than this order's quantity
+                        if (unarrivedMerchandisesForThisWeek[unarrivedMerchandiseName] < order.Quantity)
+                        {
+                            // clone this order and give remaining quantity to it
+                            var arrivedOrder = Order.Clone(order);
+                            arrivedOrder.Quantity = unarrivedMerchandisesForThisWeek[unarrivedMerchandiseName];
+                            arrivedOrder.Amount = arrivedOrder.Quantity * (order.Amount / order.Quantity);
+                            arrivedOrder.SellerMemo = SellerMemoOriginalQuantity + order.Quantity.ToString();
+                            arrivedOrders.Add(arrivedOrder);
+
+                            // clone this order and give the owned quantity to it
+                            var unarrivedOrder = Order.Clone(order);
+                            unarrivedOrder.Quantity = order.Quantity - unarrivedMerchandisesForThisWeek[unarrivedMerchandiseName];
+                            unarrivedOrder.Amount = unarrivedOrder.Quantity * (order.Amount / order.Quantity);
+                            unarrivedOrder.SellerMemo = SellerMemoOriginalQuantity + order.Quantity.ToString();
+                            unarrivedOrders.Add(unarrivedOrder);
+
+                            unarrivedMerchandisesForThisWeek[unarrivedMerchandiseName] = 0;
+                            continue;
+
+                        }
+                        else
+                            unarrivedMerchandisesForThisWeek[unarrivedMerchandiseName] -= order.Quantity;
+                    }
+                    else
+                    {
+                        unarrivedOrders.Add(order);
+                        continue;
+                    }
+                }
+                arrivedOrders.Add(order);
+            }
 
             var groupedOrders = arrivedOrders.GroupBy(o => new { o.Buyer, o.Reciever });
             var barrhavenGroupedOrders = groupedOrders.Where(ordersInAGroup => ordersInAGroup.Any(o => IsBarrhavenOrder(o)))

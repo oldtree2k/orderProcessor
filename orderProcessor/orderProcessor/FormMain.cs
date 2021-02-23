@@ -68,7 +68,7 @@ namespace orderProcessor
             controller.Process();
 
             btnLoad.Enabled = true;
-            btnProcess.Enabled = true;
+            btnProcess.Enabled = false;
         }
 
         private void tbUnarrivedOrdersFileName_DoubleClick(object sender, EventArgs e)

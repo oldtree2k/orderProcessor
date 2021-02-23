@@ -102,6 +102,17 @@ namespace orderProcessor
             thisOrder.Telephone = lastOrder.Telephone;
         }
 
+        public static Order Clone(Order otherOrder)
+        {
+            Order thisOrder = new Order();
+            CopyWithoutMerchandiseQuantityAmount(thisOrder, otherOrder);
+            thisOrder.MerchandiseName = otherOrder.MerchandiseName;
+            // do not copy Merchandise
+            thisOrder.Amount = otherOrder.Amount;
+            thisOrder.Quantity = otherOrder.Quantity;
+            return thisOrder;
+        }
+
         private string LowerAndTrim(string temp)
         {
             return temp.ToLower().Trim();
