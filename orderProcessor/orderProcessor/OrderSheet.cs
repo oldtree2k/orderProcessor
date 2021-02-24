@@ -13,7 +13,7 @@ namespace orderProcessor
         protected const int MaxOrderSheetColumnIndex = 3;
 
         private const string BuyerDescription = "购买人";
-        private const string SequenceNumberDescription = "接龙号";
+        private const string SequenceNumberDescription = "接龙";
         private const string ReceiverDescription = "收货人";
 
         protected const string TotalDescription = "总计";

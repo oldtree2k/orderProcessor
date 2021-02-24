@@ -63,10 +63,11 @@ namespace orderProcessor
 
                 if (unarrivedMerchandisesToProcess.Keys.Contains(unarrivedMerchandiseName))
                 {
-                    if (unarrivedMerchandisesToProcess[unarrivedMerchandiseName] > 0)
+                    int remainingQuantity = unarrivedMerchandisesToProcess[unarrivedMerchandiseName];
+                    if (remainingQuantity > 0)
                     {
                         // split orders if the remaining quantity is less than this order's quantity
-                        if (unarrivedMerchandisesToProcess[unarrivedMerchandiseName] < order.Quantity)
+                        if (remainingQuantity < order.Quantity)
                         {
                             string newSellerMemo;
                             if (String.IsNullOrEmpty(order.SellerMemo))
@@ -76,14 +77,14 @@ namespace orderProcessor
 
                             // clone this order and give remaining quantity to it
                             var arrivedOrder = Order.Clone(order);
-                            arrivedOrder.Quantity = unarrivedMerchandisesToProcess[unarrivedMerchandiseName];
+                            arrivedOrder.Quantity = remainingQuantity;
                             arrivedOrder.Amount = arrivedOrder.Quantity * (order.Amount / order.Quantity);
                             arrivedOrder.SellerMemo = newSellerMemo;
                             arrivedOrders.Add(arrivedOrder);
 
                             // clone this order and give the owned quantity to it
                             var unarrivedOrder = Order.Clone(order);
-                            unarrivedOrder.Quantity = order.Quantity - unarrivedMerchandisesToProcess[unarrivedMerchandiseName];
+                            unarrivedOrder.Quantity = order.Quantity - remainingQuantity;
                             unarrivedOrder.Amount = unarrivedOrder.Quantity * (order.Amount / order.Quantity);
                             unarrivedOrder.SellerMemo = newSellerMemo;
                             unarrivedOrders.Add(unarrivedOrder);
@@ -168,7 +169,8 @@ namespace orderProcessor
         {
             return order.Merchandise.OriginalName.Contains(BarrhavenOrderIndicator) 
                 || (order.UserMemo != null) && order.UserMemo.Contains(BarrhavenOrderIndicator)
-                || (order.SellerMemo != null) && order.SellerMemo.Contains(BarrhavenOrderIndicator);
+                || (order.SellerMemo != null) && order.SellerMemo.Contains(BarrhavenOrderIndicator)
+                || order.Reciever.Contains(BarrhavenOrderIndicator);
         }
     }
 }
