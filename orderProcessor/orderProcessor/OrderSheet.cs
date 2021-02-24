@@ -12,8 +12,9 @@ namespace orderProcessor
         protected const int ReceiverColumnIndex = 3;
         protected const int MaxOrderSheetColumnIndex = 3;
 
+        // column headers here have to match field names in Order because we might reimport unarrived orders.
         private const string BuyerDescription = "购买人";
-        private const string SequenceNumberDescription = "接龙";
+        private const string SequenceNumberDescription = "接龙号";  
         private const string ReceiverDescription = "收货人";
 
         protected const string TotalDescription = "总计";
