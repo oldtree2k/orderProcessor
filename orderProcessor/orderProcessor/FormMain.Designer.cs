@@ -36,9 +36,9 @@ namespace orderProcessor
             this.lvUnarrivedMerchandises = new System.Windows.Forms.ListView();
             this.lbUnarrivedMerchandises = new System.Windows.Forms.Label();
             this.btnProcess = new System.Windows.Forms.Button();
-            this.lblUnarrivedOrdersFileNameFromLastWeek = new System.Windows.Forms.Label();
             this.tbUnarrivedOrdersFileNameFromLastWeek = new System.Windows.Forms.TextBox();
             this.openUnarrivedOrdersFileDialog = new System.Windows.Forms.OpenFileDialog();
+            this.cbUnarrivedOrdersFileNameFromLastWeek = new System.Windows.Forms.CheckBox();
             this.SuspendLayout();
             // 
             // tbFileName
@@ -47,7 +47,7 @@ namespace orderProcessor
             this.tbFileName.Name = "tbFileName";
             this.tbFileName.Size = new System.Drawing.Size(939, 26);
             this.tbFileName.TabIndex = 0;
-            this.tbFileName.Text = "C:\\order\\0221.xlsx";
+            this.tbFileName.Text = "C:\\order\\0224.xlsx";
             this.tbFileName.DoubleClick += new System.EventHandler(this.tbFileName_DoubleClick);
             // 
             // btnLoad
@@ -104,22 +104,13 @@ namespace orderProcessor
             this.btnProcess.UseVisualStyleBackColor = true;
             this.btnProcess.Click += new System.EventHandler(this.btnProcess_Click);
             // 
-            // lblUnarrivedOrdersFileNameFromLastWeek
-            // 
-            this.lblUnarrivedOrdersFileNameFromLastWeek.AutoSize = true;
-            this.lblUnarrivedOrdersFileNameFromLastWeek.Location = new System.Drawing.Point(12, 76);
-            this.lblUnarrivedOrdersFileNameFromLastWeek.Name = "lblUnarrivedOrdersFileNameFromLastWeek";
-            this.lblUnarrivedOrdersFileNameFromLastWeek.Size = new System.Drawing.Size(169, 20);
-            this.lblUnarrivedOrdersFileNameFromLastWeek.TabIndex = 7;
-            this.lblUnarrivedOrdersFileNameFromLastWeek.Text = "上周未到商品文件名：";
-            // 
             // tbUnarrivedOrdersFileNameFromLastWeek
             // 
+            this.tbUnarrivedOrdersFileNameFromLastWeek.Enabled = false;
             this.tbUnarrivedOrdersFileNameFromLastWeek.Location = new System.Drawing.Point(12, 102);
             this.tbUnarrivedOrdersFileNameFromLastWeek.Name = "tbUnarrivedOrdersFileNameFromLastWeek";
             this.tbUnarrivedOrdersFileNameFromLastWeek.Size = new System.Drawing.Size(939, 26);
             this.tbUnarrivedOrdersFileNameFromLastWeek.TabIndex = 6;
-            this.tbUnarrivedOrdersFileNameFromLastWeek.Text = "C:\\order\\unarrived.xlsx";
             this.tbUnarrivedOrdersFileNameFromLastWeek.DoubleClick += new System.EventHandler(this.tbUnarrivedOrdersFileName_DoubleClick);
             // 
             // openUnarrivedOrdersFileDialog
@@ -128,12 +119,23 @@ namespace orderProcessor
             this.openUnarrivedOrdersFileDialog.InitialDirectory = "C:\\\\order\\";
             this.openUnarrivedOrdersFileDialog.FileOk += new System.ComponentModel.CancelEventHandler(this.openUnarrivedOrdersFileDialog_FileOk);
             // 
+            // cbUnarrivedOrdersFileNameFromLastWeek
+            // 
+            this.cbUnarrivedOrdersFileNameFromLastWeek.AutoSize = true;
+            this.cbUnarrivedOrdersFileNameFromLastWeek.Location = new System.Drawing.Point(12, 72);
+            this.cbUnarrivedOrdersFileNameFromLastWeek.Name = "cbUnarrivedOrdersFileNameFromLastWeek";
+            this.cbUnarrivedOrdersFileNameFromLastWeek.Size = new System.Drawing.Size(195, 24);
+            this.cbUnarrivedOrdersFileNameFromLastWeek.TabIndex = 8;
+            this.cbUnarrivedOrdersFileNameFromLastWeek.Text = "上周未到商品文件名：";
+            this.cbUnarrivedOrdersFileNameFromLastWeek.UseVisualStyleBackColor = true;
+            this.cbUnarrivedOrdersFileNameFromLastWeek.CheckedChanged += new System.EventHandler(this.cbUnarrivedOrdersFileNameFromLastWeek_CheckedChanged);
+            // 
             // FormMain
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(9F, 20F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(1160, 638);
-            this.Controls.Add(this.lblUnarrivedOrdersFileNameFromLastWeek);
+            this.Controls.Add(this.cbUnarrivedOrdersFileNameFromLastWeek);
             this.Controls.Add(this.tbUnarrivedOrdersFileNameFromLastWeek);
             this.Controls.Add(this.btnProcess);
             this.Controls.Add(this.lbUnarrivedMerchandises);
@@ -157,9 +159,9 @@ namespace orderProcessor
         private System.Windows.Forms.ListView lvUnarrivedMerchandises;
         private System.Windows.Forms.Label lbUnarrivedMerchandises;
         private System.Windows.Forms.Button btnProcess;
-        private System.Windows.Forms.Label lblUnarrivedOrdersFileNameFromLastWeek;
         private System.Windows.Forms.TextBox tbUnarrivedOrdersFileNameFromLastWeek;
         private System.Windows.Forms.OpenFileDialog openUnarrivedOrdersFileDialog;
+        private System.Windows.Forms.CheckBox cbUnarrivedOrdersFileNameFromLastWeek;
     }
 }
 

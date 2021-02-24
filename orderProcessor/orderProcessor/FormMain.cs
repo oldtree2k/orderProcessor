@@ -81,5 +81,11 @@ namespace orderProcessor
         {
             tbUnarrivedOrdersFileNameFromLastWeek.Text = openUnarrivedOrdersFileDialog.FileName;
         }
+
+        private void cbUnarrivedOrdersFileNameFromLastWeek_CheckedChanged(object sender, EventArgs e)
+        {
+            tbUnarrivedOrdersFileNameFromLastWeek.Enabled = cbUnarrivedOrdersFileNameFromLastWeek.Checked;
+            tbUnarrivedOrdersFileNameFromLastWeek.Text = cbUnarrivedOrdersFileNameFromLastWeek.Checked ? @"C:\order\unarrived.xlsx" : "";
+        }
     }
 }
