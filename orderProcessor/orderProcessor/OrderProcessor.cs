@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Collections.Immutable;
 using System.Linq;
 using System.Windows.Forms;
 using Microsoft.Office.Interop.Excel;
@@ -12,7 +13,8 @@ namespace orderProcessor
         private const string WorksheetMerchandisesSum = "商品汇总";
         private const string WorksheetDispatchBarrhaven = "巴屯派送明细";
         private const string WorksheetDispatchKanata = "卡屯派送明细";
-        private const string WorksheetDispatchCancelled = "取消订单";
+        private const string WorksheetDispatchUserCancelled = "用户取消订单";
+        private const string WorksheetDispatchSellerCancelled = "群主取消订单";
         private const string WorksheetDispatchFinished = "完成订单";
 
         private const string ExportFileName = @"C:\order\export.xlsx";
@@ -29,46 +31,63 @@ namespace orderProcessor
         {
         }
 
-        public void Process(List<Order> orders, List<Merchandise> distinctMerchandises, Dictionary<string, int> unarrivedMerchandisesForThisWeek)
+        public void Process(List<Order> orders, List<Merchandise> distinctMerchandises, ImmutableDictionary<string, int> unarrivedMerchandisesForThisWeek)
         {
             DateTime start = DateTime.Now;
 
-            var cancelledOrders = orders.FindAll(o => (o.OrderStatus == OrderBeingCancelled) || (o.OrderStatus == OrderCancelled));
+            HashSet<string> sellerCancelledMerchandises = new HashSet<string>();
+            Dictionary<string, int> unarrivedMerchandisesToProcess = new Dictionary<string, int>();
+            foreach (KeyValuePair<string, int> merchandise in unarrivedMerchandisesForThisWeek)
+            {
+                // if the arrived quantity is negative, it means seller want to remove this merchandise and all associated orders
+                if (merchandise.Value < 0)
+                    sellerCancelledMerchandises.Add(merchandise.Key);
+                else
+                    unarrivedMerchandisesToProcess.Add(merchandise.Key, merchandise.Value);
+            }
+            var ongingMerchandises =  distinctMerchandises.FindAll(m => !sellerCancelledMerchandises.Contains(m.OriginalName));
+
+            var userCancelledOrders = orders.FindAll(o => (o.OrderStatus == OrderBeingCancelled) || (o.OrderStatus == OrderCancelled));
             var finishedOrders = orders.FindAll(o => (o.OrderStatus == OrderFinished));
-            var ongoingOrders = orders.FindAll(o => (o.OrderStatus != OrderBeingCancelled) && (o.OrderStatus != OrderCancelled) && (o.OrderStatus != OrderFinished));
+            var sellerCancelledOrders = orders.FindAll(o => sellerCancelledMerchandises.Contains(o.Merchandise.OriginalName));
+            var ongoingOrders = orders.FindAll(o => (o.OrderStatus != OrderBeingCancelled) 
+                                                    && (o.OrderStatus != OrderCancelled) 
+                                                    && (o.OrderStatus != OrderFinished) 
+                                                    && !sellerCancelledMerchandises.Contains(o.Merchandise.OriginalName));
 
             List<Order> arrivedOrders = new List<Order>();
             List<Order> unarrivedOrders = new List<Order>();
             foreach (Order order in ongoingOrders)
             {
                 string unarrivedMerchandiseName = order.Merchandise.OriginalName;
-                if (unarrivedMerchandisesForThisWeek.Keys.Contains(unarrivedMerchandiseName))
+
+                if (unarrivedMerchandisesToProcess.Keys.Contains(unarrivedMerchandiseName))
                 {
-                    if (unarrivedMerchandisesForThisWeek[unarrivedMerchandiseName] > 0)
+                    if (unarrivedMerchandisesToProcess[unarrivedMerchandiseName] > 0)
                     {
                         // split orders if the remaining quantity is less than this order's quantity
-                        if (unarrivedMerchandisesForThisWeek[unarrivedMerchandiseName] < order.Quantity)
+                        if (unarrivedMerchandisesToProcess[unarrivedMerchandiseName] < order.Quantity)
                         {
                             // clone this order and give remaining quantity to it
                             var arrivedOrder = Order.Clone(order);
-                            arrivedOrder.Quantity = unarrivedMerchandisesForThisWeek[unarrivedMerchandiseName];
+                            arrivedOrder.Quantity = unarrivedMerchandisesToProcess[unarrivedMerchandiseName];
                             arrivedOrder.Amount = arrivedOrder.Quantity * (order.Amount / order.Quantity);
                             arrivedOrder.SellerMemo = SellerMemoOriginalQuantity + order.Quantity.ToString();
                             arrivedOrders.Add(arrivedOrder);
 
                             // clone this order and give the owned quantity to it
                             var unarrivedOrder = Order.Clone(order);
-                            unarrivedOrder.Quantity = order.Quantity - unarrivedMerchandisesForThisWeek[unarrivedMerchandiseName];
+                            unarrivedOrder.Quantity = order.Quantity - unarrivedMerchandisesToProcess[unarrivedMerchandiseName];
                             unarrivedOrder.Amount = unarrivedOrder.Quantity * (order.Amount / order.Quantity);
                             unarrivedOrder.SellerMemo = SellerMemoOriginalQuantity + order.Quantity.ToString();
                             unarrivedOrders.Add(unarrivedOrder);
 
-                            unarrivedMerchandisesForThisWeek[unarrivedMerchandiseName] = 0;
+                            unarrivedMerchandisesToProcess[unarrivedMerchandiseName] = 0;
                             continue;
 
                         }
                         else
-                            unarrivedMerchandisesForThisWeek[unarrivedMerchandiseName] -= order.Quantity;
+                            unarrivedMerchandisesToProcess[unarrivedMerchandiseName] -= order.Quantity;
                     }
                     else
                     {
@@ -96,19 +115,22 @@ namespace orderProcessor
             Workbook workbook = application.Workbooks.Add(Type.Missing);
 
             // write merchandise total
-            new MerchandiseOrderSheet(application, workbook, distinctMerchandises, ongoingOrders, WorksheetMerchandisesSum).Create();
+            new MerchandiseOrderSheet(application, workbook, ongingMerchandises, ongoingOrders, WorksheetMerchandisesSum).Create();
 
             // write barrhaven dispatch
-            GenerateDispatchOrders(application, workbook, distinctMerchandises, barrhavenGroupedOrders, WorksheetDispatchBarrhaven);
+            GenerateDispatchOrders(application, workbook, ongingMerchandises, barrhavenGroupedOrders, WorksheetDispatchBarrhaven);
 
             // write kanata dispatch
-            GenerateDispatchOrders(application, workbook, distinctMerchandises, kanataGroupedOrders, WorksheetDispatchKanata);
+            GenerateDispatchOrders(application, workbook, ongingMerchandises, kanataGroupedOrders, WorksheetDispatchKanata);
+
+            // write user cancelled orders
+            GenerateDispatchOrders(application, workbook, ongingMerchandises, userCancelledOrders, WorksheetDispatchUserCancelled);
+
+            // write seller cancelled orders
+            GenerateDispatchOrders(application, workbook, ongingMerchandises, sellerCancelledOrders, WorksheetDispatchSellerCancelled);
 
             // write cancelled orders
-            GenerateDispatchOrders(application, workbook, distinctMerchandises, cancelledOrders, WorksheetDispatchCancelled);
-
-            // write cancelled orders
-            GenerateDispatchOrders(application, workbook, distinctMerchandises, finishedOrders, WorksheetDispatchFinished);
+            GenerateDispatchOrders(application, workbook, ongingMerchandises, finishedOrders, WorksheetDispatchFinished);
 
             MessageBox.Show((DateTime.Now - start).TotalSeconds.ToString());
 
@@ -120,7 +142,7 @@ namespace orderProcessor
             {
                 Workbook workbookUnarrived = application.Workbooks.Add(Type.Missing);
                 // unarrived merchandises orders
-                new UnarrivedOrderSheet(application, workbookUnarrived, distinctMerchandises, unarrivedOrders, WorksheetUnarrived).Create();
+                new UnarrivedOrderSheet(application, workbookUnarrived, ongingMerchandises, unarrivedOrders, WorksheetUnarrived).Create();
                 // save the application  
                 workbookUnarrived.SaveAs(UnarrivedFileName, Type.Missing, Type.Missing, Type.Missing, Type.Missing, Type.Missing, XlSaveAsAccessMode.xlExclusive, Type.Missing, Type.Missing, Type.Missing, Type.Missing);
             }

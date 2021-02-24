@@ -1,12 +1,8 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.ComponentModel;
-using System.Data;
-using System.Drawing;
 using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using System.Windows.Forms;
+using System.Collections.Immutable;
 
 namespace orderProcessor
 {
@@ -69,7 +65,7 @@ namespace orderProcessor
                 if (row.NotArrived)
                     unarrivedMerchandises.Add(row.Name, row.ArrivedQuantity);
             });
-            controller.SetUnarrivedMerchandisesForThisWeek(unarrivedMerchandises);
+            controller.SetUnarrivedMerchandisesForThisWeek(unarrivedMerchandises.ToImmutableDictionary());
 
             this.Close();
         }

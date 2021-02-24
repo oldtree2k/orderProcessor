@@ -45,9 +45,9 @@ namespace orderProcessor
             this.lbSelect.AutoSize = true;
             this.lbSelect.Location = new System.Drawing.Point(12, 11);
             this.lbSelect.Name = "lbSelect";
-            this.lbSelect.Size = new System.Drawing.Size(153, 20);
+            this.lbSelect.Size = new System.Drawing.Size(359, 20);
             this.lbSelect.TabIndex = 1;
-            this.lbSelect.Text = "请选择未到货商品：";
+            this.lbSelect.Text = "请选择未到货商品（取消商品和订单请输入-1）：";
             // 
             // btnOK
             // 

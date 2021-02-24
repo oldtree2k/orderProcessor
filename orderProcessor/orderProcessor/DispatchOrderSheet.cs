@@ -14,6 +14,7 @@ namespace orderProcessor
         private const string PredefinedPriceOrderAmountDescription = "小计";
         private const string PredefinedPriceOrderSumDescription = "合计";
         private const string PaymentInfoDescription = "付款信息";
+        private const string SellerMemoDescription = "群主备注";
 
         private const int UserMemoColumnIndex = MaxOrderSheetColumnIndex + 1;
         private const int PredefinedPriceOrderNameColumnIndex = MaxOrderSheetColumnIndex + 2;
@@ -21,7 +22,8 @@ namespace orderProcessor
         private const int PredefinedPriceOrderPriceColumnIndex = MaxOrderSheetColumnIndex + 4;
         private const int PredefinedPriceOrderAmountColumnIndex = MaxOrderSheetColumnIndex + 5;
         private const int PredefinedPriceOrderSumColumnIndex = MaxOrderSheetColumnIndex + 6;
-        private const int PaymentMemoColumnIndex = MaxOrderSheetColumnIndex + 7;
+        private const int PaymentInfoColumnIndex = MaxOrderSheetColumnIndex + 7;
+        private const int SellerMemoColumnIndex = MaxOrderSheetColumnIndex + 8;
 
         private const int FirstDataRowIndex = 2;
 
@@ -53,8 +55,11 @@ namespace orderProcessor
             worksheet.Columns[PredefinedPriceOrderSumColumnIndex].EntireColumn.Style.HorizontalAlignment = XlHAlign.xlHAlignGeneral;
             worksheet.Columns[PredefinedPriceOrderSumColumnIndex].EntireColumn.Style.VerticalAlignment = XlVAlign.xlVAlignCenter;
 
-            worksheet.Cells[sheetRowIndex, PaymentMemoColumnIndex].Value2 = PaymentInfoDescription;
-            worksheet.Columns[PaymentMemoColumnIndex].EntireColumn.Style.HorizontalAlignment = XlHAlign.xlHAlignLeft;
+            worksheet.Cells[sheetRowIndex, PaymentInfoColumnIndex].Value2 = PaymentInfoDescription;
+            worksheet.Columns[PaymentInfoColumnIndex].EntireColumn.Style.HorizontalAlignment = XlHAlign.xlHAlignLeft;
+
+            worksheet.Cells[sheetRowIndex, SellerMemoColumnIndex].Value2 = SellerMemoDescription;
+            worksheet.Columns[SellerMemoColumnIndex].EntireColumn.Style.HorizontalAlignment = XlHAlign.xlHAlignLeft;
         }
 
         protected override void WriteSumRowsExtra(int sheetRowIndex)
@@ -106,6 +111,7 @@ namespace orderProcessor
                         worksheet.Cells[sheetRowIndex, PredefinedPriceOrderQuantityColumnIndex].Value2 = samePersonOrder.Quantity;
                         double amount = samePersonOrder.Merchandise.NeedWeight ? 0 : samePersonOrder.Amount;
                         worksheet.Cells[sheetRowIndex, PredefinedPriceOrderAmountColumnIndex].Value2 = amount;
+                        worksheet.Cells[sheetRowIndex, SellerMemoColumnIndex].Value2 = samePersonOrder.SellerMemo;
 
                         if (greyRow)
                         {
@@ -134,7 +140,7 @@ namespace orderProcessor
                 MergeRows(firstRowIndex, lastRowIndex, BuyerColumnIndex);
                 MergeRows(firstRowIndex, lastRowIndex, ReceiverColumnIndex);
                 MergeRows(firstRowIndex, lastRowIndex, PredefinedPriceOrderSumColumnIndex);
-                MergeRows(firstRowIndex, lastRowIndex, PaymentMemoColumnIndex);
+                MergeRows(firstRowIndex, lastRowIndex, PaymentInfoColumnIndex);
             }
 
             SetColumnSum(firstRowIndex, lastRowIndex, PredefinedPriceOrderAmountColumnIndex, firstRowIndex, PredefinedPriceOrderSumColumnIndex);

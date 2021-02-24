@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Collections.Immutable;
 using System.ComponentModel;
 using System.Windows.Forms;
 
@@ -46,7 +47,7 @@ namespace orderProcessor
             lvUnarrivedMerchandises.Columns.Add("商品名称", 300, HorizontalAlignment.Left);
             lvUnarrivedMerchandises.Columns.Add("到货数量", 100, HorizontalAlignment.Left);
             lvUnarrivedMerchandises.View = View.Details;
-            Dictionary<string, int> unarrivedMerchandises = controller.GetUnarrivedMerchandises();
+            ImmutableDictionary<string, int> unarrivedMerchandises = controller.GetUnarrivedMerchandises();
             ListViewItem[] items = new ListViewItem[unarrivedMerchandises.Count];
             int index = 0;
             foreach (KeyValuePair<string, int> unarrivedMerchandise in unarrivedMerchandises)

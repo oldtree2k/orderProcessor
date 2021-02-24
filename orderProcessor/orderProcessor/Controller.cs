@@ -2,8 +2,7 @@
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+using System.Collections.Immutable;
 
 namespace orderProcessor
 {
@@ -12,7 +11,7 @@ namespace orderProcessor
         private static Controller controller;
         private readonly OrderProcessor orderProcessor;
         private readonly XlsxReader xlsxReader;
-        private Dictionary<string, int> unarrivedMerchandisesForThisWeek = new Dictionary<string, int>();
+        private ImmutableDictionary<string, int> unarrivedMerchandisesForThisWeek;
         private List<Order> orders = new List<Order>();
         private List<Merchandise> distinctMerchandises = new List<Merchandise>();
         private const int OldOrderSubstractStep = 1000;
@@ -64,19 +63,19 @@ namespace orderProcessor
             return distinctMerchandises;
         }
 
-        public void SetUnarrivedMerchandisesForThisWeek(Dictionary<string, int> unarrivedMerchandisesForThisWeek)
+        public void SetUnarrivedMerchandisesForThisWeek(ImmutableDictionary<string, int> unarrivedMerchandisesForThisWeek)
         {
             this.unarrivedMerchandisesForThisWeek = unarrivedMerchandisesForThisWeek;
         }
 
-        public Dictionary<string, int> GetUnarrivedMerchandises()
+        public ImmutableDictionary<string, int> GetUnarrivedMerchandises()
         {
             return this.unarrivedMerchandisesForThisWeek;
         }
 
         public void Process()
         {
-            orderProcessor.Process(orders, distinctMerchandises, new Dictionary<string, int>(unarrivedMerchandisesForThisWeek));
+            orderProcessor.Process(orders, distinctMerchandises, unarrivedMerchandisesForThisWeek);
         }
 
 
