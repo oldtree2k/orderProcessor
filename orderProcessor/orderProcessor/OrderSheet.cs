@@ -48,6 +48,7 @@ namespace orderProcessor
         private void WriteFirstRow(int sheetRowIndex)
         {
             worksheet.Cells[sheetRowIndex, SequenceNumberColumnIndex].Value2 = SequenceNumberDescription;
+            worksheet.Columns[SequenceNumberColumnIndex].EntireColumn.ColumnWidth = 5;
             worksheet.Columns[SequenceNumberColumnIndex].EntireColumn.Style.HorizontalAlignment = XlHAlign.xlHAlignGeneral;
 
             worksheet.Cells[sheetRowIndex, BuyerColumnIndex].Value2 = BuyerDescription;
