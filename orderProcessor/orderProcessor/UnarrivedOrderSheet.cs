@@ -89,7 +89,7 @@ namespace orderProcessor
                 worksheet.Cells[sheetRowIndex, ReceiverColumnIndex].Value2 = order.Reciever;
                 worksheet.Cells[sheetRowIndex, SequenceNumberColumnIndex].Value2 = order.SequenceNumber;
 
-                worksheet.Cells[sheetRowIndex, ColumnIndexOrderNumber].Value2 = order.OrderNumber.ToString();
+                worksheet.Cells[sheetRowIndex, ColumnIndexOrderNumber].Value2 = order.OrderNumber;
 
                 worksheet.Cells[sheetRowIndex, ColumnIndexMerchandiseName].Value2 = order.MerchandiseName;
 
@@ -99,7 +99,7 @@ namespace orderProcessor
 
                 worksheet.Cells[sheetRowIndex, ColumnIndexOrderStatus].Value2 = order.OrderStatus;
 
-                worksheet.Cells[sheetRowIndex, ColumnIndexOrderTime].Value2 = order.OrderTime.ToString("yyyy-MM-dd HH:mm:ss");
+                worksheet.Cells[sheetRowIndex, ColumnIndexOrderTime].Value2 = order.OrderTime;
 
                 worksheet.Cells[sheetRowIndex, ColumnIndexUserMemo].Value2 = order.UserMemo;
 
@@ -107,7 +107,7 @@ namespace orderProcessor
 
                 worksheet.Cells[sheetRowIndex, ColumnIndexPickupPlace].Value2 = order.PickupPlace;
 
-                worksheet.Cells[sheetRowIndex, ColumnIndexTelephone].Value2 = order.Telephone.ToString();
+                worksheet.Cells[sheetRowIndex, ColumnIndexTelephone].Value2 = order.Telephone;
                 sheetRowIndex++;
             }
             return sheetRowIndex;

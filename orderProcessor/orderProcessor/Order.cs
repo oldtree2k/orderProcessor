@@ -10,7 +10,7 @@ namespace orderProcessor
         private string receiver;
 
         [ExcelColumn("订单号")] //maps the "Name" property to the "Company Title" column
-        public long OrderNumber { get; set; }
+        public string OrderNumber { get; set; }
 
         [ExcelColumn("接龙号")]
         public long SequenceNumber { get; set; }
@@ -53,7 +53,7 @@ namespace orderProcessor
         public string OrderStatus { get; set; }
 
         [ExcelColumn("下单时间")]
-        public DateTime OrderTime { get; set; }
+        public string OrderTime { get; set; }
 
         [ExcelColumn("用户备注")]
         public string UserMemo { get; set; }

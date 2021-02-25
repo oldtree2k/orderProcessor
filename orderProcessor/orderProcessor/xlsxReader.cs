@@ -29,7 +29,7 @@ namespace orderProcessor
             var normalizedOrders = orders.ToList();
             normalizedOrders.ForEach(order =>
             {
-                if (order.OrderNumber == 0)
+                if (order.SequenceNumber == 0)
                     Order.CopyWithoutMerchandiseQuantityAmount(order, lastOrder);
                 else
                     lastOrder = Order.CloneWithoutMerchandiseQuantityAmount(order);
