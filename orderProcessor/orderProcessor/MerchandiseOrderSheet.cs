@@ -8,13 +8,29 @@ namespace orderProcessor
     public class MerchandiseOrderSheet : OrderSheet
     {
         private const int FirstMerchandiseColumnIndex = MaxOrderSheetColumnIndex + 1;
-        private const int ExtraRowIndexForTotal = 2;
-        private const int FirstDataRowIndex = 3;
+        private const int ExtraRowIndexForTotal = 3;
+        private const int FirstDataRowIndex = 4;
 
         public MerchandiseOrderSheet(Application application, Workbook workbook, List<Merchandise> distinctSortedMerchandises, List<Order> sortedOrders, string worksheetName) : base(application, workbook, distinctSortedMerchandises, sortedOrders, worksheetName)
         { }
 
-        protected override void WriteFirstRowExtra(int sheetRowIndex)
+        protected override void WriteSheetNameRowExtra(int sheetRowIndex)
+        {
+            MergeColumnsInARow(1, MaxOrderSheetColumnIndex + distinctSortedMerchandises.Count, sheetRowIndex);
+        }
+
+        protected override void SetColumnStyleExtra(int sheetRowIndex)
+        {
+            int columnIndex = FirstMerchandiseColumnIndex;
+            //Add merchandises columns
+            foreach (Merchandise merchandise in distinctSortedMerchandises)
+            {
+                getRangeInAColumn(FirstDataRowIndex, sheetRowIndex, columnIndex).HorizontalAlignment = XlHAlign.xlHAlignLeft;
+                columnIndex++;
+            }
+        }
+
+        protected override void WriteColumnNameRowExtra(int sheetRowIndex)
         {
             int columnIndex = FirstMerchandiseColumnIndex;
             //Add merchandises columns

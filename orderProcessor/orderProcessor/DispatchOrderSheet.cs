@@ -21,38 +21,58 @@ namespace orderProcessor
         private const int PredefinedPriceOrderSumColumnIndex = MaxOrderSheetColumnIndex + 5;
         private const int PaymentInfoColumnIndex = MaxOrderSheetColumnIndex + 6;
 
-        private const int FirstDataRowIndex = 2;
+        private const int FirstDataRowIndex = 3;
 
         public DispatchOrderSheet(Application application, Workbook workbook, List<Merchandise> distinctSortedMerchandises, List<Order> sortedOrders, string worksheetName) : base(application, workbook, distinctSortedMerchandises, sortedOrders, worksheetName)
         { }
 
-        protected override void WriteFirstRowExtra(int sheetRowIndex)
+        protected override void WriteSheetNameRowExtra(int sheetRowIndex)
+        {
+            MergeColumnsInARow(1, PaymentInfoColumnIndex, sheetRowIndex);
+        }
+
+        protected override void SetColumnStyleExtra(int sheetRowIndex)
+        {
+            getRangeInAColumn(FirstDataRowIndex, sheetRowIndex, PredefinedPriceOrderNameColumnIndex).HorizontalAlignment = XlHAlign.xlHAlignLeft;
+            getRangeInAColumn(FirstDataRowIndex, sheetRowIndex, PredefinedPriceOrderNameColumnIndex).VerticalAlignment = XlVAlign.xlVAlignCenter;
+
+            getRangeInAColumn(FirstDataRowIndex, sheetRowIndex, PredefinedPriceOrderQuantityColumnIndex).HorizontalAlignment = XlHAlign.xlHAlignGeneral;
+            getRangeInAColumn(FirstDataRowIndex, sheetRowIndex, PredefinedPriceOrderQuantityColumnIndex).VerticalAlignment = XlVAlign.xlVAlignCenter;
+
+            getRangeInAColumn(FirstDataRowIndex, sheetRowIndex, PredefinedPriceOrderPriceColumnIndex).HorizontalAlignment = XlHAlign.xlHAlignGeneral;
+            getRangeInAColumn(FirstDataRowIndex, sheetRowIndex, PredefinedPriceOrderPriceColumnIndex).VerticalAlignment = XlVAlign.xlVAlignCenter;
+
+            getRangeInAColumn(FirstDataRowIndex, sheetRowIndex, PredefinedPriceOrderAmountColumnIndex).HorizontalAlignment = XlHAlign.xlHAlignGeneral;
+            getRangeInAColumn(FirstDataRowIndex, sheetRowIndex, PredefinedPriceOrderAmountColumnIndex).VerticalAlignment = XlVAlign.xlVAlignCenter;
+
+            getRangeInAColumn(FirstDataRowIndex, sheetRowIndex, PredefinedPriceOrderSumColumnIndex).HorizontalAlignment = XlHAlign.xlHAlignGeneral;
+            getRangeInAColumn(FirstDataRowIndex, sheetRowIndex, PredefinedPriceOrderSumColumnIndex).VerticalAlignment = XlVAlign.xlVAlignCenter;
+            
+            getRangeInAColumn(FirstDataRowIndex, sheetRowIndex, PaymentInfoColumnIndex).HorizontalAlignment = XlHAlign.xlHAlignLeft;
+            getRangeInAColumn(FirstDataRowIndex, sheetRowIndex, PaymentInfoColumnIndex).VerticalAlignment = XlVAlign.xlVAlignCenter;
+        }
+
+        protected override void WriteColumnNameRowExtra(int sheetRowIndex)
         {
             worksheet.Cells[sheetRowIndex, PredefinedPriceOrderNameColumnIndex].Value2 = PredefinedPriceOrderNameDescription;
-            worksheet.Columns[PredefinedPriceOrderNameColumnIndex].EntireColumn.Style.HorizontalAlignment = XlHAlign.xlHAlignLeft;
             worksheet.Columns[PredefinedPriceOrderNameColumnIndex].EntireColumn.ColumnWidth = 20;
+            worksheet.Columns[PredefinedPriceOrderNameColumnIndex].EntireColumn.WrapText = true;
 
             worksheet.Cells[sheetRowIndex, PredefinedPriceOrderQuantityColumnIndex].Value2 = PredefinedPriceOrderQuantityDescription;
-            worksheet.Columns[PredefinedPriceOrderQuantityColumnIndex].EntireColumn.ColumnWidth = 4;
-            worksheet.Columns[PredefinedPriceOrderQuantityColumnIndex].EntireColumn.Style.HorizontalAlignment = XlHAlign.xlHAlignGeneral;
+            worksheet.Columns[PredefinedPriceOrderQuantityColumnIndex].EntireColumn.ColumnWidth = 3;
 
             worksheet.Cells[sheetRowIndex, PredefinedPriceOrderPriceColumnIndex].Value2 = PredefinedPriceOrderPriceDescription;
-            worksheet.Columns[PredefinedPriceOrderPriceColumnIndex].EntireColumn.ColumnWidth = 5;
-            worksheet.Columns[PredefinedPriceOrderPriceColumnIndex].EntireColumn.Style.HorizontalAlignment = XlHAlign.xlHAlignGeneral;
+            worksheet.Columns[PredefinedPriceOrderPriceColumnIndex].EntireColumn.ColumnWidth = 6;
 
             worksheet.Cells[sheetRowIndex, PredefinedPriceOrderAmountColumnIndex].Value2 = PredefinedPriceOrderAmountDescription;
             worksheet.Columns[PredefinedPriceOrderAmountColumnIndex].EntireColumn.ColumnWidth = 6;
-            worksheet.Columns[PredefinedPriceOrderAmountColumnIndex].EntireColumn.Style.HorizontalAlignment = XlHAlign.xlHAlignGeneral;
+            
 
             worksheet.Cells[sheetRowIndex, PredefinedPriceOrderSumColumnIndex].Value2 = PredefinedPriceOrderSumDescription;
             worksheet.Columns[PredefinedPriceOrderSumColumnIndex].EntireColumn.ColumnWidth = 6;
-            worksheet.Columns[PredefinedPriceOrderSumColumnIndex].EntireColumn.Style.HorizontalAlignment = XlHAlign.xlHAlignGeneral;
-            worksheet.Columns[PredefinedPriceOrderSumColumnIndex].EntireColumn.Style.VerticalAlignment = XlVAlign.xlVAlignCenter;
 
             worksheet.Cells[sheetRowIndex, PaymentInfoColumnIndex].Value2 = PaymentInfoDescription;
             worksheet.Columns[PaymentInfoColumnIndex].EntireColumn.ColumnWidth = 10;
-            worksheet.Columns[PaymentInfoColumnIndex].EntireColumn.Style.HorizontalAlignment = XlHAlign.xlHAlignLeft;
-            worksheet.Columns[PaymentInfoColumnIndex].EntireColumn.Style.VerticalAlignment = XlVAlign.xlVAlignCenter;
             worksheet.Columns[PaymentInfoColumnIndex].EntireColumn.WrapText = true;
         }
 
@@ -121,7 +141,7 @@ namespace orderProcessor
                         }
                         sheetRowIndex++;
                     }
-                    MergeRows(firstRowIndexForThisSequenceNumber, sheetRowIndex - 1 , SequenceNumberColumnIndex);
+                    MergeRowsInAColumn(firstRowIndexForThisSequenceNumber, sheetRowIndex - 1 , SequenceNumberColumnIndex);
                 }
 
                 greyRow = !greyRow;
@@ -135,10 +155,10 @@ namespace orderProcessor
         {
             if (firstRowIndex != lastRowIndex)
             {
-                MergeRows(firstRowIndex, lastRowIndex, BuyerColumnIndex);
-                MergeRows(firstRowIndex, lastRowIndex, ReceiverColumnIndex);
-                MergeRows(firstRowIndex, lastRowIndex, PredefinedPriceOrderSumColumnIndex);
-                MergeRows(firstRowIndex, lastRowIndex, PaymentInfoColumnIndex);
+                MergeRowsInAColumn(firstRowIndex, lastRowIndex, BuyerColumnIndex);
+                MergeRowsInAColumn(firstRowIndex, lastRowIndex, ReceiverColumnIndex);
+                MergeRowsInAColumn(firstRowIndex, lastRowIndex, PredefinedPriceOrderSumColumnIndex);
+                MergeRowsInAColumn(firstRowIndex, lastRowIndex, PaymentInfoColumnIndex);
             }
 
             SetColumnSum(firstRowIndex, lastRowIndex, PredefinedPriceOrderAmountColumnIndex, firstRowIndex, PredefinedPriceOrderSumColumnIndex);

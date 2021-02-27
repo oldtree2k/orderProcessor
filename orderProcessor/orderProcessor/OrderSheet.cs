@@ -12,6 +12,9 @@ namespace orderProcessor
         protected const int ReceiverColumnIndex = 3;
         protected const int MaxOrderSheetColumnIndex = 3;
 
+        private const int WorksheetNameRowIndex = 1;
+        private const int ColumnNameRowIndex = 2;
+
         // column headers here have to match field names in Order because we might reimport unarrived orders.
         private const string BuyerDescription = "购买人";
         private const string SequenceNumberDescription = "接龙号";  
@@ -43,28 +46,33 @@ namespace orderProcessor
 
         public void Create()
         {
-            WriteFirstRow(1);
+            WriteSheetNameRow(WorksheetNameRowIndex);
+            // write column names
+            WriteColumnNameRow(ColumnNameRowIndex);
         }
 
-        private void WriteFirstRow(int sheetRowIndex)
+        private void WriteSheetNameRow(int sheetRowIndex)
+        {
+            // write worksheet name
+            worksheet.Cells[sheetRowIndex, 1].Value2 = worksheet.Name;
+            worksheet.Cells[sheetRowIndex, 1].Style.HorizontalAlignment = XlHAlign.xlHAlignCenter;
+            WriteSheetNameRowExtra(sheetRowIndex);
+        }
+
+        private void WriteColumnNameRow(int sheetRowIndex)
         {
             worksheet.Cells[sheetRowIndex, SequenceNumberColumnIndex].Value2 = SequenceNumberDescription;
             worksheet.Columns[SequenceNumberColumnIndex].EntireColumn.ColumnWidth = 3.5;
-            worksheet.Columns[SequenceNumberColumnIndex].EntireColumn.Style.HorizontalAlignment = XlHAlign.xlHAlignGeneral;
-
+            
             worksheet.Cells[sheetRowIndex, BuyerColumnIndex].Value2 = BuyerDescription;
             worksheet.Columns[BuyerColumnIndex].EntireColumn.ColumnWidth = 15;
-            worksheet.Columns[BuyerColumnIndex].EntireColumn.Style.HorizontalAlignment = XlHAlign.xlHAlignLeft;
-            worksheet.Columns[BuyerColumnIndex].EntireColumn.Style.VerticalAlignment = XlVAlign.xlVAlignCenter;
             worksheet.Columns[BuyerColumnIndex].EntireColumn.WrapText = true;
 
             worksheet.Cells[sheetRowIndex, ReceiverColumnIndex].Value2 = ReceiverDescription;
             worksheet.Columns[ReceiverColumnIndex].EntireColumn.ColumnWidth = 10;
-            worksheet.Columns[ReceiverColumnIndex].EntireColumn.Style.HorizontalAlignment = XlHAlign.xlHAlignLeft;
-            worksheet.Columns[ReceiverColumnIndex].EntireColumn.Style.VerticalAlignment = XlVAlign.xlVAlignCenter;
             worksheet.Columns[ReceiverColumnIndex].EntireColumn.WrapText = true;
 
-            WriteFirstRowExtra(sheetRowIndex);
+            WriteColumnNameRowExtra(sheetRowIndex);
 
             WriteOrders();
         }
@@ -79,7 +87,21 @@ namespace orderProcessor
         private void WriteSumRows(int sheetRowIndex)
         {
             WriteSumRowsExtra(sheetRowIndex);
+            SetColumnStyle(sheetRowIndex);
+        }
 
+        private void SetColumnStyle(int sheetRowIndex)
+        {
+            getRangeInAColumn(ColumnNameRowIndex, sheetRowIndex, SequenceNumberColumnIndex).HorizontalAlignment = XlHAlign.xlHAlignGeneral;
+            getRangeInAColumn(ColumnNameRowIndex, sheetRowIndex, SequenceNumberColumnIndex).VerticalAlignment = XlVAlign.xlVAlignCenter;
+
+            getRangeInAColumn(ColumnNameRowIndex, sheetRowIndex, BuyerColumnIndex).HorizontalAlignment = XlHAlign.xlHAlignLeft;
+            getRangeInAColumn(ColumnNameRowIndex, sheetRowIndex, BuyerColumnIndex).VerticalAlignment = XlVAlign.xlVAlignCenter;
+
+            getRangeInAColumn(ColumnNameRowIndex, sheetRowIndex, ReceiverColumnIndex).HorizontalAlignment = XlHAlign.xlHAlignLeft;
+            getRangeInAColumn(ColumnNameRowIndex, sheetRowIndex, ReceiverColumnIndex).VerticalAlignment = XlVAlign.xlVAlignCenter;
+
+            SetColumnStyleExtra(sheetRowIndex);
         }
 
         protected void SetColumnSum(int firstRowIndex, int lastRowIndex, int columnIndex, int sumRowIndex, int sumColumnIndex)
@@ -96,18 +118,35 @@ namespace orderProcessor
                 + ":" + worksheet.Cells[lastRowIndex , columnIndex].Address + ")";
         }
 
-        protected void MergeRows(int firstRowIndex, int lastRowIndex, int columnIndex)
+        protected void MergeRowsInAColumn(int firstRowIndex, int lastRowIndex, int columnIndex)
         {
             worksheet.Range[worksheet.Cells[firstRowIndex, columnIndex].Address, worksheet.Cells[lastRowIndex, columnIndex].Address].Merge();
         }
 
-        protected void AddTwoColumns(int rowIndex, int firstColumnIndex, int secondColumnIndex, int sumColumnIndex)
+        protected void MergeColumnsInARow(int firstColumnIndex, int lastColumnIndex, int rowIndex)
+        {
+            worksheet.Range[worksheet.Cells[rowIndex, firstColumnIndex].Address, worksheet.Cells[rowIndex, lastColumnIndex].Address].Merge();
+        }
+
+        protected void AddTwoColumnsInARow(int rowIndex, int firstColumnIndex, int secondColumnIndex, int sumColumnIndex)
         {
             worksheet.Cells[rowIndex, sumColumnIndex].Formula = "=" + worksheet.Cells[rowIndex, firstColumnIndex].Address + "+" + worksheet.Cells[rowIndex, secondColumnIndex].Address;
         }
 
-        protected abstract void WriteFirstRowExtra(int sheetRowIndex);
+        protected Range getRange(int topLeftRowIndex, int topLeftColumnIndex, int rightBottonRowIndex, int rightBottomColumnIndex)
+        {
+            return worksheet.Range[worksheet.Cells[topLeftRowIndex, topLeftColumnIndex], worksheet.Cells[rightBottonRowIndex, rightBottomColumnIndex]];
+        }
+
+        protected Range getRangeInAColumn(int firstRowIndex, int lastRowIndex, int columnIndex)
+        {
+            return worksheet.Range[worksheet.Cells[firstRowIndex, columnIndex], worksheet.Cells[lastRowIndex, columnIndex]];
+        }
+
+        protected abstract void WriteSheetNameRowExtra(int sheetRowIndex);
+        protected abstract void WriteColumnNameRowExtra(int sheetRowIndex);
         protected abstract void WriteSumRowsExtra(int sheetRowIndex);
         protected abstract int WriteOrdersExtra();
+        protected abstract void SetColumnStyleExtra(int sheetRowIndex);
     }
 }

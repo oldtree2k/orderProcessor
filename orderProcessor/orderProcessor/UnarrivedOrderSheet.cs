@@ -30,48 +30,57 @@ namespace orderProcessor
         private const int ColumnIndexPickupPlace = MaxOrderSheetColumnIndex + 9;
         private const int ColumnIndexTelephone = MaxOrderSheetColumnIndex + 10;
 
-        private const int FirstDataRowIndex = 2;
+        private const int FirstDataRowIndex = 3;
 
         public UnarrivedOrderSheet(Application application, Workbook workbook, List<Merchandise> distinctSortedMerchandises, List<Order> sortedOrders, string worksheetName) : base(application, workbook, distinctSortedMerchandises, sortedOrders, worksheetName)
         { }
 
-        protected override void WriteFirstRowExtra(int sheetRowIndex)
+        protected override void WriteSheetNameRowExtra(int sheetRowIndex)
+        {
+            MergeColumnsInARow(1, ColumnIndexTelephone, sheetRowIndex);
+        }
+
+        protected override void SetColumnStyleExtra(int sheetRowIndex)
+        {
+            getRangeInAColumn(FirstDataRowIndex, sheetRowIndex, ColumnIndexOrderNumber).HorizontalAlignment = XlHAlign.xlHAlignLeft;
+            getRangeInAColumn(FirstDataRowIndex, sheetRowIndex, ColumnIndexMerchandiseName).HorizontalAlignment = XlHAlign.xlHAlignGeneral;
+            getRangeInAColumn(FirstDataRowIndex, sheetRowIndex, ColumnIndexQuantity).HorizontalAlignment = XlHAlign.xlHAlignGeneral;
+            getRangeInAColumn(FirstDataRowIndex, sheetRowIndex, ColumnIndexAmount).HorizontalAlignment = XlHAlign.xlHAlignGeneral;
+            getRangeInAColumn(FirstDataRowIndex, sheetRowIndex, ColumnIndexOrderStatus).HorizontalAlignment = XlHAlign.xlHAlignGeneral;
+            getRangeInAColumn(FirstDataRowIndex, sheetRowIndex, ColumnIndexOrderTime).HorizontalAlignment = XlHAlign.xlHAlignLeft;
+            getRangeInAColumn(FirstDataRowIndex, sheetRowIndex, ColumnIndexUserMemo).HorizontalAlignment = XlHAlign.xlHAlignGeneral;
+            getRangeInAColumn(FirstDataRowIndex, sheetRowIndex, ColumnIndexSellerMemo).HorizontalAlignment = XlHAlign.xlHAlignGeneral;
+            getRangeInAColumn(FirstDataRowIndex, sheetRowIndex, ColumnIndexPickupPlace).HorizontalAlignment = XlHAlign.xlHAlignGeneral;
+            getRangeInAColumn(FirstDataRowIndex, sheetRowIndex, ColumnIndexTelephone).HorizontalAlignment = XlHAlign.xlHAlignLeft;
+        }
+
+        protected override void WriteColumnNameRowExtra(int sheetRowIndex)
         {
             worksheet.Cells[sheetRowIndex, ColumnIndexOrderNumber].Value2 = DescriptionOrderNumber;
-            worksheet.Columns[ColumnIndexOrderNumber].EntireColumn.Style.HorizontalAlignment = XlHAlign.xlHAlignLeft;
             worksheet.Columns[ColumnIndexOrderNumber].EntireColumn.NumberFormat = "@";
             worksheet.Columns[ColumnIndexOrderNumber].EntireColumn.ColumnWidth = 22;
 
             worksheet.Cells[sheetRowIndex, ColumnIndexMerchandiseName].Value2 = DescriptionMerchandiseName;
-            worksheet.Columns[ColumnIndexMerchandiseName].EntireColumn.Style.HorizontalAlignment = XlHAlign.xlHAlignGeneral;
             worksheet.Columns[ColumnIndexMerchandiseName].EntireColumn.ColumnWidth = 40;
 
             worksheet.Cells[sheetRowIndex, ColumnIndexQuantity].Value2 = DescriptionQuantity;
-            worksheet.Columns[ColumnIndexQuantity].EntireColumn.Style.HorizontalAlignment = XlHAlign.xlHAlignGeneral;
 
             worksheet.Cells[sheetRowIndex, ColumnIndexAmount].Value2 = DescriptionAmount;
-            worksheet.Columns[ColumnIndexAmount].EntireColumn.Style.HorizontalAlignment = XlHAlign.xlHAlignGeneral;
 
             worksheet.Cells[sheetRowIndex, ColumnIndexOrderStatus].Value2 = DescriptionOrderStatus;
-            worksheet.Columns[ColumnIndexOrderStatus].EntireColumn.Style.HorizontalAlignment = XlHAlign.xlHAlignGeneral;
             worksheet.Columns[ColumnIndexOrderStatus].EntireColumn.ColumnWidth = 15;
 
             worksheet.Cells[sheetRowIndex, ColumnIndexOrderTime].Value2 = DescriptionOrderTime;
-            worksheet.Columns[ColumnIndexOrderTime].EntireColumn.Style.HorizontalAlignment = XlHAlign.xlHAlignLeft;
             worksheet.Columns[ColumnIndexOrderTime].EntireColumn.NumberFormat = "@";
             worksheet.Columns[ColumnIndexOrderTime].EntireColumn.ColumnWidth = 22;
 
             worksheet.Cells[sheetRowIndex, ColumnIndexUserMemo].Value2 = DescriptionUserMemo;
-            worksheet.Columns[ColumnIndexUserMemo].EntireColumn.Style.HorizontalAlignment = XlHAlign.xlHAlignGeneral;
 
             worksheet.Cells[sheetRowIndex, ColumnIndexSellerMemo].Value2 = DescriptionSellerMemo;
-            worksheet.Columns[ColumnIndexSellerMemo].EntireColumn.Style.HorizontalAlignment = XlHAlign.xlHAlignGeneral;
 
             worksheet.Cells[sheetRowIndex, ColumnIndexPickupPlace].Value2 = DescriptionPickupPlace;
-            worksheet.Columns[ColumnIndexPickupPlace].EntireColumn.Style.HorizontalAlignment = XlHAlign.xlHAlignGeneral;
 
             worksheet.Cells[sheetRowIndex, ColumnIndexTelephone].Value2 = DescriptionTelephone;
-            worksheet.Columns[ColumnIndexTelephone].EntireColumn.Style.HorizontalAlignment = XlHAlign.xlHAlignLeft;
             worksheet.Columns[ColumnIndexTelephone].EntireColumn.NumberFormat = "@";
             worksheet.Columns[ColumnIndexTelephone].EntireColumn.ColumnWidth = 22;
         }
