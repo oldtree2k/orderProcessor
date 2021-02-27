@@ -46,7 +46,22 @@ namespace orderProcessor
                     else
                         return false;
 
-                unarrivedOrdersFromLastWeek.ForEach(o => o.SequenceNumber -= OldOrderSubstractStep);
+                if (unarrivedOrdersFromLastWeek.Count > 0)
+                {
+                    // unarrived order from last week might have some manual orders from this week. we need to 
+                    // 1. make all order to be negative so that we know it is different from the orders from this week.
+                    // 2. if the merchandise name is same as one of the short names of this week's merchandise list (because it is manually entered), we will change the the merchandise name to original name
+                    // ShortName could be duplicated because seller changes original name, so we have to create the dicationary in the the reverse way.
+                    var merchandiseShortNameOriginalName = ordersInThisWeek.GroupBy(order => order.Merchandise.OriginalName).Select(grp => grp.First().Merchandise).ToDictionary(m => m.OriginalName, m => m.ShortName);
+                    unarrivedOrdersFromLastWeek.ForEach(o =>
+                    {
+                        o.SequenceNumber -= OldOrderSubstractStep;
+                        KeyValuePair<string, string> merchandise = merchandiseShortNameOriginalName.FirstOrDefault(m => m.Value == o.MerchandiseName);
+                        if (!merchandise.Equals(default(KeyValuePair<string, string>)))
+                            o.MerchandiseName = merchandise.Key;
+                    });
+                }
+
                 ordersInThisWeek.AddRange(unarrivedOrdersFromLastWeek);
                 orders = ordersInThisWeek.OrderBy(o => o.SequenceNumber).ToList();
                 distinctMerchandises = orders.GroupBy(order => order.Merchandise.OriginalName).Select(grp => grp.First().Merchandise).OrderBy(m => m.OriginalName).ToList();

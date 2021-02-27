@@ -107,7 +107,9 @@ namespace orderProcessor
 
             var groupedOrders = arrivedOrders.GroupBy(o => new { o.Buyer, o.Reciever });
             var barrhavenGroupedOrders = groupedOrders.Where(ordersInAGroup => ordersInAGroup.Any(o => IsBarrhavenOrder(o)))
-                                                        .SelectMany(gOrder => gOrder).ToList();
+                                                        .SelectMany(gOrder => gOrder)
+                                                        .Where(o => !o.Merchandise.OriginalName.Contains(BarrhavenOrderIndicator))
+                                                        .ToList();
             var kanataGroupedOrders = groupedOrders.Where(ordersInAGroup => !ordersInAGroup.Any(o => IsBarrhavenOrder(o))) 
                                                         .SelectMany(gOrder => gOrder).ToList();
 

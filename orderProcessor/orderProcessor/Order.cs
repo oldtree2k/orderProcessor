@@ -5,7 +5,8 @@ namespace orderProcessor
 {
     public class Order
     {
-        Merchandise merchandise = null;
+        private Merchandise merchandise;
+        private string merchandiseName;
         private string buyer;
         private string receiver;
 
@@ -28,7 +29,15 @@ namespace orderProcessor
 
         // this column should be only used when reading or writing files
         [ExcelColumn("商品名称")]
-        public string MerchandiseName { get; set; }
+        public string MerchandiseName
+        {
+            get { return merchandiseName; }
+            set
+            {
+                this.merchandise = null;
+                this.merchandiseName = value;
+            }
+        }
 
         public Merchandise Merchandise 
         {

@@ -16,6 +16,9 @@ namespace orderProcessor
         public bool NeedWeight { get; }
         public Merchandise(string name)
         {
+            if (name == null)
+                return;
+
             OriginalName = name;
             string temp = name.Substring(0, Math.Min(ShortNameLength, name.Length));
             ShortName = GetSubStringUntilOrOriginal(GetSubStringUntilOrOriginal(temp, '('), '（');
