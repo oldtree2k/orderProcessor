@@ -25,7 +25,8 @@ namespace orderProcessor
             //Add merchandises columns
             foreach (Merchandise merchandise in distinctSortedMerchandises)
             {
-                getRangeInAColumn(FirstDataRowIndex, sheetRowIndex, columnIndex).HorizontalAlignment = XlHAlign.xlHAlignLeft;
+                getRangeInAColumn(FirstDataRowIndex, sheetRowIndex, columnIndex).HorizontalAlignment = XlHAlign.xlHAlignCenter;
+                getRangeInAColumn(FirstDataRowIndex, sheetRowIndex, columnIndex).VerticalAlignment = XlVAlign.xlVAlignCenter;
                 columnIndex++;
             }
         }
