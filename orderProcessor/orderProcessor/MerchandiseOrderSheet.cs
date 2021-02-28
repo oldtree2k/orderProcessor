@@ -25,8 +25,8 @@ namespace orderProcessor
             //Add merchandises columns
             foreach (Merchandise merchandise in distinctSortedMerchandises)
             {
-                getRangeInAColumn(FirstDataRowIndex, sheetRowIndex, columnIndex).HorizontalAlignment = XlHAlign.xlHAlignCenter;
-                getRangeInAColumn(FirstDataRowIndex, sheetRowIndex, columnIndex).VerticalAlignment = XlVAlign.xlVAlignCenter;
+                GetRangeInAColumn(FirstDataRowIndex, sheetRowIndex, columnIndex).HorizontalAlignment = XlHAlign.xlHAlignCenter;
+                GetRangeInAColumn(FirstDataRowIndex, sheetRowIndex, columnIndex).VerticalAlignment = XlVAlign.xlVAlignCenter;
                 columnIndex++;
             }
         }
@@ -34,10 +34,12 @@ namespace orderProcessor
         protected override void WriteColumnNameRowExtra(int sheetRowIndex)
         {
             int columnIndex = FirstMerchandiseColumnIndex;
+            GetRangeInARow(columnIndex, columnIndex + distinctSortedMerchandises.Count, sheetRowIndex).Orientation = XlOrientation.xlVertical;
+            GetRangeInARow(columnIndex, columnIndex + distinctSortedMerchandises.Count, sheetRowIndex).VerticalAlignment = XlVAlign.xlVAlignTop;
+
             //Add merchandises columns
             foreach (Merchandise merchandise in distinctSortedMerchandises)
             {
-                worksheet.Cells[sheetRowIndex, columnIndex].Orientation = XlOrientation.xlVertical;
                 worksheet.Cells[sheetRowIndex, columnIndex].Value2 = merchandise.OriginalName;
                 worksheet.Columns[columnIndex].EntireColumn.ColumnWidth = 3;
                 columnIndex++;

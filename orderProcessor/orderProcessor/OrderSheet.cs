@@ -62,7 +62,7 @@ namespace orderProcessor
         private void WriteColumnNameRow(int sheetRowIndex)
         {
             worksheet.Cells[sheetRowIndex, SequenceNumberColumnIndex].Value2 = SequenceNumberDescription;
-            worksheet.Columns[SequenceNumberColumnIndex].EntireColumn.ColumnWidth = 3.5;
+            worksheet.Columns[SequenceNumberColumnIndex].EntireColumn.ColumnWidth = 4;
             
             worksheet.Cells[sheetRowIndex, BuyerColumnIndex].Value2 = BuyerDescription;
             worksheet.Columns[BuyerColumnIndex].EntireColumn.ColumnWidth = 15;
@@ -92,14 +92,14 @@ namespace orderProcessor
 
         private void SetColumnStyle(int sheetRowIndex)
         {
-            getRangeInAColumn(ColumnNameRowIndex, sheetRowIndex, SequenceNumberColumnIndex).HorizontalAlignment = XlHAlign.xlHAlignGeneral;
-            getRangeInAColumn(ColumnNameRowIndex, sheetRowIndex, SequenceNumberColumnIndex).VerticalAlignment = XlVAlign.xlVAlignCenter;
+            GetRangeInAColumn(ColumnNameRowIndex, sheetRowIndex, SequenceNumberColumnIndex).HorizontalAlignment = XlHAlign.xlHAlignGeneral;
+            GetRangeInAColumn(ColumnNameRowIndex, sheetRowIndex, SequenceNumberColumnIndex).VerticalAlignment = XlVAlign.xlVAlignCenter;
 
-            getRangeInAColumn(ColumnNameRowIndex, sheetRowIndex, BuyerColumnIndex).HorizontalAlignment = XlHAlign.xlHAlignLeft;
-            getRangeInAColumn(ColumnNameRowIndex, sheetRowIndex, BuyerColumnIndex).VerticalAlignment = XlVAlign.xlVAlignCenter;
+            GetRangeInAColumn(ColumnNameRowIndex, sheetRowIndex, BuyerColumnIndex).HorizontalAlignment = XlHAlign.xlHAlignLeft;
+            GetRangeInAColumn(ColumnNameRowIndex, sheetRowIndex, BuyerColumnIndex).VerticalAlignment = XlVAlign.xlVAlignCenter;
 
-            getRangeInAColumn(ColumnNameRowIndex, sheetRowIndex, ReceiverColumnIndex).HorizontalAlignment = XlHAlign.xlHAlignLeft;
-            getRangeInAColumn(ColumnNameRowIndex, sheetRowIndex, ReceiverColumnIndex).VerticalAlignment = XlVAlign.xlVAlignCenter;
+            GetRangeInAColumn(ColumnNameRowIndex, sheetRowIndex, ReceiverColumnIndex).HorizontalAlignment = XlHAlign.xlHAlignLeft;
+            GetRangeInAColumn(ColumnNameRowIndex, sheetRowIndex, ReceiverColumnIndex).VerticalAlignment = XlVAlign.xlVAlignCenter;
 
             SetColumnStyleExtra(sheetRowIndex);
         }
@@ -133,14 +133,19 @@ namespace orderProcessor
             worksheet.Cells[rowIndex, sumColumnIndex].Formula = "=" + worksheet.Cells[rowIndex, firstColumnIndex].Address + "+" + worksheet.Cells[rowIndex, secondColumnIndex].Address;
         }
 
-        protected Range getRange(int topLeftRowIndex, int topLeftColumnIndex, int rightBottonRowIndex, int rightBottomColumnIndex)
+        protected Range GetRange(int topLeftRowIndex, int topLeftColumnIndex, int rightBottonRowIndex, int rightBottomColumnIndex)
         {
             return worksheet.Range[worksheet.Cells[topLeftRowIndex, topLeftColumnIndex], worksheet.Cells[rightBottonRowIndex, rightBottomColumnIndex]];
         }
 
-        protected Range getRangeInAColumn(int firstRowIndex, int lastRowIndex, int columnIndex)
+        protected Range GetRangeInAColumn(int firstRowIndex, int lastRowIndex, int columnIndex)
         {
             return worksheet.Range[worksheet.Cells[firstRowIndex, columnIndex], worksheet.Cells[lastRowIndex, columnIndex]];
+        }
+
+        protected Range GetRangeInARow(int firstColumnIndex, int lastColumnIndex, int rowIndex)
+        {
+            return worksheet.Range[worksheet.Cells[rowIndex, firstColumnIndex], worksheet.Cells[rowIndex, lastColumnIndex]];
         }
 
         protected abstract void WriteSheetNameRowExtra(int sheetRowIndex);

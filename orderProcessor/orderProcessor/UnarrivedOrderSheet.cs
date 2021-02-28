@@ -41,16 +41,16 @@ namespace orderProcessor
 
         protected override void SetColumnStyleExtra(int sheetRowIndex)
         {
-            getRangeInAColumn(FirstDataRowIndex, sheetRowIndex, ColumnIndexOrderNumber).HorizontalAlignment = XlHAlign.xlHAlignLeft;
-            getRangeInAColumn(FirstDataRowIndex, sheetRowIndex, ColumnIndexMerchandiseName).HorizontalAlignment = XlHAlign.xlHAlignGeneral;
-            getRangeInAColumn(FirstDataRowIndex, sheetRowIndex, ColumnIndexQuantity).HorizontalAlignment = XlHAlign.xlHAlignGeneral;
-            getRangeInAColumn(FirstDataRowIndex, sheetRowIndex, ColumnIndexAmount).HorizontalAlignment = XlHAlign.xlHAlignGeneral;
-            getRangeInAColumn(FirstDataRowIndex, sheetRowIndex, ColumnIndexOrderStatus).HorizontalAlignment = XlHAlign.xlHAlignGeneral;
-            getRangeInAColumn(FirstDataRowIndex, sheetRowIndex, ColumnIndexOrderTime).HorizontalAlignment = XlHAlign.xlHAlignLeft;
-            getRangeInAColumn(FirstDataRowIndex, sheetRowIndex, ColumnIndexUserMemo).HorizontalAlignment = XlHAlign.xlHAlignGeneral;
-            getRangeInAColumn(FirstDataRowIndex, sheetRowIndex, ColumnIndexSellerMemo).HorizontalAlignment = XlHAlign.xlHAlignGeneral;
-            getRangeInAColumn(FirstDataRowIndex, sheetRowIndex, ColumnIndexPickupPlace).HorizontalAlignment = XlHAlign.xlHAlignGeneral;
-            getRangeInAColumn(FirstDataRowIndex, sheetRowIndex, ColumnIndexTelephone).HorizontalAlignment = XlHAlign.xlHAlignLeft;
+            GetRangeInAColumn(FirstDataRowIndex, sheetRowIndex, ColumnIndexOrderNumber).HorizontalAlignment = XlHAlign.xlHAlignLeft;
+            GetRangeInAColumn(FirstDataRowIndex, sheetRowIndex, ColumnIndexMerchandiseName).HorizontalAlignment = XlHAlign.xlHAlignGeneral;
+            GetRangeInAColumn(FirstDataRowIndex, sheetRowIndex, ColumnIndexQuantity).HorizontalAlignment = XlHAlign.xlHAlignGeneral;
+            GetRangeInAColumn(FirstDataRowIndex, sheetRowIndex, ColumnIndexAmount).HorizontalAlignment = XlHAlign.xlHAlignGeneral;
+            GetRangeInAColumn(FirstDataRowIndex, sheetRowIndex, ColumnIndexOrderStatus).HorizontalAlignment = XlHAlign.xlHAlignGeneral;
+            GetRangeInAColumn(FirstDataRowIndex, sheetRowIndex, ColumnIndexOrderTime).HorizontalAlignment = XlHAlign.xlHAlignLeft;
+            GetRangeInAColumn(FirstDataRowIndex, sheetRowIndex, ColumnIndexUserMemo).HorizontalAlignment = XlHAlign.xlHAlignGeneral;
+            GetRangeInAColumn(FirstDataRowIndex, sheetRowIndex, ColumnIndexSellerMemo).HorizontalAlignment = XlHAlign.xlHAlignGeneral;
+            GetRangeInAColumn(FirstDataRowIndex, sheetRowIndex, ColumnIndexPickupPlace).HorizontalAlignment = XlHAlign.xlHAlignGeneral;
+            GetRangeInAColumn(FirstDataRowIndex, sheetRowIndex, ColumnIndexTelephone).HorizontalAlignment = XlHAlign.xlHAlignLeft;
         }
 
         protected override void WriteColumnNameRowExtra(int sheetRowIndex)
