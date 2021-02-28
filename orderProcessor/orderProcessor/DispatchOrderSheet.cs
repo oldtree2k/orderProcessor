@@ -55,7 +55,7 @@ namespace orderProcessor
         protected override void WriteColumnNameRowExtra(int sheetRowIndex)
         {
             worksheet.Cells[sheetRowIndex, PredefinedPriceOrderNameColumnIndex].Value2 = PredefinedPriceOrderNameDescription;
-            worksheet.Columns[PredefinedPriceOrderNameColumnIndex].EntireColumn.ColumnWidth = 20;
+            worksheet.Columns[PredefinedPriceOrderNameColumnIndex].EntireColumn.ColumnWidth = 18;
             worksheet.Columns[PredefinedPriceOrderNameColumnIndex].EntireColumn.WrapText = true;
 
             worksheet.Cells[sheetRowIndex, PredefinedPriceOrderQuantityColumnIndex].Value2 = PredefinedPriceOrderQuantityDescription;

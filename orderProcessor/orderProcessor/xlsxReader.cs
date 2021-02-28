@@ -28,13 +28,18 @@ namespace orderProcessor
         {
             // fill the empty fields when one order has multiple entries.
             Order lastOrder = null;
-            var normalizedOrders = orders.ToList();
-            normalizedOrders.ForEach(order =>
+            var normalizedOrders = new List<Order>();
+            orders.ToList().ForEach(order =>
             {
+                if (order.Quantity == 0)
+                    return;
+
                 if (order.SequenceNumber == 0)
                     Order.CopyWithoutMerchandiseQuantityAmount(order, lastOrder);
                 else
                     lastOrder = Order.CloneWithoutMerchandiseQuantityAmount(order);
+
+                normalizedOrders.Add(order);
             });
             return normalizedOrders;
         }

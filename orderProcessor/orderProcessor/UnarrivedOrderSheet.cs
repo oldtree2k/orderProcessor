@@ -18,11 +18,10 @@ namespace orderProcessor
         private const string DescriptionPickupPlace = "自提点";
         private const string DescriptionTelephone = "联系电话";
 
-
-        private const int ColumnIndexOrderNumber = MaxOrderSheetColumnIndex + 1;
-        private const int ColumnIndexMerchandiseName = MaxOrderSheetColumnIndex + 2;
-        private const int ColumnIndexQuantity = MaxOrderSheetColumnIndex + 3;
-        private const int ColumnIndexAmount = MaxOrderSheetColumnIndex + 4;
+        private const int ColumnIndexMerchandiseName = MaxOrderSheetColumnIndex + 1;
+        private const int ColumnIndexQuantity = MaxOrderSheetColumnIndex + 2;
+        private const int ColumnIndexAmount = MaxOrderSheetColumnIndex + 3;
+        private const int ColumnIndexOrderNumber = MaxOrderSheetColumnIndex + 4;
         private const int ColumnIndexOrderStatus = MaxOrderSheetColumnIndex + 5;
         private const int ColumnIndexOrderTime = MaxOrderSheetColumnIndex + 6;
         private const int ColumnIndexUserMemo = MaxOrderSheetColumnIndex + 7;
