@@ -17,7 +17,8 @@ namespace orderProcessor
         private const string WorksheetDispatchSellerCancelled = "群主取消订单";
         private const string WorksheetDispatchFinished = "完成订单";
 
-        private const string ExportFileName = @"C:\order\export.xlsx";
+        private const string ExportFileName = @"C:\order\export";
+        private const string ExportFileExt = ".xlsx";
         private const string UnarrivedFileName = @"C:\order\unarrived.xlsx";
 
         private const string OrderBeingCancelled = "申请取消中";
@@ -152,7 +153,7 @@ namespace orderProcessor
                 MessageBox.Show((DateTime.Now - start).TotalSeconds.ToString());
 
                 // save the application  
-                workbook.SaveAs(ExportFileName, Type.Missing, Type.Missing, Type.Missing, Type.Missing, Type.Missing, XlSaveAsAccessMode.xlExclusive, Type.Missing, Type.Missing, Type.Missing, Type.Missing);
+                workbook.SaveAs(GetExportFileName(), Type.Missing, Type.Missing, Type.Missing, Type.Missing, Type.Missing, XlSaveAsAccessMode.xlExclusive, Type.Missing, Type.Missing, Type.Missing, Type.Missing);
 
                 // creating new WorkBook within Excel application  
                 if (unarrivedOrders.Count > 0)
@@ -179,6 +180,11 @@ namespace orderProcessor
             if (orders.Count > 0)
                 new DispatchOrderSheet(application, workbook, distinctMerchandises, orders, sheetName).Create();
 
+        }
+
+        private string GetExportFileName()
+        {
+            return ExportFileName + DateTime.Now.ToString("yyMMdd") + ExportFileExt;
         }
 
         private bool IsBarrhavenOrder(Order order)
