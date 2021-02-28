@@ -62,7 +62,7 @@ namespace orderProcessor
         private void WriteColumnNameRow(int sheetRowIndex)
         {
             worksheet.Cells[sheetRowIndex, SequenceNumberColumnIndex].Value2 = SequenceNumberDescription;
-            worksheet.Columns[SequenceNumberColumnIndex].EntireColumn.ColumnWidth = 4;
+            worksheet.Columns[SequenceNumberColumnIndex].EntireColumn.ColumnWidth = 5;
             
             worksheet.Cells[sheetRowIndex, BuyerColumnIndex].Value2 = BuyerDescription;
             worksheet.Columns[BuyerColumnIndex].EntireColumn.ColumnWidth = 15;
