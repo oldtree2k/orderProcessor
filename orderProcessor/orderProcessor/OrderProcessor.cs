@@ -55,9 +55,14 @@ namespace orderProcessor
                                                     && (o.OrderStatus != OrderFinished) 
                                                     && !sellerCancelledMerchandises.Contains(o.Merchandise.OriginalName));
 
+            var mergedOngoingOrders = ongoingOrders.GroupBy(o => new { o.Buyer, o.Reciever, o.Merchandise.OriginalName })
+                .Select(g => g.Aggregate(new Order(), (result, next) => result.Merge(next)))
+                .Where(o => o.Quantity != 0)
+                .ToList();
+
             List<Order> arrivedOrders = new List<Order>();
             List<Order> unarrivedOrders = new List<Order>();
-            foreach (Order order in ongoingOrders)
+            foreach (Order order in mergedOngoingOrders)
             {
                 string unarrivedMerchandiseName = order.Merchandise.OriginalName;
 
@@ -124,7 +129,7 @@ namespace orderProcessor
             Workbook workbook = application.Workbooks.Add(Type.Missing);
 
             // write merchandise total
-            new MerchandiseOrderSheet(application, workbook, ongingMerchandises, ongoingOrders, WorksheetMerchandisesSum).Create();
+            new MerchandiseOrderSheet(application, workbook, ongingMerchandises, mergedOngoingOrders, WorksheetMerchandisesSum).Create();
 
             // write barrhaven dispatch
             GenerateDispatchOrders(application, workbook, ongingMerchandises, barrhavenGroupedOrders, WorksheetDispatchBarrhaven);
