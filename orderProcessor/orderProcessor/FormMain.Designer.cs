@@ -39,6 +39,8 @@ namespace orderProcessor
             this.tbUnarrivedOrdersFileNameFromLastWeek = new System.Windows.Forms.TextBox();
             this.openUnarrivedOrdersFileDialog = new System.Windows.Forms.OpenFileDialog();
             this.cbUnarrivedOrdersFileNameFromLastWeek = new System.Windows.Forms.CheckBox();
+            this.btnSelectUnarrived = new System.Windows.Forms.Button();
+            this.btnOrder = new System.Windows.Forms.Button();
             this.SuspendLayout();
             // 
             // tbFileName
@@ -130,11 +132,35 @@ namespace orderProcessor
             this.cbUnarrivedOrdersFileNameFromLastWeek.UseVisualStyleBackColor = true;
             this.cbUnarrivedOrdersFileNameFromLastWeek.CheckedChanged += new System.EventHandler(this.cbUnarrivedOrdersFileNameFromLastWeek_CheckedChanged);
             // 
+            // btnSelectUnarrived
+            // 
+            this.btnSelectUnarrived.Enabled = false;
+            this.btnSelectUnarrived.Location = new System.Drawing.Point(976, 165);
+            this.btnSelectUnarrived.Name = "btnSelectUnarrived";
+            this.btnSelectUnarrived.Size = new System.Drawing.Size(172, 35);
+            this.btnSelectUnarrived.TabIndex = 9;
+            this.btnSelectUnarrived.Text = "选择未到货品";
+            this.btnSelectUnarrived.UseVisualStyleBackColor = true;
+            this.btnSelectUnarrived.Click += new System.EventHandler(this.btnSelectUnarrived_Click);
+            // 
+            // btnOrder
+            // 
+            this.btnOrder.Enabled = false;
+            this.btnOrder.Location = new System.Drawing.Point(976, 292);
+            this.btnOrder.Name = "btnOrder";
+            this.btnOrder.Size = new System.Drawing.Size(172, 35);
+            this.btnOrder.TabIndex = 10;
+            this.btnOrder.Text = "手工订单";
+            this.btnOrder.UseVisualStyleBackColor = true;
+            this.btnOrder.Click += new System.EventHandler(this.btnOrder_Click);
+            // 
             // FormMain
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(9F, 20F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(1160, 638);
+            this.Controls.Add(this.btnOrder);
+            this.Controls.Add(this.btnSelectUnarrived);
             this.Controls.Add(this.cbUnarrivedOrdersFileNameFromLastWeek);
             this.Controls.Add(this.tbUnarrivedOrdersFileNameFromLastWeek);
             this.Controls.Add(this.btnProcess);
@@ -162,6 +188,8 @@ namespace orderProcessor
         private System.Windows.Forms.TextBox tbUnarrivedOrdersFileNameFromLastWeek;
         private System.Windows.Forms.OpenFileDialog openUnarrivedOrdersFileDialog;
         private System.Windows.Forms.CheckBox cbUnarrivedOrdersFileNameFromLastWeek;
+        private System.Windows.Forms.Button btnSelectUnarrived;
+        private System.Windows.Forms.Button btnOrder;
     }
 }
 

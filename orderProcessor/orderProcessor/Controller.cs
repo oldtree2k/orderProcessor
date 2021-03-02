@@ -14,6 +14,7 @@ namespace orderProcessor
         private ImmutableDictionary<string, int> unarrivedMerchandisesForThisWeek;
         private List<Order> orders = new List<Order>();
         private List<Merchandise> distinctMerchandises = new List<Merchandise>();
+        private List<User> distinctUsers = new List<User>();
         private const int OldOrderSubstractStep = 1000;
 
         private Controller()
@@ -65,13 +66,18 @@ namespace orderProcessor
                 ordersInThisWeek.AddRange(unarrivedOrdersFromLastWeek);
                 orders = ordersInThisWeek.OrderBy(o => o.SequenceNumber).ToList();
                 distinctMerchandises = orders.GroupBy(order => order.Merchandise.OriginalName).Select(grp => grp.First().Merchandise).OrderBy(m => m.OriginalName).ToList();
-
+                distinctUsers = orders.GroupBy(o => new { o.Buyer, o.Reciever }).Select(g => new User { Buyer = g.Key.Buyer, Receiver = g.Key.Reciever }).OrderBy(u => u.Buyer).ToList();
+                unarrivedMerchandisesForThisWeek = ImmutableDictionary<string, int>.Empty;
                 return true;
             }
             return false;
 
         }
 
+        public List<User> GetDistinctUsers()
+        {
+            return distinctUsers;
+        }
 
         public List<Merchandise> GetAllMerchandises()
         {
@@ -85,7 +91,7 @@ namespace orderProcessor
 
         public ImmutableDictionary<string, int> GetUnarrivedMerchandises()
         {
-            return this.unarrivedMerchandisesForThisWeek;
+            return unarrivedMerchandisesForThisWeek;
         }
 
         public void Process()

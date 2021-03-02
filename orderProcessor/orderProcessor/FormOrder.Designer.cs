@@ -29,19 +29,269 @@ namespace orderProcessor
         /// </summary>
         private void InitializeComponent()
         {
+            this.components = new System.ComponentModel.Container();
+            this.bindingSourceUser = new System.Windows.Forms.BindingSource(this.components);
+            this.tbUserName = new System.Windows.Forms.TextBox();
+            this.dataGridViewUser = new System.Windows.Forms.DataGridView();
+            this.lbUserName = new System.Windows.Forms.Label();
+            this.lbBuyer = new System.Windows.Forms.Label();
+            this.lbReceiver = new System.Windows.Forms.Label();
+            this.tbBuyer = new System.Windows.Forms.TextBox();
+            this.tbReceiver = new System.Windows.Forms.TextBox();
+            this.lbSearchMerchandise = new System.Windows.Forms.Label();
+            this.dataGridViewMerchandise = new System.Windows.Forms.DataGridView();
+            this.tbSearchMerchandise = new System.Windows.Forms.TextBox();
+            this.bindingSourceMerchandise = new System.Windows.Forms.BindingSource(this.components);
+            this.lbMerchandise = new System.Windows.Forms.Label();
+            this.tbMerchandise = new System.Windows.Forms.TextBox();
+            this.tbAmount = new System.Windows.Forms.TextBox();
+            this.tbQuantity = new System.Windows.Forms.TextBox();
+            this.lbAmount = new System.Windows.Forms.Label();
+            this.lbQuantity = new System.Windows.Forms.Label();
+            this.btnAdd = new System.Windows.Forms.Button();
+            this.tbSellerMemo = new System.Windows.Forms.TextBox();
+            this.lbSellerMemo = new System.Windows.Forms.Label();
+            ((System.ComponentModel.ISupportInitialize)(this.bindingSourceUser)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.dataGridViewUser)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.dataGridViewMerchandise)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.bindingSourceMerchandise)).BeginInit();
             this.SuspendLayout();
+            // 
+            // tbUserName
+            // 
+            this.tbUserName.Location = new System.Drawing.Point(10, 37);
+            this.tbUserName.Name = "tbUserName";
+            this.tbUserName.Size = new System.Drawing.Size(505, 26);
+            this.tbUserName.TabIndex = 0;
+            this.tbUserName.TextChanged += new System.EventHandler(this.tbUserName_TextChanged);
+            // 
+            // dataGridViewUser
+            // 
+            this.dataGridViewUser.AllowUserToAddRows = false;
+            this.dataGridViewUser.AllowUserToDeleteRows = false;
+            this.dataGridViewUser.AllowUserToOrderColumns = true;
+            this.dataGridViewUser.AllowUserToResizeColumns = false;
+            this.dataGridViewUser.AllowUserToResizeRows = false;
+            this.dataGridViewUser.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            this.dataGridViewUser.Location = new System.Drawing.Point(10, 69);
+            this.dataGridViewUser.MultiSelect = false;
+            this.dataGridViewUser.Name = "dataGridViewUser";
+            this.dataGridViewUser.ReadOnly = true;
+            this.dataGridViewUser.RowHeadersWidth = 62;
+            this.dataGridViewUser.RowTemplate.Height = 28;
+            this.dataGridViewUser.Size = new System.Drawing.Size(505, 358);
+            this.dataGridViewUser.TabIndex = 1;
+            this.dataGridViewUser.MouseDoubleClick += new System.Windows.Forms.MouseEventHandler(this.dataGridViewUser_MouseDoubleClick);
+            // 
+            // lbUserName
+            // 
+            this.lbUserName.AutoSize = true;
+            this.lbUserName.Location = new System.Drawing.Point(10, 11);
+            this.lbUserName.Name = "lbUserName";
+            this.lbUserName.Size = new System.Drawing.Size(89, 20);
+            this.lbUserName.TabIndex = 2;
+            this.lbUserName.Text = "查询用户：";
+            // 
+            // lbBuyer
+            // 
+            this.lbBuyer.AutoSize = true;
+            this.lbBuyer.Location = new System.Drawing.Point(10, 441);
+            this.lbBuyer.Name = "lbBuyer";
+            this.lbBuyer.Size = new System.Drawing.Size(73, 20);
+            this.lbBuyer.TabIndex = 3;
+            this.lbBuyer.Text = "购买人：";
+            // 
+            // lbReceiver
+            // 
+            this.lbReceiver.AutoSize = true;
+            this.lbReceiver.Location = new System.Drawing.Point(10, 501);
+            this.lbReceiver.Name = "lbReceiver";
+            this.lbReceiver.Size = new System.Drawing.Size(73, 20);
+            this.lbReceiver.TabIndex = 4;
+            this.lbReceiver.Text = "收货人：";
+            // 
+            // tbBuyer
+            // 
+            this.tbBuyer.Enabled = false;
+            this.tbBuyer.Location = new System.Drawing.Point(14, 466);
+            this.tbBuyer.Name = "tbBuyer";
+            this.tbBuyer.Size = new System.Drawing.Size(501, 26);
+            this.tbBuyer.TabIndex = 5;
+            // 
+            // tbReceiver
+            // 
+            this.tbReceiver.Enabled = false;
+            this.tbReceiver.Location = new System.Drawing.Point(10, 524);
+            this.tbReceiver.Name = "tbReceiver";
+            this.tbReceiver.Size = new System.Drawing.Size(505, 26);
+            this.tbReceiver.TabIndex = 6;
+            // 
+            // lbSearchMerchandise
+            // 
+            this.lbSearchMerchandise.AutoSize = true;
+            this.lbSearchMerchandise.Location = new System.Drawing.Point(517, 11);
+            this.lbSearchMerchandise.Name = "lbSearchMerchandise";
+            this.lbSearchMerchandise.Size = new System.Drawing.Size(89, 20);
+            this.lbSearchMerchandise.TabIndex = 9;
+            this.lbSearchMerchandise.Text = "查询商品：";
+            // 
+            // dataGridViewMerchandise
+            // 
+            this.dataGridViewMerchandise.AllowUserToAddRows = false;
+            this.dataGridViewMerchandise.AllowUserToDeleteRows = false;
+            this.dataGridViewMerchandise.AllowUserToOrderColumns = true;
+            this.dataGridViewMerchandise.AllowUserToResizeColumns = false;
+            this.dataGridViewMerchandise.AllowUserToResizeRows = false;
+            this.dataGridViewMerchandise.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            this.dataGridViewMerchandise.Location = new System.Drawing.Point(521, 69);
+            this.dataGridViewMerchandise.MultiSelect = false;
+            this.dataGridViewMerchandise.Name = "dataGridViewMerchandise";
+            this.dataGridViewMerchandise.ReadOnly = true;
+            this.dataGridViewMerchandise.RowHeadersWidth = 62;
+            this.dataGridViewMerchandise.RowTemplate.Height = 28;
+            this.dataGridViewMerchandise.Size = new System.Drawing.Size(687, 358);
+            this.dataGridViewMerchandise.TabIndex = 8;
+            this.dataGridViewMerchandise.MouseDoubleClick += new System.Windows.Forms.MouseEventHandler(this.dataGridViewMerchandise_MouseDoubleClick);
+            // 
+            // tbSearchMerchandise
+            // 
+            this.tbSearchMerchandise.Location = new System.Drawing.Point(521, 37);
+            this.tbSearchMerchandise.Name = "tbSearchMerchandise";
+            this.tbSearchMerchandise.Size = new System.Drawing.Size(685, 26);
+            this.tbSearchMerchandise.TabIndex = 7;
+            this.tbSearchMerchandise.TextChanged += new System.EventHandler(this.tbSearchMerchandise_TextChanged);
+            // 
+            // lbMerchandise
+            // 
+            this.lbMerchandise.AutoSize = true;
+            this.lbMerchandise.Location = new System.Drawing.Point(517, 441);
+            this.lbMerchandise.Name = "lbMerchandise";
+            this.lbMerchandise.Size = new System.Drawing.Size(73, 20);
+            this.lbMerchandise.TabIndex = 10;
+            this.lbMerchandise.Text = "商品名：";
+            // 
+            // tbMerchandise
+            // 
+            this.tbMerchandise.Enabled = false;
+            this.tbMerchandise.Location = new System.Drawing.Point(521, 466);
+            this.tbMerchandise.Name = "tbMerchandise";
+            this.tbMerchandise.Size = new System.Drawing.Size(685, 26);
+            this.tbMerchandise.TabIndex = 11;
+            // 
+            // tbAmount
+            // 
+            this.tbAmount.Location = new System.Drawing.Point(10, 584);
+            this.tbAmount.Name = "tbAmount";
+            this.tbAmount.Size = new System.Drawing.Size(505, 26);
+            this.tbAmount.TabIndex = 15;
+            // 
+            // tbQuantity
+            // 
+            this.tbQuantity.Location = new System.Drawing.Point(521, 524);
+            this.tbQuantity.Name = "tbQuantity";
+            this.tbQuantity.Size = new System.Drawing.Size(685, 26);
+            this.tbQuantity.TabIndex = 14;
+            // 
+            // lbAmount
+            // 
+            this.lbAmount.AutoSize = true;
+            this.lbAmount.Location = new System.Drawing.Point(10, 561);
+            this.lbAmount.Name = "lbAmount";
+            this.lbAmount.Size = new System.Drawing.Size(57, 20);
+            this.lbAmount.TabIndex = 13;
+            this.lbAmount.Text = "金额：";
+            // 
+            // lbQuantity
+            // 
+            this.lbQuantity.AutoSize = true;
+            this.lbQuantity.Location = new System.Drawing.Point(517, 499);
+            this.lbQuantity.Name = "lbQuantity";
+            this.lbQuantity.Size = new System.Drawing.Size(57, 20);
+            this.lbQuantity.TabIndex = 12;
+            this.lbQuantity.Text = "数量：";
+            // 
+            // btnAdd
+            // 
+            this.btnAdd.Location = new System.Drawing.Point(1039, 634);
+            this.btnAdd.Name = "btnAdd";
+            this.btnAdd.Size = new System.Drawing.Size(167, 48);
+            this.btnAdd.TabIndex = 16;
+            this.btnAdd.Text = "添加";
+            this.btnAdd.UseVisualStyleBackColor = true;
+            // 
+            // tbSellerMemo
+            // 
+            this.tbSellerMemo.Location = new System.Drawing.Point(521, 584);
+            this.tbSellerMemo.Name = "tbSellerMemo";
+            this.tbSellerMemo.Size = new System.Drawing.Size(685, 26);
+            this.tbSellerMemo.TabIndex = 18;
+            // 
+            // lbSellerMemo
+            // 
+            this.lbSellerMemo.AutoSize = true;
+            this.lbSellerMemo.Location = new System.Drawing.Point(521, 561);
+            this.lbSellerMemo.Name = "lbSellerMemo";
+            this.lbSellerMemo.Size = new System.Drawing.Size(89, 20);
+            this.lbSellerMemo.TabIndex = 17;
+            this.lbSellerMemo.Text = "群主备注：";
             // 
             // FormOrder
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(9F, 20F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(1199, 864);
+            this.ClientSize = new System.Drawing.Size(1218, 695);
+            this.Controls.Add(this.tbSellerMemo);
+            this.Controls.Add(this.lbSellerMemo);
+            this.Controls.Add(this.btnAdd);
+            this.Controls.Add(this.tbAmount);
+            this.Controls.Add(this.tbQuantity);
+            this.Controls.Add(this.lbAmount);
+            this.Controls.Add(this.lbQuantity);
+            this.Controls.Add(this.tbMerchandise);
+            this.Controls.Add(this.lbMerchandise);
+            this.Controls.Add(this.lbSearchMerchandise);
+            this.Controls.Add(this.dataGridViewMerchandise);
+            this.Controls.Add(this.tbSearchMerchandise);
+            this.Controls.Add(this.tbReceiver);
+            this.Controls.Add(this.tbBuyer);
+            this.Controls.Add(this.lbReceiver);
+            this.Controls.Add(this.lbBuyer);
+            this.Controls.Add(this.lbUserName);
+            this.Controls.Add(this.dataGridViewUser);
+            this.Controls.Add(this.tbUserName);
             this.Name = "FormOrder";
             this.Text = "FormOrder";
+            this.Load += new System.EventHandler(this.FormOrder_Load);
+            ((System.ComponentModel.ISupportInitialize)(this.bindingSourceUser)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.dataGridViewUser)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.dataGridViewMerchandise)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.bindingSourceMerchandise)).EndInit();
             this.ResumeLayout(false);
+            this.PerformLayout();
 
         }
 
         #endregion
+        private System.Windows.Forms.BindingSource bindingSourceUser;
+        private System.Windows.Forms.TextBox tbUserName;
+        private System.Windows.Forms.DataGridView dataGridViewUser;
+        private System.Windows.Forms.Label lbUserName;
+        private System.Windows.Forms.Label lbBuyer;
+        private System.Windows.Forms.Label lbReceiver;
+        private System.Windows.Forms.TextBox tbBuyer;
+        private System.Windows.Forms.TextBox tbReceiver;
+        private System.Windows.Forms.Label lbSearchMerchandise;
+        private System.Windows.Forms.DataGridView dataGridViewMerchandise;
+        private System.Windows.Forms.TextBox tbSearchMerchandise;
+        private System.Windows.Forms.BindingSource bindingSourceMerchandise;
+        private System.Windows.Forms.Label lbMerchandise;
+        private System.Windows.Forms.TextBox tbMerchandise;
+        private System.Windows.Forms.TextBox tbAmount;
+        private System.Windows.Forms.TextBox tbQuantity;
+        private System.Windows.Forms.Label lbAmount;
+        private System.Windows.Forms.Label lbQuantity;
+        private System.Windows.Forms.Button btnAdd;
+        private System.Windows.Forms.TextBox tbSellerMemo;
+        private System.Windows.Forms.Label lbSellerMemo;
     }
 }

@@ -21,11 +21,24 @@
             </xs:sequence>
           </xs:complexType>
         </xs:element>
+        <xs:element name="DataTableUser" msprop:Generator_TableClassName="DataTableUserDataTable" msprop:Generator_TableVarName="tableDataTableUser" msprop:Generator_TablePropName="DataTableUser" msprop:Generator_RowDeletingName="DataTableUserRowDeleting" msprop:Generator_RowChangingName="DataTableUserRowChanging" msprop:Generator_RowEvHandlerName="DataTableUserRowChangeEventHandler" msprop:Generator_RowDeletedName="DataTableUserRowDeleted" msprop:Generator_UserTableName="DataTableUser" msprop:Generator_RowChangedName="DataTableUserRowChanged" msprop:Generator_RowEvArgName="DataTableUserRowChangeEvent" msprop:Generator_RowClassName="DataTableUserRow">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="Buyer" msprop:Generator_ColumnVarNameInTable="columnBuyer" msprop:Generator_ColumnPropNameInRow="Buyer" msprop:Generator_ColumnPropNameInTable="BuyerColumn" msprop:Generator_UserColumnName="Buyer" type="xs:string" />
+              <xs:element name="Receiver" msprop:Generator_ColumnVarNameInTable="columnReceiver" msprop:Generator_ColumnPropNameInRow="Receiver" msprop:Generator_ColumnPropNameInTable="ReceiverColumn" msprop:Generator_UserColumnName="Receiver" type="xs:string" />
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
       </xs:choice>
     </xs:complexType>
     <xs:unique name="DataTableMerchandiseKey1" msdata:PrimaryKey="true">
       <xs:selector xpath=".//mstns:DataTableMerchandise" />
       <xs:field xpath="mstns:Name" />
+    </xs:unique>
+    <xs:unique name="Constraint1" msdata:PrimaryKey="true">
+      <xs:selector xpath=".//mstns:DataTableUser" />
+      <xs:field xpath="mstns:Buyer" />
+      <xs:field xpath="mstns:Receiver" />
     </xs:unique>
   </xs:element>
 </xs:schema>
