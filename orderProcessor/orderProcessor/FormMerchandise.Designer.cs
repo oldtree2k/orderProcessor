@@ -34,10 +34,10 @@ namespace orderProcessor
             this.btnOK = new System.Windows.Forms.Button();
             this.dataGridViewUnarrivedMerchandises = new System.Windows.Forms.DataGridView();
             this.bindingSourceUnarrivedMerchandises = new System.Windows.Forms.BindingSource(this.components);
-            this.merchandiseDataSet = new orderProcessor.MerchandiseDataSet();
+            this.orderProcessorDataSet = new orderProcessor.OrderProcessorDataSet();
             ((System.ComponentModel.ISupportInitialize)(this.dataGridViewUnarrivedMerchandises)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.bindingSourceUnarrivedMerchandises)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.merchandiseDataSet)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.orderProcessorDataSet)).BeginInit();
             this.SuspendLayout();
             // 
             // lbSelect
@@ -71,10 +71,10 @@ namespace orderProcessor
             this.dataGridViewUnarrivedMerchandises.Size = new System.Drawing.Size(982, 842);
             this.dataGridViewUnarrivedMerchandises.TabIndex = 3;
             // 
-            // merchandiseDataSet
+            // orderProcessorDataSet
             // 
-            this.merchandiseDataSet.DataSetName = "MerchandiseDataSet";
-            this.merchandiseDataSet.SchemaSerializationMode = System.Data.SchemaSerializationMode.IncludeSchema;
+            this.orderProcessorDataSet.DataSetName = "OrderProcessorDataSet";
+            this.orderProcessorDataSet.SchemaSerializationMode = System.Data.SchemaSerializationMode.IncludeSchema;
             // 
             // FormMerchandise
             // 
@@ -89,7 +89,7 @@ namespace orderProcessor
             this.Load += new System.EventHandler(this.FormMerchandise_Load);
             ((System.ComponentModel.ISupportInitialize)(this.dataGridViewUnarrivedMerchandises)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.bindingSourceUnarrivedMerchandises)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.merchandiseDataSet)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.orderProcessorDataSet)).EndInit();
             this.ResumeLayout(false);
             this.PerformLayout();
 
@@ -100,6 +100,6 @@ namespace orderProcessor
         private System.Windows.Forms.Button btnOK;
         private System.Windows.Forms.DataGridView dataGridViewUnarrivedMerchandises;
         private System.Windows.Forms.BindingSource bindingSourceUnarrivedMerchandises;
-        private MerchandiseDataSet merchandiseDataSet;
+        private OrderProcessorDataSet orderProcessorDataSet;
     }
 }

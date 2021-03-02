@@ -102,10 +102,10 @@
     <Compile Include="FormOrder.Designer.cs">
       <DependentUpon>FormOrder.cs</DependentUpon>
     </Compile>
-    <Compile Include="MerchandiseDataSet.Designer.cs">
+    <Compile Include="OrderProcessorDataSet.Designer.cs">
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>
-      <DependentUpon>MerchandiseDataSet.xsd</DependentUpon>
+      <DependentUpon>OrderProcessorDataSet.xsd</DependentUpon>
     </Compile>
     <Compile Include="MerchandiseOrderSheet.cs" />
     <Compile Include="Merchandise.cs" />
@@ -136,16 +136,16 @@
       <AutoGen>True</AutoGen>
       <DependentUpon>Resources.resx</DependentUpon>
     </Compile>
-    <None Include="MerchandiseDataSet.xsc">
-      <DependentUpon>MerchandiseDataSet.xsd</DependentUpon>
+    <None Include="OrderProcessorDataSet.xsc">
+      <DependentUpon>OrderProcessorDataSet.xsd</DependentUpon>
     </None>
-    <None Include="MerchandiseDataSet.xsd">
+    <None Include="OrderProcessorDataSet.xsd">
       <SubType>Designer</SubType>
       <Generator>MSDataSetGenerator</Generator>
-      <LastGenOutput>MerchandiseDataSet.Designer.cs</LastGenOutput>
+      <LastGenOutput>OrderProcessorDataSet.Designer.cs</LastGenOutput>
     </None>
-    <None Include="MerchandiseDataSet.xss">
-      <DependentUpon>MerchandiseDataSet.xsd</DependentUpon>
+    <None Include="OrderProcessorDataSet.xss">
+      <DependentUpon>OrderProcessorDataSet.xsd</DependentUpon>
     </None>
     <None Include="packages.config" />
     <None Include="Properties\Settings.settings">

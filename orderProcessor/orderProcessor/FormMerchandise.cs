@@ -44,14 +44,14 @@ namespace orderProcessor
             List<Merchandise> merchandises = controller.GetAllMerchandises();
             merchandises.ForEach(m =>
             {
-                MerchandiseDataSet.DataTableMerchandiseRow dataTableMerchandiseRow = merchandiseDataSet.DataTableMerchandise.NewDataTableMerchandiseRow();
+                OrderProcessorDataSet.DataTableMerchandiseRow dataTableMerchandiseRow = orderProcessorDataSet.DataTableMerchandise.NewDataTableMerchandiseRow();
                 dataTableMerchandiseRow.NotArrived = false;
                 dataTableMerchandiseRow.Name = m.OriginalName;
                 dataTableMerchandiseRow.ArrivedQuantity = 0;
-                merchandiseDataSet.DataTableMerchandise.AddDataTableMerchandiseRow(dataTableMerchandiseRow);
+                orderProcessorDataSet.DataTableMerchandise.AddDataTableMerchandiseRow(dataTableMerchandiseRow);
             });
 
-            bindingSourceUnarrivedMerchandises.DataSource = merchandiseDataSet.DataTableMerchandise;
+            bindingSourceUnarrivedMerchandises.DataSource = orderProcessorDataSet.DataTableMerchandise;
             dataGridViewUnarrivedMerchandises.DataSource = bindingSourceUnarrivedMerchandises;
 
         }
@@ -60,7 +60,7 @@ namespace orderProcessor
         {
             Dictionary<string, int> unarrivedMerchandises = new Dictionary<string, int>();
 
-            merchandiseDataSet.DataTableMerchandise.ToList().ForEach(row => 
+            orderProcessorDataSet.DataTableMerchandise.ToList().ForEach(row => 
             {
                 if (row.NotArrived)
                     unarrivedMerchandises.Add(row.Name, row.ArrivedQuantity);

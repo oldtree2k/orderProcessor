@@ -1,5 +1,5 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
-<xs:schema id="MerchandiseDataSet" targetNamespace="http://tempuri.org/MerchandiseDataSet.xsd" xmlns:mstns="http://tempuri.org/MerchandiseDataSet.xsd" xmlns="http://tempuri.org/MerchandiseDataSet.xsd" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata" xmlns:msprop="urn:schemas-microsoft-com:xml-msprop" attributeFormDefault="qualified" elementFormDefault="qualified">
+<xs:schema id="OrderProcessorDataSet" targetNamespace="http://tempuri.org/MerchandiseDataSet.xsd" xmlns:mstns="http://tempuri.org/MerchandiseDataSet.xsd" xmlns="http://tempuri.org/MerchandiseDataSet.xsd" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata" xmlns:msprop="urn:schemas-microsoft-com:xml-msprop" attributeFormDefault="qualified" elementFormDefault="qualified">
   <xs:annotation>
     <xs:appinfo source="urn:schemas-microsoft-com:xml-msdatasource">
       <DataSource DefaultConnectionIndex="0" FunctionsComponentName="QueriesTableAdapter" Modifier="AutoLayout, AnsiClass, Class, Public" SchemaSerializationMode="IncludeSchema" xmlns="urn:schemas-microsoft-com:xml-msdatasource">
@@ -9,10 +9,10 @@
       </DataSource>
     </xs:appinfo>
   </xs:annotation>
-  <xs:element name="MerchandiseDataSet" msdata:IsDataSet="true" msdata:UseCurrentLocale="true" msprop:EnableTableAdapterManager="true" msprop:Generator_DataSetName="MerchandiseDataSet" msprop:Generator_UserDSName="MerchandiseDataSet">
+  <xs:element name="OrderProcessorDataSet" msdata:IsDataSet="true" msdata:UseCurrentLocale="true" msprop:EnableTableAdapterManager="true" msprop:Generator_DataSetName="OrderProcessorDataSet" msprop:Generator_UserDSName="OrderProcessorDataSet">
     <xs:complexType>
       <xs:choice minOccurs="0" maxOccurs="unbounded">
-        <xs:element name="DataTableMerchandise" msprop:Generator_TableClassName="DataTableMerchandiseDataTable" msprop:Generator_TableVarName="tableDataTableMerchandise" msprop:Generator_TablePropName="DataTableMerchandise" msprop:Generator_RowDeletingName="DataTableMerchandiseRowDeleting" msprop:Generator_RowChangingName="DataTableMerchandiseRowChanging" msprop:Generator_RowEvHandlerName="DataTableMerchandiseRowChangeEventHandler" msprop:Generator_RowDeletedName="DataTableMerchandiseRowDeleted" msprop:Generator_UserTableName="DataTableMerchandise" msprop:Generator_RowChangedName="DataTableMerchandiseRowChanged" msprop:Generator_RowEvArgName="DataTableMerchandiseRowChangeEvent" msprop:Generator_RowClassName="DataTableMerchandiseRow">
+        <xs:element name="DataTableMerchandise" msprop:Generator_TableClassName="DataTableMerchandiseDataTable" msprop:Generator_TableVarName="tableDataTableMerchandise" msprop:Generator_RowChangedName="DataTableMerchandiseRowChanged" msprop:Generator_TablePropName="DataTableMerchandise" msprop:Generator_RowDeletingName="DataTableMerchandiseRowDeleting" msprop:Generator_RowChangingName="DataTableMerchandiseRowChanging" msprop:Generator_RowEvHandlerName="DataTableMerchandiseRowChangeEventHandler" msprop:Generator_RowDeletedName="DataTableMerchandiseRowDeleted" msprop:Generator_RowClassName="DataTableMerchandiseRow" msprop:Generator_UserTableName="DataTableMerchandise" msprop:Generator_RowEvArgName="DataTableMerchandiseRowChangeEvent">
           <xs:complexType>
             <xs:sequence>
               <xs:element name="NotArrived" msprop:Generator_ColumnVarNameInTable="columnNotArrived" msprop:Generator_ColumnPropNameInRow="NotArrived" msprop:Generator_ColumnPropNameInTable="NotArrivedColumn" msprop:Generator_UserColumnName="NotArrived" type="xs:boolean" minOccurs="0" />
