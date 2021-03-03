@@ -57,23 +57,5 @@ namespace orderProcessor
         {
             return this.OriginalName.GetHashCode();
         }
-
-        public static bool operator ==(Merchandise thisMerchandise, Merchandise thatMerchandise)
-        {
-            if (ReferenceEquals(thisMerchandise, thatMerchandise)) return true;
-            if (thisMerchandise == null) return false;
-            if (thatMerchandise == null) return false;
-
-            return thisMerchandise.Equals(thatMerchandise);
-        }
-
-        public static bool operator !=(Merchandise thisMerchandise, Merchandise thatMerchandise)
-        {
-            if (ReferenceEquals(thisMerchandise, thatMerchandise)) return false;
-            if (thisMerchandise == null) return true;
-            if (thatMerchandise == null) return true;
-
-            return !thisMerchandise.Equals(thatMerchandise);
-        }
     }
 }
