@@ -33,7 +33,7 @@ namespace orderProcessor
             DataGridViewTextBoxColumn orderBuyerColumn = new DataGridViewTextBoxColumn
             {
                 HeaderText = "购买人",
-                Width = 170,
+                Width = 200,
                 DataPropertyName = "Buyer",
                 ReadOnly = true
             };
@@ -41,7 +41,7 @@ namespace orderProcessor
             DataGridViewTextBoxColumn orderReceiverColumn = new DataGridViewTextBoxColumn
             {
                 HeaderText = "收货人",
-                Width = 70,
+                Width = 80,
                 DataPropertyName = "Receiver",
                 ReadOnly = true
             };
@@ -49,7 +49,7 @@ namespace orderProcessor
             DataGridViewTextBoxColumn orderMerchandiseColumn = new DataGridViewTextBoxColumn
             {
                 HeaderText = "商品",
-                Width = 360,
+                Width = 460,
                 DataPropertyName = "MerchandiseName",
                 ReadOnly = true
             };
@@ -87,7 +87,7 @@ namespace orderProcessor
             DataGridViewTextBoxColumn buyerColumn = new DataGridViewTextBoxColumn
             {
                 HeaderText = "购买人",
-                Width = 170,
+                Width = 200,
                 DataPropertyName = "Buyer",
                 ReadOnly = true
             };
@@ -108,7 +108,7 @@ namespace orderProcessor
             DataGridViewTextBoxColumn merchandiseNameColumn = new DataGridViewTextBoxColumn
             {
                 HeaderText = "商品名称",
-                Width = 370,
+                Width = 460,
                 DataPropertyName = "OriginalName",
                 ReadOnly = true
             };
@@ -116,7 +116,7 @@ namespace orderProcessor
             DataGridViewTextBoxColumn shortNameColumn = new DataGridViewTextBoxColumn
             {
                 HeaderText = "商品短名",
-                Width = 300,
+                Width = 200,
                 DataPropertyName = "ShortName",
                 ReadOnly = true,
                 Visible = false
@@ -125,7 +125,7 @@ namespace orderProcessor
             DataGridViewCheckBoxColumn needWeightNameColumn = new DataGridViewCheckBoxColumn
             {
                 HeaderText = "需称重",
-                Width = 300,
+                Width = 200,
                 DataPropertyName = "NeedWeight",
                 ReadOnly = true,
                 Visible = false
