@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace orderProcessor
 {
-    public class User : IComparable<User>
+    public class User : IComparable<User>, IEquatable<User>
     {
         public String Buyer
         { get; set;}
@@ -27,5 +27,54 @@ namespace orderProcessor
             }
                 
         }
+
+        public bool Equals(User other)
+        {
+            if (other == null)
+                return false;
+            return Buyer.Equals(other.Buyer) && Receiver.Equals(other.Receiver);
+        }
+        public override bool Equals(Object other)
+        {
+            if (!(other is User user))
+                return false;
+            return Equals(user);
+        }
+
+        public override int GetHashCode()
+        {
+            return ShiftAndWrap(Buyer.GetHashCode(), 2) ^ Receiver.GetHashCode();
+        }
+
+        private int ShiftAndWrap(int value, int positions)
+        {
+            positions &= 0x1F;
+
+            // Save the existing bit pattern, but interpret it as an unsigned integer.
+            uint number = BitConverter.ToUInt32(BitConverter.GetBytes(value), 0);
+            // Preserve the bits to be discarded.
+            uint wrapped = number >> (32 - positions);
+            // Shift and wrap the discarded bits.
+            return BitConverter.ToInt32(BitConverter.GetBytes((number << positions) | wrapped), 0);
+        }
+
+        public static bool operator ==(User thisUser, User thatUser)
+        {
+            if (ReferenceEquals(thisUser, thatUser)) return true;
+            if (thisUser == null) return false;
+            if (thatUser == null) return false;
+
+            return thisUser.Equals(thatUser);
+        }
+
+        public static bool operator !=(User thisUser, User thatUser)
+        {
+            if (ReferenceEquals(thisUser, thatUser)) return false;
+            if (thisUser == null) return true;
+            if (thatUser == null) return true;
+
+            return !thisUser.Equals(thatUser);
+        }
+
     }
 }
