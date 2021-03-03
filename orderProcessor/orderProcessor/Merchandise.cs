@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace orderProcessor
 {
-    public class Merchandise
+    public class Merchandise : IComparable<Merchandise>, IEquatable<Merchandise>
     {
         private const int ShortNameLength = 10;
         private const string NeedWeightDescription = "称重";
@@ -30,6 +30,50 @@ namespace orderProcessor
         {
             int index = original.IndexOf(searchChar);
             return index == -1 ? original : original.Substring(0, index);
+        }
+
+        public int CompareTo(Merchandise other)
+        {
+            if (other == null)
+                return 1;
+            else
+                return this.OriginalName.CompareTo(other.OriginalName);
+        }
+
+        public bool Equals(Merchandise other)
+        {
+            if (other == null)
+                return false;
+            return OriginalName.Equals(other.OriginalName);
+        }
+        public override bool Equals(Object other)
+        {
+            if (!(other is Merchandise merchandise))
+                return false;
+            return Equals(merchandise);
+        }
+
+        public override int GetHashCode()
+        {
+            return this.OriginalName.GetHashCode();
+        }
+
+        public static bool operator ==(Merchandise thisMerchandise, Merchandise thatMerchandise)
+        {
+            if (ReferenceEquals(thisMerchandise, thatMerchandise)) return true;
+            if (thisMerchandise == null) return false;
+            if (thatMerchandise == null) return false;
+
+            return thisMerchandise.Equals(thatMerchandise);
+        }
+
+        public static bool operator !=(Merchandise thisMerchandise, Merchandise thatMerchandise)
+        {
+            if (ReferenceEquals(thisMerchandise, thatMerchandise)) return false;
+            if (thisMerchandise == null) return true;
+            if (thatMerchandise == null) return true;
+
+            return !thisMerchandise.Equals(thatMerchandise);
         }
     }
 }

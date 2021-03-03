@@ -82,6 +82,9 @@ namespace orderProcessor
         public void AddUnarrivedOrder(Order order)
         {
             unarrivedOrdersFromLastWeek.Add(order);
+            User user = new User { Buyer = order.Buyer, Receiver = order.Receiver };
+            AddUser(user);
+            AddMerchandise(order.MerchandiseName);
             nextUnarrivedSequnceNumber++;
         }
 
@@ -98,6 +101,26 @@ namespace orderProcessor
         public List<User> GetDistinctUsers()
         {
             return distinctUsers;
+        }
+
+        private void AddUser(User user)
+        {
+            if (!distinctUsers.Any(u => u.Buyer == user.Buyer && u.Receiver == user.Receiver))
+            {
+                distinctUsers.Add(user);
+                distinctUsers.Sort();
+            }
+               
+        }
+
+        private void AddMerchandise(String merchandiseName)
+        {
+            if (!distinctMerchandises.Any(m => m.OriginalName == merchandiseName))
+            {
+                distinctMerchandises.Add(new Merchandise(merchandiseName));
+                distinctMerchandises.Sort();
+            }
+                
         }
 
         public List<Merchandise> GetAllMerchandises()
