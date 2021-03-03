@@ -74,7 +74,7 @@ namespace orderProcessor
         public string PickupPlace { get; set; }
 
         [ExcelColumn("收货人")]
-        public string Reciever 
+        public string Receiver 
         {
             get { return this.receiver; }
             set 
@@ -107,7 +107,7 @@ namespace orderProcessor
             thisOrder.UserMemo = otherOrder.UserMemo;
             thisOrder.SellerMemo = otherOrder.SellerMemo;
             thisOrder.PickupPlace = otherOrder.PickupPlace;
-            thisOrder.Reciever = otherOrder.Reciever;
+            thisOrder.Receiver = otherOrder.Receiver;
             thisOrder.Telephone = otherOrder.Telephone;
         }
 
@@ -169,9 +169,9 @@ namespace orderProcessor
             if (String.IsNullOrEmpty(this.PickupPlace)) 
                 this.PickupPlace = otherOrder.PickupPlace;
             
-            if (String.IsNullOrEmpty(this.Reciever)) 
-                this.Reciever = otherOrder.Reciever;
-            else if (this.Reciever != otherOrder.Reciever)
+            if (String.IsNullOrEmpty(this.Receiver)) 
+                this.Receiver = otherOrder.Receiver;
+            else if (this.Receiver != otherOrder.Receiver)
                 throw new ArgumentException();
             
             if (String.IsNullOrEmpty(this.Telephone))

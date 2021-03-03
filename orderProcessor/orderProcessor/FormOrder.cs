@@ -22,6 +22,68 @@ namespace orderProcessor
 
         private void FormOrder_Load(object sender, EventArgs e)
         {
+            DataGridViewTextBoxColumn orderSequenceNumberColumn = new DataGridViewTextBoxColumn
+            {
+                HeaderText = "接龙号",
+                Width = 30,
+                DataPropertyName = "SequenceNumber",
+                ReadOnly = true
+            };
+            dataGridViewUnarrivedOrder.Columns.Add(orderSequenceNumberColumn);
+            DataGridViewTextBoxColumn orderBuyerColumn = new DataGridViewTextBoxColumn
+            {
+                HeaderText = "购买人",
+                Width = 170,
+                DataPropertyName = "Buyer",
+                ReadOnly = true
+            };
+            dataGridViewUnarrivedOrder.Columns.Add(orderBuyerColumn);
+            DataGridViewTextBoxColumn orderReceiverColumn = new DataGridViewTextBoxColumn
+            {
+                HeaderText = "收货人",
+                Width = 70,
+                DataPropertyName = "Receiver",
+                ReadOnly = true
+            };
+            dataGridViewUnarrivedOrder.Columns.Add(orderReceiverColumn);
+            DataGridViewTextBoxColumn orderMerchandiseColumn = new DataGridViewTextBoxColumn
+            {
+                HeaderText = "商品",
+                Width = 360,
+                DataPropertyName = "MerchandiseName",
+                ReadOnly = true
+            };
+            dataGridViewUnarrivedOrder.Columns.Add(orderMerchandiseColumn);
+            DataGridViewTextBoxColumn orderQuantityColumn = new DataGridViewTextBoxColumn
+            {
+                HeaderText = "数量",
+                Width = 30,
+                DataPropertyName = "Quantity",
+                ReadOnly = true
+            };
+            dataGridViewUnarrivedOrder.Columns.Add(orderQuantityColumn);
+            DataGridViewTextBoxColumn orderAmountColumn = new DataGridViewTextBoxColumn
+            {
+                HeaderText = "金额",
+                Width = 50,
+                DataPropertyName = "Amount",
+                ReadOnly = true
+            };
+            dataGridViewUnarrivedOrder.Columns.Add(orderAmountColumn);
+
+            bindingSourceUnarrivedOrder.DataSource = controller.GetUnarrivedOrders().Select(o => new 
+            {
+                o.SequenceNumber,
+                o.Buyer,
+                o.Receiver,
+                o.MerchandiseName,
+                o.Quantity,
+                o.Amount
+            });
+            dataGridViewUnarrivedOrder.DataSource = bindingSourceUnarrivedOrder;
+
+
+
             DataGridViewTextBoxColumn buyerColumn = new DataGridViewTextBoxColumn
             {
                 HeaderText = "购买人",
@@ -148,14 +210,25 @@ namespace orderProcessor
             {
                 SequenceNumber = sequenceNumber,
                 Buyer = tbBuyer.Text,
-                Reciever = tbReceiver.Text,
+                Receiver = tbReceiver.Text,
                 MerchandiseName = tbMerchandise.Text,
                 Quantity = quantity,
                 Amount = amount,
                 SellerMemo = tbSellerMemo.Text.Trim()
             };
 
-            controller.AddOrder(order);
+            controller.AddUnarrivedOrder(order);
+
+            bindingSourceUnarrivedOrder.DataSource = controller.GetUnarrivedOrders().Select(o => new
+            {
+                o.SequenceNumber,
+                o.Buyer,
+                o.Receiver,
+                o.MerchandiseName,
+                o.Quantity,
+                o.Amount
+            });
+
 
             tbQuantity.Text = "";
             tbAmount.Text = "";

@@ -56,7 +56,7 @@ namespace orderProcessor
                                                     && (o.OrderStatus != OrderFinished) 
                                                     && !sellerCancelledMerchandises.Contains(o.Merchandise.OriginalName));
 
-            var mergedOngoingOrders = ongoingOrders.GroupBy(o => new { o.Buyer, o.Reciever, o.Merchandise.OriginalName })
+            var mergedOngoingOrders = ongoingOrders.GroupBy(o => new { o.Buyer, o.Receiver, o.Merchandise.OriginalName })
                 .Select(g => g.Aggregate(new Order(), (result, next) => result.Merge(next)))
                 .Where(o => o.Quantity != 0)
                 .ToList();
@@ -111,7 +111,7 @@ namespace orderProcessor
                 arrivedOrders.Add(order);
             }
 
-            var groupedOrders = arrivedOrders.GroupBy(o => new { o.Buyer, o.Reciever });
+            var groupedOrders = arrivedOrders.GroupBy(o => new { o.Buyer, o.Receiver });
             var barrhavenGroupedOrders = groupedOrders.Where(ordersInAGroup => ordersInAGroup.Any(o => IsBarrhavenOrder(o)))
                                                         .SelectMany(gOrder => gOrder)
                                                         .Where(o => !o.Merchandise.OriginalName.Contains(BarrhavenOrderIndicator))
@@ -192,7 +192,7 @@ namespace orderProcessor
             return order.Merchandise.OriginalName.Contains(BarrhavenOrderIndicator) 
                 || (order.UserMemo != null) && order.UserMemo.Contains(BarrhavenOrderIndicator)
                 || (order.SellerMemo != null) && order.SellerMemo.Contains(BarrhavenOrderIndicator)
-                || order.Reciever.Contains(BarrhavenOrderIndicator);
+                || order.Receiver.Contains(BarrhavenOrderIndicator);
         }
     }
 }

@@ -94,7 +94,7 @@ namespace orderProcessor
             foreach (Order order in sortedOrders)
             {
                 worksheet.Cells[sheetRowIndex, BuyerColumnIndex].Value2 = order.Buyer;
-                worksheet.Cells[sheetRowIndex, ReceiverColumnIndex].Value2 = order.Reciever;
+                worksheet.Cells[sheetRowIndex, ReceiverColumnIndex].Value2 = order.Receiver;
                 worksheet.Cells[sheetRowIndex, SequenceNumberColumnIndex].Value2 = order.SequenceNumber;
 
                 worksheet.Cells[sheetRowIndex, ColumnIndexOrderNumber].Value2 = order.OrderNumber;

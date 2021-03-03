@@ -96,7 +96,7 @@ namespace orderProcessor
 
                 int firstRowIndexForThisPerson = sheetRowIndex;
                 var samePersonOrdersGroupBySequenceNumber = sortedOrders
-                    .FindAll(o => (o.Buyer == order.Buyer) && (o.Reciever == order.Reciever))
+                    .FindAll(o => (o.Buyer == order.Buyer) && (o.Receiver == order.Receiver))
                     .GroupBy(o => o.SequenceNumber)
                     .OrderBy(o => o.Key);
 
@@ -109,7 +109,7 @@ namespace orderProcessor
                         if (sheetRowIndex == firstRowIndexForThisPerson)
                         {
                             worksheet.Cells[sheetRowIndex, BuyerColumnIndex].Value2 = samePersonOrder.Buyer;
-                            worksheet.Cells[sheetRowIndex, ReceiverColumnIndex].Value2 = samePersonOrder.Reciever;
+                            worksheet.Cells[sheetRowIndex, ReceiverColumnIndex].Value2 = samePersonOrder.Receiver;
                             worksheet.Cells[firstRowIndexForThisPerson, PaymentInfoColumnIndex].Value2 = "";
                         }
 

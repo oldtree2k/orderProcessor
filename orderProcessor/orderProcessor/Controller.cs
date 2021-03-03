@@ -66,7 +66,7 @@ namespace orderProcessor
                 nextUnarrivedSequnceNumber = Math.Max(MinimumUnarriverdOrderSequenceNumber, unarrivedOrdersFromLastWeek.Count > 0 ? unarrivedOrdersFromLastWeek.Max(o => o.SequenceNumber) : 0) + 1;
                 List<Order> orders = MergeOrders(ordersInThisWeek, unarrivedOrdersFromLastWeek).OrderBy(o => o.SequenceNumber).ToList();
                 distinctMerchandises = orders.GroupBy(order => order.Merchandise.OriginalName).Select(grp => grp.First().Merchandise).OrderBy(m => m.OriginalName).ToList();
-                distinctUsers = orders.GroupBy(o => new { o.Buyer, o.Reciever }).Select(g => new User { Buyer = g.Key.Buyer, Receiver = g.Key.Reciever }).OrderBy(u => u.Buyer).ToList();
+                distinctUsers = orders.GroupBy(o => new { o.Buyer, o.Receiver }).Select(g => new User { Buyer = g.Key.Buyer, Receiver = g.Key.Receiver }).OrderBy(u => u.Buyer).ToList();
                 unarrivedMerchandisesForThisWeek = ImmutableDictionary<string, int>.Empty;
                 return true;
             }
@@ -79,7 +79,7 @@ namespace orderProcessor
             return nextUnarrivedSequnceNumber;
         }
 
-        public void AddOrder(Order order)
+        public void AddUnarrivedOrder(Order order)
         {
             unarrivedOrdersFromLastWeek.Add(order);
             nextUnarrivedSequnceNumber++;
@@ -90,6 +90,11 @@ namespace orderProcessor
             xlsxWriter.WriteUnarrived(unarrivedOrdersFromLastWeek);
         }
 
+        public List<Order> GetUnarrivedOrders()
+        { 
+            return unarrivedOrdersFromLastWeek;
+        }
+        
         public List<User> GetDistinctUsers()
         {
             return distinctUsers;
