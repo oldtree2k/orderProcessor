@@ -68,7 +68,7 @@ namespace orderProcessor
             // 
             // tbUserName
             // 
-            this.tbUserName.Location = new System.Drawing.Point(17, 433);
+            this.tbUserName.Location = new System.Drawing.Point(17, 409);
             this.tbUserName.Name = "tbUserName";
             this.tbUserName.Size = new System.Drawing.Size(631, 26);
             this.tbUserName.TabIndex = 0;
@@ -82,7 +82,7 @@ namespace orderProcessor
             this.dataGridViewUser.AllowUserToResizeColumns = false;
             this.dataGridViewUser.AllowUserToResizeRows = false;
             this.dataGridViewUser.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            this.dataGridViewUser.Location = new System.Drawing.Point(17, 465);
+            this.dataGridViewUser.Location = new System.Drawing.Point(17, 441);
             this.dataGridViewUser.MultiSelect = false;
             this.dataGridViewUser.Name = "dataGridViewUser";
             this.dataGridViewUser.ReadOnly = true;
@@ -95,7 +95,7 @@ namespace orderProcessor
             // lbUserName
             // 
             this.lbUserName.AutoSize = true;
-            this.lbUserName.Location = new System.Drawing.Point(17, 407);
+            this.lbUserName.Location = new System.Drawing.Point(17, 383);
             this.lbUserName.Name = "lbUserName";
             this.lbUserName.Size = new System.Drawing.Size(89, 20);
             this.lbUserName.TabIndex = 2;
@@ -104,7 +104,7 @@ namespace orderProcessor
             // lbBuyer
             // 
             this.lbBuyer.AutoSize = true;
-            this.lbBuyer.Location = new System.Drawing.Point(178, 837);
+            this.lbBuyer.Location = new System.Drawing.Point(178, 810);
             this.lbBuyer.Name = "lbBuyer";
             this.lbBuyer.Size = new System.Drawing.Size(73, 20);
             this.lbBuyer.TabIndex = 3;
@@ -113,7 +113,7 @@ namespace orderProcessor
             // lbReceiver
             // 
             this.lbReceiver.AutoSize = true;
-            this.lbReceiver.Location = new System.Drawing.Point(559, 839);
+            this.lbReceiver.Location = new System.Drawing.Point(559, 812);
             this.lbReceiver.Name = "lbReceiver";
             this.lbReceiver.Size = new System.Drawing.Size(73, 20);
             this.lbReceiver.TabIndex = 4;
@@ -122,7 +122,7 @@ namespace orderProcessor
             // tbBuyer
             // 
             this.tbBuyer.Enabled = false;
-            this.tbBuyer.Location = new System.Drawing.Point(182, 862);
+            this.tbBuyer.Location = new System.Drawing.Point(182, 835);
             this.tbBuyer.Name = "tbBuyer";
             this.tbBuyer.Size = new System.Drawing.Size(375, 26);
             this.tbBuyer.TabIndex = 100;
@@ -130,7 +130,7 @@ namespace orderProcessor
             // tbReceiver
             // 
             this.tbReceiver.Enabled = false;
-            this.tbReceiver.Location = new System.Drawing.Point(563, 862);
+            this.tbReceiver.Location = new System.Drawing.Point(563, 835);
             this.tbReceiver.Name = "tbReceiver";
             this.tbReceiver.Size = new System.Drawing.Size(270, 26);
             this.tbReceiver.TabIndex = 101;
@@ -138,7 +138,7 @@ namespace orderProcessor
             // lbSearchMerchandise
             // 
             this.lbSearchMerchandise.AutoSize = true;
-            this.lbSearchMerchandise.Location = new System.Drawing.Point(667, 407);
+            this.lbSearchMerchandise.Location = new System.Drawing.Point(667, 383);
             this.lbSearchMerchandise.Name = "lbSearchMerchandise";
             this.lbSearchMerchandise.Size = new System.Drawing.Size(89, 20);
             this.lbSearchMerchandise.TabIndex = 9;
@@ -152,7 +152,7 @@ namespace orderProcessor
             this.dataGridViewMerchandise.AllowUserToResizeColumns = false;
             this.dataGridViewMerchandise.AllowUserToResizeRows = false;
             this.dataGridViewMerchandise.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            this.dataGridViewMerchandise.Location = new System.Drawing.Point(671, 465);
+            this.dataGridViewMerchandise.Location = new System.Drawing.Point(671, 441);
             this.dataGridViewMerchandise.MultiSelect = false;
             this.dataGridViewMerchandise.Name = "dataGridViewMerchandise";
             this.dataGridViewMerchandise.ReadOnly = true;
@@ -164,7 +164,7 @@ namespace orderProcessor
             // 
             // tbSearchMerchandise
             // 
-            this.tbSearchMerchandise.Location = new System.Drawing.Point(671, 433);
+            this.tbSearchMerchandise.Location = new System.Drawing.Point(671, 409);
             this.tbSearchMerchandise.Name = "tbSearchMerchandise";
             this.tbSearchMerchandise.Size = new System.Drawing.Size(842, 26);
             this.tbSearchMerchandise.TabIndex = 2;
@@ -173,7 +173,7 @@ namespace orderProcessor
             // lbMerchandise
             // 
             this.lbMerchandise.AutoSize = true;
-            this.lbMerchandise.Location = new System.Drawing.Point(835, 839);
+            this.lbMerchandise.Location = new System.Drawing.Point(835, 812);
             this.lbMerchandise.Name = "lbMerchandise";
             this.lbMerchandise.Size = new System.Drawing.Size(73, 20);
             this.lbMerchandise.TabIndex = 10;
@@ -182,21 +182,21 @@ namespace orderProcessor
             // tbMerchandise
             // 
             this.tbMerchandise.Enabled = false;
-            this.tbMerchandise.Location = new System.Drawing.Point(839, 862);
+            this.tbMerchandise.Location = new System.Drawing.Point(839, 835);
             this.tbMerchandise.Name = "tbMerchandise";
             this.tbMerchandise.Size = new System.Drawing.Size(676, 26);
             this.tbMerchandise.TabIndex = 102;
             // 
             // tbAmount
             // 
-            this.tbAmount.Location = new System.Drawing.Point(182, 919);
+            this.tbAmount.Location = new System.Drawing.Point(182, 894);
             this.tbAmount.Name = "tbAmount";
             this.tbAmount.Size = new System.Drawing.Size(375, 26);
             this.tbAmount.TabIndex = 5;
             // 
             // tbQuantity
             // 
-            this.tbQuantity.Location = new System.Drawing.Point(17, 919);
+            this.tbQuantity.Location = new System.Drawing.Point(17, 894);
             this.tbQuantity.Name = "tbQuantity";
             this.tbQuantity.Size = new System.Drawing.Size(159, 26);
             this.tbQuantity.TabIndex = 4;
@@ -204,7 +204,7 @@ namespace orderProcessor
             // lbAmount
             // 
             this.lbAmount.AutoSize = true;
-            this.lbAmount.Location = new System.Drawing.Point(182, 896);
+            this.lbAmount.Location = new System.Drawing.Point(182, 871);
             this.lbAmount.Name = "lbAmount";
             this.lbAmount.Size = new System.Drawing.Size(57, 20);
             this.lbAmount.TabIndex = 13;
@@ -213,7 +213,7 @@ namespace orderProcessor
             // lbQuantity
             // 
             this.lbQuantity.AutoSize = true;
-            this.lbQuantity.Location = new System.Drawing.Point(23, 896);
+            this.lbQuantity.Location = new System.Drawing.Point(23, 871);
             this.lbQuantity.Name = "lbQuantity";
             this.lbQuantity.Size = new System.Drawing.Size(57, 20);
             this.lbQuantity.TabIndex = 12;
@@ -221,7 +221,7 @@ namespace orderProcessor
             // 
             // btnAdd
             // 
-            this.btnAdd.Location = new System.Drawing.Point(1000, 970);
+            this.btnAdd.Location = new System.Drawing.Point(1002, 938);
             this.btnAdd.Name = "btnAdd";
             this.btnAdd.Size = new System.Drawing.Size(167, 48);
             this.btnAdd.TabIndex = 7;
@@ -231,7 +231,7 @@ namespace orderProcessor
             // 
             // tbSellerMemo
             // 
-            this.tbSellerMemo.Location = new System.Drawing.Point(563, 919);
+            this.tbSellerMemo.Location = new System.Drawing.Point(563, 894);
             this.tbSellerMemo.Name = "tbSellerMemo";
             this.tbSellerMemo.Size = new System.Drawing.Size(952, 26);
             this.tbSellerMemo.TabIndex = 6;
@@ -239,7 +239,7 @@ namespace orderProcessor
             // lbSellerMemo
             // 
             this.lbSellerMemo.AutoSize = true;
-            this.lbSellerMemo.Location = new System.Drawing.Point(559, 896);
+            this.lbSellerMemo.Location = new System.Drawing.Point(559, 871);
             this.lbSellerMemo.Name = "lbSellerMemo";
             this.lbSellerMemo.Size = new System.Drawing.Size(89, 20);
             this.lbSellerMemo.TabIndex = 17;
@@ -247,7 +247,7 @@ namespace orderProcessor
             // 
             // btnClose
             // 
-            this.btnClose.Location = new System.Drawing.Point(1346, 967);
+            this.btnClose.Location = new System.Drawing.Point(1348, 935);
             this.btnClose.Name = "btnClose";
             this.btnClose.Size = new System.Drawing.Size(167, 48);
             this.btnClose.TabIndex = 8;
@@ -258,7 +258,7 @@ namespace orderProcessor
             // lbSequenceNumber
             // 
             this.lbSequenceNumber.AutoSize = true;
-            this.lbSequenceNumber.Location = new System.Drawing.Point(17, 839);
+            this.lbSequenceNumber.Location = new System.Drawing.Point(17, 812);
             this.lbSequenceNumber.Name = "lbSequenceNumber";
             this.lbSequenceNumber.Size = new System.Drawing.Size(73, 20);
             this.lbSequenceNumber.TabIndex = 103;
@@ -267,14 +267,14 @@ namespace orderProcessor
             // tbSequenceNumber
             // 
             this.tbSequenceNumber.Enabled = false;
-            this.tbSequenceNumber.Location = new System.Drawing.Point(21, 862);
+            this.tbSequenceNumber.Location = new System.Drawing.Point(21, 835);
             this.tbSequenceNumber.Name = "tbSequenceNumber";
             this.tbSequenceNumber.Size = new System.Drawing.Size(155, 26);
             this.tbSequenceNumber.TabIndex = 104;
             // 
             // btnSave
             // 
-            this.btnSave.Location = new System.Drawing.Point(1173, 967);
+            this.btnSave.Location = new System.Drawing.Point(1175, 935);
             this.btnSave.Name = "btnSave";
             this.btnSave.Size = new System.Drawing.Size(167, 48);
             this.btnSave.TabIndex = 105;
@@ -289,7 +289,7 @@ namespace orderProcessor
             this.dataGridViewUnarrivedOrder.AllowUserToResizeColumns = false;
             this.dataGridViewUnarrivedOrder.AllowUserToResizeRows = false;
             this.dataGridViewUnarrivedOrder.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            this.dataGridViewUnarrivedOrder.Location = new System.Drawing.Point(12, 48);
+            this.dataGridViewUnarrivedOrder.Location = new System.Drawing.Point(12, 30);
             this.dataGridViewUnarrivedOrder.MultiSelect = false;
             this.dataGridViewUnarrivedOrder.Name = "dataGridViewUnarrivedOrder";
             this.dataGridViewUnarrivedOrder.RowHeadersWidth = 62;
@@ -301,7 +301,7 @@ namespace orderProcessor
             // lbUnarrivedOrders
             // 
             this.lbUnarrivedOrders.AutoSize = true;
-            this.lbUnarrivedOrders.Location = new System.Drawing.Point(8, 25);
+            this.lbUnarrivedOrders.Location = new System.Drawing.Point(8, 7);
             this.lbUnarrivedOrders.Name = "lbUnarrivedOrders";
             this.lbUnarrivedOrders.Size = new System.Drawing.Size(217, 20);
             this.lbUnarrivedOrders.TabIndex = 107;
@@ -311,7 +311,7 @@ namespace orderProcessor
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(9F, 20F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(1532, 1031);
+            this.ClientSize = new System.Drawing.Size(1532, 999);
             this.Controls.Add(this.lbUnarrivedOrders);
             this.Controls.Add(this.dataGridViewUnarrivedOrder);
             this.Controls.Add(this.btnSave);
@@ -338,7 +338,7 @@ namespace orderProcessor
             this.Controls.Add(this.dataGridViewUser);
             this.Controls.Add(this.tbUserName);
             this.Name = "FormOrder";
-            this.Text = "FormOrder";
+            this.Text = "上周未到货订单和手工订单";
             this.Load += new System.EventHandler(this.FormOrder_Load);
             ((System.ComponentModel.ISupportInitialize)(this.bindingSourceUser)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.dataGridViewUser)).EndInit();

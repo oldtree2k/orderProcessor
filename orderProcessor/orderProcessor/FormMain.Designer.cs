@@ -170,7 +170,7 @@ namespace orderProcessor
             this.Controls.Add(this.btnLoad);
             this.Controls.Add(this.tbFileName);
             this.Name = "FormMain";
-            this.Text = "Order Processor";
+            this.Text = "订单处理";
             this.ResumeLayout(false);
             this.PerformLayout();
 

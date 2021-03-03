@@ -85,7 +85,7 @@ namespace orderProcessor
             this.Controls.Add(this.btnOK);
             this.Controls.Add(this.lbSelect);
             this.Name = "FormMerchandise";
-            this.Text = "FormMerchandise";
+            this.Text = "本周未到货商品";
             this.Load += new System.EventHandler(this.FormMerchandise_Load);
             ((System.ComponentModel.ISupportInitialize)(this.dataGridViewUnarrivedMerchandises)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.bindingSourceUnarrivedMerchandises)).EndInit();
