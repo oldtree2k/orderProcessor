@@ -31,7 +31,7 @@ namespace orderProcessor
         {
             this.components = new System.ComponentModel.Container();
             this.bindingSourceUser = new System.Windows.Forms.BindingSource(this.components);
-            this.tbUserName = new System.Windows.Forms.TextBox();
+            this.tbSearchUserName = new System.Windows.Forms.TextBox();
             this.dataGridViewUser = new System.Windows.Forms.DataGridView();
             this.lbUserName = new System.Windows.Forms.Label();
             this.lbBuyer = new System.Windows.Forms.Label();
@@ -58,6 +58,8 @@ namespace orderProcessor
             this.dataGridViewUnarrivedOrder = new System.Windows.Forms.DataGridView();
             this.lbUnarrivedOrders = new System.Windows.Forms.Label();
             this.bindingSourceUnarrivedOrder = new System.Windows.Forms.BindingSource(this.components);
+            this.btnAddUser = new System.Windows.Forms.Button();
+            this.btnAddMerchandise = new System.Windows.Forms.Button();
             ((System.ComponentModel.ISupportInitialize)(this.bindingSourceUser)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.dataGridViewUser)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.dataGridViewMerchandise)).BeginInit();
@@ -66,13 +68,13 @@ namespace orderProcessor
             ((System.ComponentModel.ISupportInitialize)(this.bindingSourceUnarrivedOrder)).BeginInit();
             this.SuspendLayout();
             // 
-            // tbUserName
+            // tbSearchUserName
             // 
-            this.tbUserName.Location = new System.Drawing.Point(17, 409);
-            this.tbUserName.Name = "tbUserName";
-            this.tbUserName.Size = new System.Drawing.Size(631, 26);
-            this.tbUserName.TabIndex = 0;
-            this.tbUserName.TextChanged += new System.EventHandler(this.tbUserName_TextChanged);
+            this.tbSearchUserName.Location = new System.Drawing.Point(17, 409);
+            this.tbSearchUserName.Name = "tbSearchUserName";
+            this.tbSearchUserName.Size = new System.Drawing.Size(508, 26);
+            this.tbSearchUserName.TabIndex = 0;
+            this.tbSearchUserName.TextChanged += new System.EventHandler(this.tbUserName_TextChanged);
             // 
             // dataGridViewUser
             // 
@@ -166,7 +168,7 @@ namespace orderProcessor
             // 
             this.tbSearchMerchandise.Location = new System.Drawing.Point(671, 409);
             this.tbSearchMerchandise.Name = "tbSearchMerchandise";
-            this.tbSearchMerchandise.Size = new System.Drawing.Size(842, 26);
+            this.tbSearchMerchandise.Size = new System.Drawing.Size(721, 26);
             this.tbSearchMerchandise.TabIndex = 2;
             this.tbSearchMerchandise.TextChanged += new System.EventHandler(this.tbSearchMerchandise_TextChanged);
             // 
@@ -307,11 +309,33 @@ namespace orderProcessor
             this.lbUnarrivedOrders.TabIndex = 107;
             this.lbUnarrivedOrders.Text = "上周未到货订单和手工订单：";
             // 
+            // btnAddUser
+            // 
+            this.btnAddUser.Location = new System.Drawing.Point(531, 398);
+            this.btnAddUser.Name = "btnAddUser";
+            this.btnAddUser.Size = new System.Drawing.Size(117, 37);
+            this.btnAddUser.TabIndex = 108;
+            this.btnAddUser.Text = "添加新用户";
+            this.btnAddUser.UseVisualStyleBackColor = true;
+            this.btnAddUser.Click += new System.EventHandler(this.btnAddUser_Click);
+            // 
+            // btnAddMerchandise
+            // 
+            this.btnAddMerchandise.Location = new System.Drawing.Point(1398, 398);
+            this.btnAddMerchandise.Name = "btnAddMerchandise";
+            this.btnAddMerchandise.Size = new System.Drawing.Size(117, 37);
+            this.btnAddMerchandise.TabIndex = 109;
+            this.btnAddMerchandise.Text = "添加新商品";
+            this.btnAddMerchandise.UseVisualStyleBackColor = true;
+            this.btnAddMerchandise.Click += new System.EventHandler(this.btnAddMerchandise_Click);
+            // 
             // FormOrder
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(9F, 20F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(1532, 999);
+            this.Controls.Add(this.btnAddMerchandise);
+            this.Controls.Add(this.btnAddUser);
             this.Controls.Add(this.lbUnarrivedOrders);
             this.Controls.Add(this.dataGridViewUnarrivedOrder);
             this.Controls.Add(this.btnSave);
@@ -336,7 +360,7 @@ namespace orderProcessor
             this.Controls.Add(this.lbBuyer);
             this.Controls.Add(this.lbUserName);
             this.Controls.Add(this.dataGridViewUser);
-            this.Controls.Add(this.tbUserName);
+            this.Controls.Add(this.tbSearchUserName);
             this.Name = "FormOrder";
             this.Text = "上周未到货订单和手工订单";
             this.Load += new System.EventHandler(this.FormOrder_Load);
@@ -353,7 +377,7 @@ namespace orderProcessor
 
         #endregion
         private System.Windows.Forms.BindingSource bindingSourceUser;
-        private System.Windows.Forms.TextBox tbUserName;
+        private System.Windows.Forms.TextBox tbSearchUserName;
         private System.Windows.Forms.DataGridView dataGridViewUser;
         private System.Windows.Forms.Label lbUserName;
         private System.Windows.Forms.Label lbBuyer;
@@ -380,5 +404,7 @@ namespace orderProcessor
         private System.Windows.Forms.DataGridView dataGridViewUnarrivedOrder;
         private System.Windows.Forms.Label lbUnarrivedOrders;
         private System.Windows.Forms.BindingSource bindingSourceUnarrivedOrder;
+        private System.Windows.Forms.Button btnAddUser;
+        private System.Windows.Forms.Button btnAddMerchandise;
     }
 }

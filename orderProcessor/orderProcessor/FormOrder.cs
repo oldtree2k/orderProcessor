@@ -141,7 +141,7 @@ namespace orderProcessor
 
         private void tbUserName_TextChanged(object sender, EventArgs e)
         {
-            string searchText = tbUserName.Text;
+            string searchText = tbSearchUserName.Text;
             bindingSourceUser.DataSource = controller.GetDistinctUsers().Where(u => u.Buyer.Contains(searchText) || u.Receiver.Contains(searchText)).ToList();
         }
 
@@ -250,6 +250,33 @@ namespace orderProcessor
             btnAdd.Enabled = true;
             btnSave.Enabled = true;
             btnClose.Enabled = true;
+        }
+
+        private void btnAddUser_Click(object sender, EventArgs e)
+        {
+            string[] names = tbSearchUserName.Text.Trim().Split('`');
+            if (names.Count() < 2 || names.Any(n => n.Trim().Length < 1))
+            { 
+                MessageBox.Show("用户名格式：购买人姓名`收货人姓名");
+                return;
+            }
+
+            tbBuyer.Text = names[0].Trim();
+            tbReceiver.Text = names[1].Trim();
+        }
+
+        private void btnAddMerchandise_Click(object sender, EventArgs e)
+        {
+            string newMerchandiseName = tbSearchMerchandise.Text.Trim();
+            if (newMerchandiseName.Length < 0)
+            {
+                MessageBox.Show("商品名不能为空");
+                return;
+            }
+                
+
+            tbMerchandise.Text = newMerchandiseName;
+
         }
     }
 }
