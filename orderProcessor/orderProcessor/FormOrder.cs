@@ -25,7 +25,7 @@ namespace orderProcessor
             DataGridViewTextBoxColumn orderSequenceNumberColumn = new DataGridViewTextBoxColumn
             {
                 HeaderText = "接龙号",
-                Width = 30,
+                Width = 70,
                 DataPropertyName = "SequenceNumber",
                 ReadOnly = true
             };
@@ -33,7 +33,7 @@ namespace orderProcessor
             DataGridViewTextBoxColumn orderBuyerColumn = new DataGridViewTextBoxColumn
             {
                 HeaderText = "购买人",
-                Width = 200,
+                Width = 180,
                 DataPropertyName = "Buyer",
                 ReadOnly = true
             };
@@ -49,7 +49,7 @@ namespace orderProcessor
             DataGridViewTextBoxColumn orderMerchandiseColumn = new DataGridViewTextBoxColumn
             {
                 HeaderText = "商品",
-                Width = 460,
+                Width = 450,
                 DataPropertyName = "MerchandiseName",
                 ReadOnly = true
             };
@@ -57,7 +57,7 @@ namespace orderProcessor
             DataGridViewTextBoxColumn orderQuantityColumn = new DataGridViewTextBoxColumn
             {
                 HeaderText = "数量",
-                Width = 30,
+                Width = 60,
                 DataPropertyName = "Quantity",
                 ReadOnly = true
             };
@@ -65,7 +65,7 @@ namespace orderProcessor
             DataGridViewTextBoxColumn orderAmountColumn = new DataGridViewTextBoxColumn
             {
                 HeaderText = "金额",
-                Width = 50,
+                Width = 60,
                 DataPropertyName = "Amount",
                 ReadOnly = true
             };
