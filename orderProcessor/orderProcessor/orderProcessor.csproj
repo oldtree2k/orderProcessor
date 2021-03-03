@@ -118,6 +118,7 @@
     <Compile Include="UnarrivedOrderSheet.cs" />
     <Compile Include="User.cs" />
     <Compile Include="XlsxReader.cs" />
+    <Compile Include="XlsxWriter.cs" />
     <EmbeddedResource Include="FormMain.resx">
       <DependentUpon>FormMain.cs</DependentUpon>
     </EmbeddedResource>

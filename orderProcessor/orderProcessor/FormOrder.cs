@@ -73,6 +73,8 @@ namespace orderProcessor
             List<Merchandise> merchandises = controller.GetAllMerchandises();
             bindingSourceMerchandise.DataSource = merchandises;
             dataGridViewMerchandise.DataSource = bindingSourceMerchandise;
+
+            tbSequenceNumber.Text = controller.GetNextUnarrivedSequnceNumber().ToString();
         }
 
         private void tbUserName_TextChanged(object sender, EventArgs e)
@@ -111,6 +113,70 @@ namespace orderProcessor
                     tbMerchandise.Text = merchandise.OriginalName;
                 }
             }
+        }
+
+        private void btnAdd_Click(object sender, EventArgs e)
+        {
+            if (String.IsNullOrEmpty(tbBuyer.Text) || String.IsNullOrEmpty(tbReceiver.Text))
+            {
+                MessageBox.Show("请选择用户名");
+                return;
+            }
+            if (String.IsNullOrEmpty(tbMerchandise.Text))
+            {
+                MessageBox.Show("请选择商品名");
+                return;
+            }
+            if (!Int32.TryParse(tbQuantity.Text, out int quantity))
+            {
+                tbQuantity.BackColor = Color.Red;
+                return;
+            }
+            else
+                tbQuantity.BackColor = Color.White;
+            if (!Double.TryParse(tbAmount.Text, out double amount))
+            {
+                tbAmount.BackColor = Color.Red;
+                return;
+            }
+            else
+                tbAmount.BackColor = Color.White;
+
+
+            long sequenceNumber = Int64.Parse(tbSequenceNumber.Text);
+            Order order = new Order
+            {
+                SequenceNumber = sequenceNumber,
+                Buyer = tbBuyer.Text,
+                Reciever = tbReceiver.Text,
+                MerchandiseName = tbMerchandise.Text,
+                Quantity = quantity,
+                Amount = amount,
+                SellerMemo = tbSellerMemo.Text.Trim()
+            };
+
+            controller.AddOrder(order);
+
+            tbQuantity.Text = "";
+            tbAmount.Text = "";
+            tbSellerMemo.Text = "";
+            tbSequenceNumber.Text = controller.GetNextUnarrivedSequnceNumber().ToString();
+        }
+
+        private void btnClose_Click(object sender, EventArgs e)
+        {
+            this.Close();
+        }
+
+        private void btnSave_Click(object sender, EventArgs e)
+        {
+            btnAdd.Enabled = false;
+            btnSave.Enabled = false;
+            btnClose.Enabled = false;
+            controller.SaveUnarrivedOrders();
+            btnAdd.Enabled = true;
+            btnSave.Enabled = true;
+            btnClose.Enabled = true;
         }
     }
 }

@@ -165,7 +165,7 @@ namespace orderProcessor
                     workbookUnarrived.SaveAs(UnarrivedFileName, Type.Missing, Type.Missing, Type.Missing, Type.Missing, Type.Missing, XlSaveAsAccessMode.xlExclusive, Type.Missing, Type.Missing, Type.Missing, Type.Missing);
                 }
             }
-            catch (Exception e)
+            catch (Exception)
             { }
             finally
             {

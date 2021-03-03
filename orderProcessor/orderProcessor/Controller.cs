@@ -11,15 +11,19 @@ namespace orderProcessor
         private static Controller controller;
         private readonly OrderProcessor orderProcessor;
         private readonly XlsxReader xlsxReader;
+        private readonly XlsxWriter xlsxWriter;
         private ImmutableDictionary<string, int> unarrivedMerchandisesForThisWeek;
-        private List<Order> orders = new List<Order>();
         private List<Merchandise> distinctMerchandises = new List<Merchandise>();
         private List<User> distinctUsers = new List<User>();
-        private const int OldOrderSubstractStep = 1000;
+        private const long MinimumUnarriverdOrderSequenceNumber = 300;
+        private long nextUnarrivedSequnceNumber = MinimumUnarriverdOrderSequenceNumber;
+        private List<Order> ordersInThisWeek;
+        private List<Order> unarrivedOrdersFromLastWeek;
 
         private Controller()
         {
             xlsxReader = new XlsxReader();
+            xlsxWriter = new XlsxWriter();
             orderProcessor = new OrderProcessor();
         }
 
@@ -33,8 +37,6 @@ namespace orderProcessor
 
         public bool LoadFiles(string fileName, string unarrivedOrdersFileNameFromLastWeek)
         {
-            List<Order> ordersInThisWeek;
-            List<Order> unarrivedOrdersFromLastWeek;
             if (File.Exists(fileName))
             {
                 ordersInThisWeek = xlsxReader.Load(fileName);
@@ -50,21 +52,19 @@ namespace orderProcessor
                 if (unarrivedOrdersFromLastWeek.Count > 0)
                 {
                     // unarrived order from last week might have some manual orders from this week. we need to 
-                    // 1. make all order to be negative so that we know it is different from the orders from this week.
-                    // 2. if the merchandise name is same as one of the short names of this week's merchandise list (because it is manually entered), we will change the the merchandise name to original name
+                    // 1. if the merchandise name is same as one of the short names of this week's merchandise list (because it is manually entered), we will change the the merchandise name to original name
                     // ShortName could be duplicated because seller changes original name, so we have to create the dicationary in the the reverse way.
                     var merchandiseShortNameOriginalName = ordersInThisWeek.GroupBy(order => order.Merchandise.OriginalName).Select(grp => grp.First().Merchandise).ToDictionary(m => m.OriginalName, m => m.ShortName);
                     unarrivedOrdersFromLastWeek.ForEach(o =>
                     {
-                        o.SequenceNumber -= OldOrderSubstractStep;
                         KeyValuePair<string, string> merchandise = merchandiseShortNameOriginalName.FirstOrDefault(m => m.Value == o.MerchandiseName);
                         if (!merchandise.Equals(default(KeyValuePair<string, string>)))
                             o.MerchandiseName = merchandise.Key;
                     });
                 }
 
-                ordersInThisWeek.AddRange(unarrivedOrdersFromLastWeek);
-                orders = ordersInThisWeek.OrderBy(o => o.SequenceNumber).ToList();
+                nextUnarrivedSequnceNumber = Math.Max(MinimumUnarriverdOrderSequenceNumber, unarrivedOrdersFromLastWeek.Count > 0 ? unarrivedOrdersFromLastWeek.Max(o => o.SequenceNumber) : 0) + 1;
+                List<Order> orders = MergeOrders(ordersInThisWeek, unarrivedOrdersFromLastWeek).OrderBy(o => o.SequenceNumber).ToList();
                 distinctMerchandises = orders.GroupBy(order => order.Merchandise.OriginalName).Select(grp => grp.First().Merchandise).OrderBy(m => m.OriginalName).ToList();
                 distinctUsers = orders.GroupBy(o => new { o.Buyer, o.Reciever }).Select(g => new User { Buyer = g.Key.Buyer, Receiver = g.Key.Reciever }).OrderBy(u => u.Buyer).ToList();
                 unarrivedMerchandisesForThisWeek = ImmutableDictionary<string, int>.Empty;
@@ -72,6 +72,22 @@ namespace orderProcessor
             }
             return false;
 
+        }
+
+        public long GetNextUnarrivedSequnceNumber()
+        {
+            return nextUnarrivedSequnceNumber;
+        }
+
+        public void AddOrder(Order order)
+        {
+            unarrivedOrdersFromLastWeek.Add(order);
+            nextUnarrivedSequnceNumber++;
+        }
+
+        public void SaveUnarrivedOrders()
+        {
+            xlsxWriter.WriteUnarrived(unarrivedOrdersFromLastWeek);
         }
 
         public List<User> GetDistinctUsers()
@@ -96,7 +112,18 @@ namespace orderProcessor
 
         public void Process()
         {
-            orderProcessor.Process(orders, distinctMerchandises, unarrivedMerchandisesForThisWeek);
+            orderProcessor.Process(MergeOrders(ordersInThisWeek, unarrivedOrdersFromLastWeek), distinctMerchandises, unarrivedMerchandisesForThisWeek);
+        }
+
+        private List<Order> MergeOrders(List<Order> theseOrders, List<Order> thoseOrders)
+        {
+            List<Order> orders = new List<Order>();
+            if (theseOrders != null && theseOrders.Count > 0)
+                orders.AddRange(theseOrders);
+            if (thoseOrders != null && thoseOrders.Count > 0)
+                orders.AddRange(thoseOrders);
+            return orders;
+
         }
 
 
