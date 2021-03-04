@@ -61,8 +61,8 @@ namespace orderProcessor
         public static bool operator ==(User thisUser, User thatUser)
         {
             if (ReferenceEquals(thisUser, thatUser)) return true;
-            if (thisUser == null) return false;
-            if (thatUser == null) return false;
+            if (thisUser is null) return false;
+            if (thatUser is null) return false;
 
             return thisUser.Equals(thatUser);
         }
@@ -70,8 +70,8 @@ namespace orderProcessor
         public static bool operator !=(User thisUser, User thatUser)
         {
             if (ReferenceEquals(thisUser, thatUser)) return false;
-            if (thisUser == null) return true;
-            if (thatUser == null) return true;
+            if (thisUser is null) return true;
+            if (thatUser is null) return true;
 
             return !thisUser.Equals(thatUser);
         }
