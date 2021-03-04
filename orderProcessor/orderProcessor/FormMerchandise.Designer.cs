@@ -43,17 +43,19 @@ namespace orderProcessor
             // lbSelect
             // 
             this.lbSelect.AutoSize = true;
-            this.lbSelect.Location = new System.Drawing.Point(12, 11);
+            this.lbSelect.Location = new System.Drawing.Point(8, 7);
+            this.lbSelect.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.lbSelect.Name = "lbSelect";
-            this.lbSelect.Size = new System.Drawing.Size(359, 20);
+            this.lbSelect.Size = new System.Drawing.Size(268, 13);
             this.lbSelect.TabIndex = 1;
             this.lbSelect.Text = "请选择未到货商品（取消商品和订单请输入-1）：";
             // 
             // btnOK
             // 
-            this.btnOK.Location = new System.Drawing.Point(864, 892);
+            this.btnOK.Location = new System.Drawing.Point(716, 709);
+            this.btnOK.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.btnOK.Name = "btnOK";
-            this.btnOK.Size = new System.Drawing.Size(130, 40);
+            this.btnOK.Size = new System.Drawing.Size(87, 26);
             this.btnOK.TabIndex = 2;
             this.btnOK.Text = "确定";
             this.btnOK.UseVisualStyleBackColor = true;
@@ -64,11 +66,12 @@ namespace orderProcessor
             this.dataGridViewUnarrivedMerchandises.AllowUserToAddRows = false;
             this.dataGridViewUnarrivedMerchandises.AllowUserToDeleteRows = false;
             this.dataGridViewUnarrivedMerchandises.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            this.dataGridViewUnarrivedMerchandises.Location = new System.Drawing.Point(12, 34);
+            this.dataGridViewUnarrivedMerchandises.Location = new System.Drawing.Point(8, 22);
+            this.dataGridViewUnarrivedMerchandises.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.dataGridViewUnarrivedMerchandises.Name = "dataGridViewUnarrivedMerchandises";
             this.dataGridViewUnarrivedMerchandises.RowHeadersWidth = 62;
             this.dataGridViewUnarrivedMerchandises.RowTemplate.Height = 28;
-            this.dataGridViewUnarrivedMerchandises.Size = new System.Drawing.Size(982, 842);
+            this.dataGridViewUnarrivedMerchandises.Size = new System.Drawing.Size(795, 672);
             this.dataGridViewUnarrivedMerchandises.TabIndex = 3;
             // 
             // orderProcessorDataSet
@@ -78,12 +81,13 @@ namespace orderProcessor
             // 
             // FormMerchandise
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(9F, 20F);
+            this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(1009, 945);
+            this.ClientSize = new System.Drawing.Size(814, 746);
             this.Controls.Add(this.dataGridViewUnarrivedMerchandises);
             this.Controls.Add(this.btnOK);
             this.Controls.Add(this.lbSelect);
+            this.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.Name = "FormMerchandise";
             this.Text = "本周未到货商品";
             this.Load += new System.EventHandler(this.FormMerchandise_Load);

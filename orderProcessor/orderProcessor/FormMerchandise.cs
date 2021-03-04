@@ -26,7 +26,7 @@ namespace orderProcessor
             DataGridViewTextBoxColumn merchandiseNameColumn = new DataGridViewTextBoxColumn
             {
                 HeaderText = "商品名称",
-                Width = 350,
+                Width = 450,
                 DataPropertyName = "Name",
                 ReadOnly = true
             };

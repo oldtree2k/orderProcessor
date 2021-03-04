@@ -33,7 +33,7 @@ namespace orderProcessor
             DataGridViewTextBoxColumn orderBuyerColumn = new DataGridViewTextBoxColumn
             {
                 HeaderText = "购买人",
-                Width = 180,
+                Width = 260,
                 DataPropertyName = "Buyer",
                 ReadOnly = true
             };
@@ -41,7 +41,7 @@ namespace orderProcessor
             DataGridViewTextBoxColumn orderReceiverColumn = new DataGridViewTextBoxColumn
             {
                 HeaderText = "收货人",
-                Width = 80,
+                Width = 100,
                 DataPropertyName = "Receiver",
                 ReadOnly = true
             };
@@ -49,7 +49,7 @@ namespace orderProcessor
             DataGridViewTextBoxColumn orderMerchandiseColumn = new DataGridViewTextBoxColumn
             {
                 HeaderText = "商品",
-                Width = 450,
+                Width = 500,
                 DataPropertyName = "MerchandiseName",
                 ReadOnly = true
             };
@@ -83,11 +83,10 @@ namespace orderProcessor
             dataGridViewUnarrivedOrder.DataSource = bindingSourceUnarrivedOrder;
 
 
-
             DataGridViewTextBoxColumn buyerColumn = new DataGridViewTextBoxColumn
             {
                 HeaderText = "购买人",
-                Width = 200,
+                Width = 300,
                 DataPropertyName = "Buyer",
                 ReadOnly = true
             };
@@ -95,7 +94,7 @@ namespace orderProcessor
             DataGridViewTextBoxColumn receiverColumn = new DataGridViewTextBoxColumn
             {
                 HeaderText = "收货人",
-                Width = 80,
+                Width = 160,
                 DataPropertyName = "Receiver",
                 ReadOnly = true
             };
@@ -108,7 +107,7 @@ namespace orderProcessor
             DataGridViewTextBoxColumn merchandiseNameColumn = new DataGridViewTextBoxColumn
             {
                 HeaderText = "商品名称",
-                Width = 460,
+                Width = 550,
                 DataPropertyName = "OriginalName",
                 ReadOnly = true
             };
@@ -204,7 +203,6 @@ namespace orderProcessor
             else
                 tbAmount.BackColor = Color.White;
 
-
             long sequenceNumber = Int64.Parse(tbSequenceNumber.Text);
             Order order = new Order
             {
@@ -218,7 +216,6 @@ namespace orderProcessor
             };
 
             controller.AddUnarrivedOrder(order);
-
             bindingSourceUnarrivedOrder.DataSource = controller.GetUnarrivedOrders().Select(o => new
             {
                 o.SequenceNumber,
@@ -228,7 +225,6 @@ namespace orderProcessor
                 o.Quantity,
                 o.Amount
             });
-
 
             tbQuantity.Text = "";
             tbAmount.Text = "";
@@ -273,10 +269,8 @@ namespace orderProcessor
                 MessageBox.Show("商品名不能为空");
                 return;
             }
-                
 
             tbMerchandise.Text = newMerchandiseName;
-
         }
     }
 }

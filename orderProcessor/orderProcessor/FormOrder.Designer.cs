@@ -73,7 +73,7 @@ namespace orderProcessor
             this.tbSearchUserName.Location = new System.Drawing.Point(11, 407);
             this.tbSearchUserName.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.tbSearchUserName.Name = "tbSearchUserName";
-            this.tbSearchUserName.Size = new System.Drawing.Size(551, 20);
+            this.tbSearchUserName.Size = new System.Drawing.Size(478, 20);
             this.tbSearchUserName.TabIndex = 0;
             this.tbSearchUserName.TextChanged += new System.EventHandler(this.tbUserName_TextChanged);
             // 
@@ -92,14 +92,14 @@ namespace orderProcessor
             this.dataGridViewUser.ReadOnly = true;
             this.dataGridViewUser.RowHeadersWidth = 62;
             this.dataGridViewUser.RowTemplate.Height = 28;
-            this.dataGridViewUser.Size = new System.Drawing.Size(633, 262);
+            this.dataGridViewUser.Size = new System.Drawing.Size(570, 262);
             this.dataGridViewUser.TabIndex = 1;
             this.dataGridViewUser.MouseDoubleClick += new System.Windows.Forms.MouseEventHandler(this.dataGridViewUser_MouseDoubleClick);
             // 
             // lbUserName
             // 
             this.lbUserName.AutoSize = true;
-            this.lbUserName.Location = new System.Drawing.Point(11, 390);
+            this.lbUserName.Location = new System.Drawing.Point(8, 392);
             this.lbUserName.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.lbUserName.Name = "lbUserName";
             this.lbUserName.Size = new System.Drawing.Size(67, 13);
@@ -132,7 +132,7 @@ namespace orderProcessor
             this.tbBuyer.Location = new System.Drawing.Point(121, 716);
             this.tbBuyer.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.tbBuyer.Name = "tbBuyer";
-            this.tbBuyer.Size = new System.Drawing.Size(251, 20);
+            this.tbBuyer.Size = new System.Drawing.Size(239, 20);
             this.tbBuyer.TabIndex = 100;
             // 
             // tbReceiver
@@ -141,13 +141,13 @@ namespace orderProcessor
             this.tbReceiver.Location = new System.Drawing.Point(375, 716);
             this.tbReceiver.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.tbReceiver.Name = "tbReceiver";
-            this.tbReceiver.Size = new System.Drawing.Size(269, 20);
+            this.tbReceiver.Size = new System.Drawing.Size(207, 20);
             this.tbReceiver.TabIndex = 101;
             // 
             // lbSearchMerchandise
             // 
             this.lbSearchMerchandise.AutoSize = true;
-            this.lbSearchMerchandise.Location = new System.Drawing.Point(689, 390);
+            this.lbSearchMerchandise.Location = new System.Drawing.Point(591, 392);
             this.lbSearchMerchandise.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.lbSearchMerchandise.Name = "lbSearchMerchandise";
             this.lbSearchMerchandise.Size = new System.Drawing.Size(67, 13);
@@ -162,30 +162,30 @@ namespace orderProcessor
             this.dataGridViewMerchandise.AllowUserToResizeColumns = false;
             this.dataGridViewMerchandise.AllowUserToResizeRows = false;
             this.dataGridViewMerchandise.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            this.dataGridViewMerchandise.Location = new System.Drawing.Point(691, 431);
+            this.dataGridViewMerchandise.Location = new System.Drawing.Point(594, 431);
             this.dataGridViewMerchandise.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.dataGridViewMerchandise.MultiSelect = false;
             this.dataGridViewMerchandise.Name = "dataGridViewMerchandise";
             this.dataGridViewMerchandise.ReadOnly = true;
             this.dataGridViewMerchandise.RowHeadersWidth = 62;
             this.dataGridViewMerchandise.RowTemplate.Height = 28;
-            this.dataGridViewMerchandise.Size = new System.Drawing.Size(563, 262);
+            this.dataGridViewMerchandise.Size = new System.Drawing.Size(659, 262);
             this.dataGridViewMerchandise.TabIndex = 3;
             this.dataGridViewMerchandise.MouseDoubleClick += new System.Windows.Forms.MouseEventHandler(this.dataGridViewMerchandise_MouseDoubleClick);
             // 
             // tbSearchMerchandise
             // 
-            this.tbSearchMerchandise.Location = new System.Drawing.Point(691, 407);
+            this.tbSearchMerchandise.Location = new System.Drawing.Point(594, 407);
             this.tbSearchMerchandise.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.tbSearchMerchandise.Name = "tbSearchMerchandise";
-            this.tbSearchMerchandise.Size = new System.Drawing.Size(482, 20);
+            this.tbSearchMerchandise.Size = new System.Drawing.Size(567, 20);
             this.tbSearchMerchandise.TabIndex = 2;
             this.tbSearchMerchandise.TextChanged += new System.EventHandler(this.tbSearchMerchandise_TextChanged);
             // 
             // lbMerchandise
             // 
             this.lbMerchandise.AutoSize = true;
-            this.lbMerchandise.Location = new System.Drawing.Point(689, 701);
+            this.lbMerchandise.Location = new System.Drawing.Point(591, 701);
             this.lbMerchandise.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.lbMerchandise.Name = "lbMerchandise";
             this.lbMerchandise.Size = new System.Drawing.Size(55, 13);
@@ -195,10 +195,10 @@ namespace orderProcessor
             // tbMerchandise
             // 
             this.tbMerchandise.Enabled = false;
-            this.tbMerchandise.Location = new System.Drawing.Point(691, 716);
+            this.tbMerchandise.Location = new System.Drawing.Point(594, 716);
             this.tbMerchandise.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.tbMerchandise.Name = "tbMerchandise";
-            this.tbMerchandise.Size = new System.Drawing.Size(563, 20);
+            this.tbMerchandise.Size = new System.Drawing.Size(659, 20);
             this.tbMerchandise.TabIndex = 102;
             // 
             // tbAmount
@@ -206,7 +206,7 @@ namespace orderProcessor
             this.tbAmount.Location = new System.Drawing.Point(121, 754);
             this.tbAmount.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.tbAmount.Name = "tbAmount";
-            this.tbAmount.Size = new System.Drawing.Size(251, 20);
+            this.tbAmount.Size = new System.Drawing.Size(239, 20);
             this.tbAmount.TabIndex = 5;
             // 
             // tbQuantity
@@ -214,7 +214,7 @@ namespace orderProcessor
             this.tbQuantity.Location = new System.Drawing.Point(11, 754);
             this.tbQuantity.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.tbQuantity.Name = "tbQuantity";
-            this.tbQuantity.Size = new System.Drawing.Size(107, 20);
+            this.tbQuantity.Size = new System.Drawing.Size(98, 20);
             this.tbQuantity.TabIndex = 4;
             // 
             // lbAmount
@@ -239,7 +239,7 @@ namespace orderProcessor
             // 
             // btnAdd
             // 
-            this.btnAdd.Location = new System.Drawing.Point(911, 788);
+            this.btnAdd.Location = new System.Drawing.Point(911, 786);
             this.btnAdd.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.btnAdd.Name = "btnAdd";
             this.btnAdd.Size = new System.Drawing.Size(111, 31);
@@ -268,7 +268,7 @@ namespace orderProcessor
             // 
             // btnClose
             // 
-            this.btnClose.Location = new System.Drawing.Point(1142, 786);
+            this.btnClose.Location = new System.Drawing.Point(1141, 786);
             this.btnClose.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.btnClose.Name = "btnClose";
             this.btnClose.Size = new System.Drawing.Size(111, 31);
@@ -293,7 +293,7 @@ namespace orderProcessor
             this.tbSequenceNumber.Location = new System.Drawing.Point(14, 716);
             this.tbSequenceNumber.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.tbSequenceNumber.Name = "tbSequenceNumber";
-            this.tbSequenceNumber.Size = new System.Drawing.Size(105, 20);
+            this.tbSequenceNumber.Size = new System.Drawing.Size(95, 20);
             this.tbSequenceNumber.TabIndex = 104;
             // 
             // btnSave
@@ -336,7 +336,7 @@ namespace orderProcessor
             // 
             // btnAddUser
             // 
-            this.btnAddUser.Location = new System.Drawing.Point(566, 400);
+            this.btnAddUser.Location = new System.Drawing.Point(503, 400);
             this.btnAddUser.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.btnAddUser.Name = "btnAddUser";
             this.btnAddUser.Size = new System.Drawing.Size(78, 24);
