@@ -70,9 +70,10 @@ namespace orderProcessor
             // 
             // tbSearchUserName
             // 
-            this.tbSearchUserName.Location = new System.Drawing.Point(17, 409);
+            this.tbSearchUserName.Location = new System.Drawing.Point(11, 407);
+            this.tbSearchUserName.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.tbSearchUserName.Name = "tbSearchUserName";
-            this.tbSearchUserName.Size = new System.Drawing.Size(508, 26);
+            this.tbSearchUserName.Size = new System.Drawing.Size(551, 20);
             this.tbSearchUserName.TabIndex = 0;
             this.tbSearchUserName.TextChanged += new System.EventHandler(this.tbUserName_TextChanged);
             // 
@@ -84,65 +85,72 @@ namespace orderProcessor
             this.dataGridViewUser.AllowUserToResizeColumns = false;
             this.dataGridViewUser.AllowUserToResizeRows = false;
             this.dataGridViewUser.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            this.dataGridViewUser.Location = new System.Drawing.Point(17, 441);
+            this.dataGridViewUser.Location = new System.Drawing.Point(11, 431);
+            this.dataGridViewUser.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.dataGridViewUser.MultiSelect = false;
             this.dataGridViewUser.Name = "dataGridViewUser";
             this.dataGridViewUser.ReadOnly = true;
             this.dataGridViewUser.RowHeadersWidth = 62;
             this.dataGridViewUser.RowTemplate.Height = 28;
-            this.dataGridViewUser.Size = new System.Drawing.Size(631, 358);
+            this.dataGridViewUser.Size = new System.Drawing.Size(633, 262);
             this.dataGridViewUser.TabIndex = 1;
             this.dataGridViewUser.MouseDoubleClick += new System.Windows.Forms.MouseEventHandler(this.dataGridViewUser_MouseDoubleClick);
             // 
             // lbUserName
             // 
             this.lbUserName.AutoSize = true;
-            this.lbUserName.Location = new System.Drawing.Point(17, 383);
+            this.lbUserName.Location = new System.Drawing.Point(11, 390);
+            this.lbUserName.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.lbUserName.Name = "lbUserName";
-            this.lbUserName.Size = new System.Drawing.Size(89, 20);
+            this.lbUserName.Size = new System.Drawing.Size(67, 13);
             this.lbUserName.TabIndex = 2;
             this.lbUserName.Text = "查询用户：";
             // 
             // lbBuyer
             // 
             this.lbBuyer.AutoSize = true;
-            this.lbBuyer.Location = new System.Drawing.Point(178, 810);
+            this.lbBuyer.Location = new System.Drawing.Point(119, 699);
+            this.lbBuyer.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.lbBuyer.Name = "lbBuyer";
-            this.lbBuyer.Size = new System.Drawing.Size(73, 20);
+            this.lbBuyer.Size = new System.Drawing.Size(55, 13);
             this.lbBuyer.TabIndex = 3;
             this.lbBuyer.Text = "购买人：";
             // 
             // lbReceiver
             // 
             this.lbReceiver.AutoSize = true;
-            this.lbReceiver.Location = new System.Drawing.Point(559, 812);
+            this.lbReceiver.Location = new System.Drawing.Point(373, 701);
+            this.lbReceiver.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.lbReceiver.Name = "lbReceiver";
-            this.lbReceiver.Size = new System.Drawing.Size(73, 20);
+            this.lbReceiver.Size = new System.Drawing.Size(55, 13);
             this.lbReceiver.TabIndex = 4;
             this.lbReceiver.Text = "收货人：";
             // 
             // tbBuyer
             // 
             this.tbBuyer.Enabled = false;
-            this.tbBuyer.Location = new System.Drawing.Point(182, 835);
+            this.tbBuyer.Location = new System.Drawing.Point(121, 716);
+            this.tbBuyer.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.tbBuyer.Name = "tbBuyer";
-            this.tbBuyer.Size = new System.Drawing.Size(375, 26);
+            this.tbBuyer.Size = new System.Drawing.Size(251, 20);
             this.tbBuyer.TabIndex = 100;
             // 
             // tbReceiver
             // 
             this.tbReceiver.Enabled = false;
-            this.tbReceiver.Location = new System.Drawing.Point(563, 835);
+            this.tbReceiver.Location = new System.Drawing.Point(375, 716);
+            this.tbReceiver.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.tbReceiver.Name = "tbReceiver";
-            this.tbReceiver.Size = new System.Drawing.Size(270, 26);
+            this.tbReceiver.Size = new System.Drawing.Size(269, 20);
             this.tbReceiver.TabIndex = 101;
             // 
             // lbSearchMerchandise
             // 
             this.lbSearchMerchandise.AutoSize = true;
-            this.lbSearchMerchandise.Location = new System.Drawing.Point(667, 383);
+            this.lbSearchMerchandise.Location = new System.Drawing.Point(689, 390);
+            this.lbSearchMerchandise.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.lbSearchMerchandise.Name = "lbSearchMerchandise";
-            this.lbSearchMerchandise.Size = new System.Drawing.Size(89, 20);
+            this.lbSearchMerchandise.Size = new System.Drawing.Size(67, 13);
             this.lbSearchMerchandise.TabIndex = 9;
             this.lbSearchMerchandise.Text = "查询商品：";
             // 
@@ -154,78 +162,87 @@ namespace orderProcessor
             this.dataGridViewMerchandise.AllowUserToResizeColumns = false;
             this.dataGridViewMerchandise.AllowUserToResizeRows = false;
             this.dataGridViewMerchandise.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            this.dataGridViewMerchandise.Location = new System.Drawing.Point(671, 441);
+            this.dataGridViewMerchandise.Location = new System.Drawing.Point(691, 431);
+            this.dataGridViewMerchandise.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.dataGridViewMerchandise.MultiSelect = false;
             this.dataGridViewMerchandise.Name = "dataGridViewMerchandise";
             this.dataGridViewMerchandise.ReadOnly = true;
             this.dataGridViewMerchandise.RowHeadersWidth = 62;
             this.dataGridViewMerchandise.RowTemplate.Height = 28;
-            this.dataGridViewMerchandise.Size = new System.Drawing.Size(844, 358);
+            this.dataGridViewMerchandise.Size = new System.Drawing.Size(563, 262);
             this.dataGridViewMerchandise.TabIndex = 3;
             this.dataGridViewMerchandise.MouseDoubleClick += new System.Windows.Forms.MouseEventHandler(this.dataGridViewMerchandise_MouseDoubleClick);
             // 
             // tbSearchMerchandise
             // 
-            this.tbSearchMerchandise.Location = new System.Drawing.Point(671, 409);
+            this.tbSearchMerchandise.Location = new System.Drawing.Point(691, 407);
+            this.tbSearchMerchandise.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.tbSearchMerchandise.Name = "tbSearchMerchandise";
-            this.tbSearchMerchandise.Size = new System.Drawing.Size(721, 26);
+            this.tbSearchMerchandise.Size = new System.Drawing.Size(482, 20);
             this.tbSearchMerchandise.TabIndex = 2;
             this.tbSearchMerchandise.TextChanged += new System.EventHandler(this.tbSearchMerchandise_TextChanged);
             // 
             // lbMerchandise
             // 
             this.lbMerchandise.AutoSize = true;
-            this.lbMerchandise.Location = new System.Drawing.Point(835, 812);
+            this.lbMerchandise.Location = new System.Drawing.Point(689, 701);
+            this.lbMerchandise.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.lbMerchandise.Name = "lbMerchandise";
-            this.lbMerchandise.Size = new System.Drawing.Size(73, 20);
+            this.lbMerchandise.Size = new System.Drawing.Size(55, 13);
             this.lbMerchandise.TabIndex = 10;
             this.lbMerchandise.Text = "商品名：";
             // 
             // tbMerchandise
             // 
             this.tbMerchandise.Enabled = false;
-            this.tbMerchandise.Location = new System.Drawing.Point(839, 835);
+            this.tbMerchandise.Location = new System.Drawing.Point(691, 716);
+            this.tbMerchandise.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.tbMerchandise.Name = "tbMerchandise";
-            this.tbMerchandise.Size = new System.Drawing.Size(676, 26);
+            this.tbMerchandise.Size = new System.Drawing.Size(563, 20);
             this.tbMerchandise.TabIndex = 102;
             // 
             // tbAmount
             // 
-            this.tbAmount.Location = new System.Drawing.Point(182, 894);
+            this.tbAmount.Location = new System.Drawing.Point(121, 754);
+            this.tbAmount.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.tbAmount.Name = "tbAmount";
-            this.tbAmount.Size = new System.Drawing.Size(375, 26);
+            this.tbAmount.Size = new System.Drawing.Size(251, 20);
             this.tbAmount.TabIndex = 5;
             // 
             // tbQuantity
             // 
-            this.tbQuantity.Location = new System.Drawing.Point(17, 894);
+            this.tbQuantity.Location = new System.Drawing.Point(11, 754);
+            this.tbQuantity.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.tbQuantity.Name = "tbQuantity";
-            this.tbQuantity.Size = new System.Drawing.Size(159, 26);
+            this.tbQuantity.Size = new System.Drawing.Size(107, 20);
             this.tbQuantity.TabIndex = 4;
             // 
             // lbAmount
             // 
             this.lbAmount.AutoSize = true;
-            this.lbAmount.Location = new System.Drawing.Point(182, 871);
+            this.lbAmount.Location = new System.Drawing.Point(121, 739);
+            this.lbAmount.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.lbAmount.Name = "lbAmount";
-            this.lbAmount.Size = new System.Drawing.Size(57, 20);
+            this.lbAmount.Size = new System.Drawing.Size(43, 13);
             this.lbAmount.TabIndex = 13;
             this.lbAmount.Text = "金额：";
             // 
             // lbQuantity
             // 
             this.lbQuantity.AutoSize = true;
-            this.lbQuantity.Location = new System.Drawing.Point(23, 871);
+            this.lbQuantity.Location = new System.Drawing.Point(15, 739);
+            this.lbQuantity.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.lbQuantity.Name = "lbQuantity";
-            this.lbQuantity.Size = new System.Drawing.Size(57, 20);
+            this.lbQuantity.Size = new System.Drawing.Size(43, 13);
             this.lbQuantity.TabIndex = 12;
             this.lbQuantity.Text = "数量：";
             // 
             // btnAdd
             // 
-            this.btnAdd.Location = new System.Drawing.Point(1002, 938);
+            this.btnAdd.Location = new System.Drawing.Point(911, 788);
+            this.btnAdd.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.btnAdd.Name = "btnAdd";
-            this.btnAdd.Size = new System.Drawing.Size(167, 48);
+            this.btnAdd.Size = new System.Drawing.Size(111, 31);
             this.btnAdd.TabIndex = 7;
             this.btnAdd.Text = "添加";
             this.btnAdd.UseVisualStyleBackColor = true;
@@ -233,25 +250,28 @@ namespace orderProcessor
             // 
             // tbSellerMemo
             // 
-            this.tbSellerMemo.Location = new System.Drawing.Point(563, 894);
+            this.tbSellerMemo.Location = new System.Drawing.Point(375, 754);
+            this.tbSellerMemo.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.tbSellerMemo.Name = "tbSellerMemo";
-            this.tbSellerMemo.Size = new System.Drawing.Size(952, 26);
+            this.tbSellerMemo.Size = new System.Drawing.Size(879, 20);
             this.tbSellerMemo.TabIndex = 6;
             // 
             // lbSellerMemo
             // 
             this.lbSellerMemo.AutoSize = true;
-            this.lbSellerMemo.Location = new System.Drawing.Point(559, 871);
+            this.lbSellerMemo.Location = new System.Drawing.Point(373, 739);
+            this.lbSellerMemo.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.lbSellerMemo.Name = "lbSellerMemo";
-            this.lbSellerMemo.Size = new System.Drawing.Size(89, 20);
+            this.lbSellerMemo.Size = new System.Drawing.Size(67, 13);
             this.lbSellerMemo.TabIndex = 17;
             this.lbSellerMemo.Text = "群主备注：";
             // 
             // btnClose
             // 
-            this.btnClose.Location = new System.Drawing.Point(1348, 935);
+            this.btnClose.Location = new System.Drawing.Point(1142, 786);
+            this.btnClose.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.btnClose.Name = "btnClose";
-            this.btnClose.Size = new System.Drawing.Size(167, 48);
+            this.btnClose.Size = new System.Drawing.Size(111, 31);
             this.btnClose.TabIndex = 8;
             this.btnClose.Text = "关闭";
             this.btnClose.UseVisualStyleBackColor = true;
@@ -260,25 +280,28 @@ namespace orderProcessor
             // lbSequenceNumber
             // 
             this.lbSequenceNumber.AutoSize = true;
-            this.lbSequenceNumber.Location = new System.Drawing.Point(17, 812);
+            this.lbSequenceNumber.Location = new System.Drawing.Point(11, 701);
+            this.lbSequenceNumber.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.lbSequenceNumber.Name = "lbSequenceNumber";
-            this.lbSequenceNumber.Size = new System.Drawing.Size(73, 20);
+            this.lbSequenceNumber.Size = new System.Drawing.Size(55, 13);
             this.lbSequenceNumber.TabIndex = 103;
             this.lbSequenceNumber.Text = "接龙号：";
             // 
             // tbSequenceNumber
             // 
             this.tbSequenceNumber.Enabled = false;
-            this.tbSequenceNumber.Location = new System.Drawing.Point(21, 835);
+            this.tbSequenceNumber.Location = new System.Drawing.Point(14, 716);
+            this.tbSequenceNumber.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.tbSequenceNumber.Name = "tbSequenceNumber";
-            this.tbSequenceNumber.Size = new System.Drawing.Size(155, 26);
+            this.tbSequenceNumber.Size = new System.Drawing.Size(105, 20);
             this.tbSequenceNumber.TabIndex = 104;
             // 
             // btnSave
             // 
-            this.btnSave.Location = new System.Drawing.Point(1175, 935);
+            this.btnSave.Location = new System.Drawing.Point(1026, 786);
+            this.btnSave.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.btnSave.Name = "btnSave";
-            this.btnSave.Size = new System.Drawing.Size(167, 48);
+            this.btnSave.Size = new System.Drawing.Size(111, 31);
             this.btnSave.TabIndex = 105;
             this.btnSave.Text = "存盘";
             this.btnSave.UseVisualStyleBackColor = true;
@@ -291,29 +314,32 @@ namespace orderProcessor
             this.dataGridViewUnarrivedOrder.AllowUserToResizeColumns = false;
             this.dataGridViewUnarrivedOrder.AllowUserToResizeRows = false;
             this.dataGridViewUnarrivedOrder.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            this.dataGridViewUnarrivedOrder.Location = new System.Drawing.Point(12, 30);
+            this.dataGridViewUnarrivedOrder.Location = new System.Drawing.Point(8, 23);
+            this.dataGridViewUnarrivedOrder.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.dataGridViewUnarrivedOrder.MultiSelect = false;
             this.dataGridViewUnarrivedOrder.Name = "dataGridViewUnarrivedOrder";
             this.dataGridViewUnarrivedOrder.RowHeadersWidth = 62;
             this.dataGridViewUnarrivedOrder.RowTemplate.Height = 28;
             this.dataGridViewUnarrivedOrder.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
-            this.dataGridViewUnarrivedOrder.Size = new System.Drawing.Size(1503, 341);
+            this.dataGridViewUnarrivedOrder.Size = new System.Drawing.Size(1246, 357);
             this.dataGridViewUnarrivedOrder.TabIndex = 106;
             // 
             // lbUnarrivedOrders
             // 
             this.lbUnarrivedOrders.AutoSize = true;
-            this.lbUnarrivedOrders.Location = new System.Drawing.Point(8, 7);
+            this.lbUnarrivedOrders.Location = new System.Drawing.Point(5, 9);
+            this.lbUnarrivedOrders.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.lbUnarrivedOrders.Name = "lbUnarrivedOrders";
-            this.lbUnarrivedOrders.Size = new System.Drawing.Size(217, 20);
+            this.lbUnarrivedOrders.Size = new System.Drawing.Size(163, 13);
             this.lbUnarrivedOrders.TabIndex = 107;
             this.lbUnarrivedOrders.Text = "上周未到货订单和手工订单：";
             // 
             // btnAddUser
             // 
-            this.btnAddUser.Location = new System.Drawing.Point(531, 398);
+            this.btnAddUser.Location = new System.Drawing.Point(566, 400);
+            this.btnAddUser.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.btnAddUser.Name = "btnAddUser";
-            this.btnAddUser.Size = new System.Drawing.Size(117, 37);
+            this.btnAddUser.Size = new System.Drawing.Size(78, 24);
             this.btnAddUser.TabIndex = 108;
             this.btnAddUser.Text = "添加新用户";
             this.btnAddUser.UseVisualStyleBackColor = true;
@@ -321,9 +347,10 @@ namespace orderProcessor
             // 
             // btnAddMerchandise
             // 
-            this.btnAddMerchandise.Location = new System.Drawing.Point(1398, 398);
+            this.btnAddMerchandise.Location = new System.Drawing.Point(1176, 400);
+            this.btnAddMerchandise.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.btnAddMerchandise.Name = "btnAddMerchandise";
-            this.btnAddMerchandise.Size = new System.Drawing.Size(117, 37);
+            this.btnAddMerchandise.Size = new System.Drawing.Size(78, 24);
             this.btnAddMerchandise.TabIndex = 109;
             this.btnAddMerchandise.Text = "添加新商品";
             this.btnAddMerchandise.UseVisualStyleBackColor = true;
@@ -331,9 +358,9 @@ namespace orderProcessor
             // 
             // FormOrder
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(9F, 20F);
+            this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(1532, 999);
+            this.ClientSize = new System.Drawing.Size(1265, 830);
             this.Controls.Add(this.btnAddMerchandise);
             this.Controls.Add(this.btnAddUser);
             this.Controls.Add(this.lbUnarrivedOrders);
@@ -361,6 +388,7 @@ namespace orderProcessor
             this.Controls.Add(this.lbUserName);
             this.Controls.Add(this.dataGridViewUser);
             this.Controls.Add(this.tbSearchUserName);
+            this.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.Name = "FormOrder";
             this.Text = "上周未到货订单和手工订单";
             this.Load += new System.EventHandler(this.FormOrder_Load);
