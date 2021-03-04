@@ -65,6 +65,8 @@ namespace orderProcessor
             // 
             this.dataGridViewUnarrivedMerchandises.AllowUserToAddRows = false;
             this.dataGridViewUnarrivedMerchandises.AllowUserToDeleteRows = false;
+            this.dataGridViewUnarrivedMerchandises.AllowUserToResizeColumns = false;
+            this.dataGridViewUnarrivedMerchandises.AllowUserToResizeRows = false;
             this.dataGridViewUnarrivedMerchandises.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             this.dataGridViewUnarrivedMerchandises.Location = new System.Drawing.Point(8, 22);
             this.dataGridViewUnarrivedMerchandises.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
