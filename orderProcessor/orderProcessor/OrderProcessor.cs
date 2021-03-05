@@ -93,9 +93,11 @@ namespace orderProcessor
                 arrivedOrders.Add(order);
             }
 
+            // split arrived orders to barrhaven and kanata orders
             var groupedOrders = arrivedOrders.GroupBy(o => new { o.Buyer, o.Receiver });
             var barrhavenGroupedOrders = groupedOrders.Where(ordersInAGroup => ordersInAGroup.Any(o => IsBarrhavenOrder(o)))
                                                         .SelectMany(gOrder => gOrder)
+                                                        // don't show the barrhaven indicator orders
                                                         .Where(o => !o.Merchandise.OriginalName.Contains(BarrhavenOrderIndicator))
                                                         .ToList();
             var kanataGroupedOrders = groupedOrders.Where(ordersInAGroup => !ordersInAGroup.Any(o => IsBarrhavenOrder(o)))
