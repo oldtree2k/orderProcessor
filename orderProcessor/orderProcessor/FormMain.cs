@@ -15,14 +15,14 @@ namespace orderProcessor
             InitializeComponent();
         }
 
-        private void openFileDialog_FileOk(object sender, CancelEventArgs e)
+        private void openWechatFileDialog_FileOk(object sender, CancelEventArgs e)
         {
-            tbFileName.Text = openFileDialog.FileName;
+            tbFileName.Text = openWechatFileDialog.FileName;
         }
 
-        private void tbFileName_DoubleClick(object sender, EventArgs e)
+        private void tbWechatFileName_DoubleClick(object sender, EventArgs e)
         {
-            openFileDialog.ShowDialog();
+            openWechatFileDialog.ShowDialog();
         }
 
         private void btnLoad_Click(object sender, EventArgs e)
@@ -33,7 +33,7 @@ namespace orderProcessor
             btnOrder.Enabled = false;
 
             string fileName = tbFileName.Text;
-            string unarrivedOrdersFileNameFromLastWeek = tbUnarrivedOrdersFileNameFromLastWeek.Text;
+            string unarrivedOrdersFileNameFromLastWeek = tbUnarrivedOrdersFromLastWeekFileName.Text;
 
             if (!controller.LoadFiles(fileName, unarrivedOrdersFileNameFromLastWeek))
             {
@@ -65,20 +65,20 @@ namespace orderProcessor
             btnOrder.Enabled = false;
         }
 
-        private void tbUnarrivedOrdersFileName_DoubleClick(object sender, EventArgs e)
+        private void tbUnarrivedOrdersFromLastWeekFileName_DoubleClick(object sender, EventArgs e)
         {
             openUnarrivedOrdersFileDialog.ShowDialog();
         }
 
         private void openUnarrivedOrdersFileDialog_FileOk(object sender, CancelEventArgs e)
         {
-            tbUnarrivedOrdersFileNameFromLastWeek.Text = openUnarrivedOrdersFileDialog.FileName;
+            tbUnarrivedOrdersFromLastWeekFileName.Text = openUnarrivedOrdersFileDialog.FileName;
         }
 
-        private void cbUnarrivedOrdersFileNameFromLastWeek_CheckedChanged(object sender, EventArgs e)
+        private void cbUnarrivedOrdersFromLastWeekFileName_CheckedChanged(object sender, EventArgs e)
         {
-            tbUnarrivedOrdersFileNameFromLastWeek.Enabled = cbUnarrivedOrdersFileNameFromLastWeek.Checked;
-            tbUnarrivedOrdersFileNameFromLastWeek.Text = cbUnarrivedOrdersFileNameFromLastWeek.Checked ? @"C:\order\unarrived.xlsx" : "";
+            tbUnarrivedOrdersFromLastWeekFileName.Enabled = cbUnarrivedOrdersFromLastWeekFileName.Checked;
+            tbUnarrivedOrdersFromLastWeekFileName.Text = cbUnarrivedOrdersFromLastWeekFileName.Checked ? @"C:\order\unarrived.xlsx" : "";
         }
 
         private void btnSelectUnarrived_Click(object sender, EventArgs e)
@@ -104,6 +104,23 @@ namespace orderProcessor
         private void btnOrder_Click(object sender, EventArgs e)
         {
             new FormOrder(controller).ShowDialog();
+        }
+
+        private void openManualOrdersFileDialog_FileOk(object sender, CancelEventArgs e)
+        {
+            tbManualOrdersFromThisWeekFileName.Text = openManualOrdersFileDialog.FileName;
+        }
+
+        private void tbManualOrdersFromThisWeekFileName_DoubleClick(object sender, EventArgs e)
+        {
+
+        }
+
+        private void cbManualOrdersFromThisWeekFileName_CheckedChanged(object sender, EventArgs e)
+        {
+            tbManualOrdersFromThisWeekFileName.Enabled = cbManualOrdersFromThisWeekFileName.Checked;
+            tbManualOrdersFromThisWeekFileName.Text = cbManualOrdersFromThisWeekFileName.Checked ? @"C:\order\manual.xlsx" : "";
+
         }
     }
 }
