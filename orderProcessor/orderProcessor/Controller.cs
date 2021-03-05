@@ -22,11 +22,6 @@ namespace orderProcessor
         private List<Order> manualOrdersFromThisWeek;
         private const long UnarrivedSubstractStep = 1000;
 
-        private const string WechatOrdersWorksheetName = "订单数据";
-        private const string UnarrivedOrdersWorksheetName = "未到商品明细";
-        private const string ManualOrdersWorksheetName = "手工订单";
-
-        private const string ManualOrdersFileNamePrefix = @"C:\order\手工订单";
 
         private Controller()
         {
@@ -47,13 +42,13 @@ namespace orderProcessor
         {
             if (File.Exists(wechatFileName))
             {
-                wechatOrdersFromThisWeek = xlsxReader.Load(wechatFileName, WechatOrdersWorksheetName);
+                wechatOrdersFromThisWeek = xlsxReader.Load(wechatFileName, FileNamesWorksheetNames.WechatOrdersWorksheetName);
 
-                unarrivedOrdersFromLastWeek = LoadOrders(unarrivedOrdersFromLastWeekFileName, UnarrivedOrdersWorksheetName);
+                unarrivedOrdersFromLastWeek = LoadOrders(unarrivedOrdersFromLastWeekFileName, FileNamesWorksheetNames.UnarrivedOrdersWorksheetName);
                 if (unarrivedOrdersFromLastWeek == null) return false;
                 unarrivedOrdersFromLastWeek.ForEach(o => o.SequenceNumber -= UnarrivedSubstractStep);
 
-                manualOrdersFromThisWeek = LoadOrders(manualOrdersFromThisWeekFileName, ManualOrdersWorksheetName);
+                manualOrdersFromThisWeek = LoadOrders(manualOrdersFromThisWeekFileName, FileNamesWorksheetNames.ManualOrdersWorksheetName);
                 if (manualOrdersFromThisWeek == null) return false;
 
                 nextManualOrderSequnceNumber = Math.Max(ManualOrderStartSequenceNumber, manualOrdersFromThisWeek.Count > 0 ? manualOrdersFromThisWeek.Max(o => o.SequenceNumber) : 0) + 1;
@@ -96,7 +91,7 @@ namespace orderProcessor
 
         public void SaveManualOrders()
         {
-            xlsxWriter.WriteList(manualOrdersFromThisWeek, ManualOrdersFileNamePrefix, ManualOrdersWorksheetName);
+            xlsxWriter.WriteList(manualOrdersFromThisWeek, FileNamesWorksheetNames.ManualOrdersFileNamePrefix, FileNamesWorksheetNames.ManualOrdersWorksheetName);
         }
 
         public List<Order> GetManualOrders()

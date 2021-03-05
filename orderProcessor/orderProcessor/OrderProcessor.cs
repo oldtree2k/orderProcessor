@@ -42,6 +42,7 @@ namespace orderProcessor
                 .Where(o => o.Quantity != 0)
                 .ToList();
 
+            // based on unarrivedMerchandisesToProcess, we separate mergedOngoingOrders into arrivedOrders and unarriedOrdersForThisWeek
             List<Order> arrivedOrders = new List<Order>();
             List<Order> unarrivedOrdersForThisWeek = new List<Order>();
             foreach (Order order in mergedOngoingOrders)

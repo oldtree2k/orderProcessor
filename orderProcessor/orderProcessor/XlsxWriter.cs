@@ -6,18 +6,6 @@ namespace orderProcessor
 {
     public class XlsxWriter
     {
-        public const string WorksheetUnarrived = "未到商品明细";
-        private const string WorksheetMerchandisesSum = "商品汇总";
-        private const string WorksheetDispatchBarrhaven = "巴屯派送明细";
-        private const string WorksheetDispatchKanata = "卡屯派送明细";
-        private const string WorksheetDispatchUserCancelled = "用户取消订单";
-        private const string WorksheetDispatchSellerCancelled = "群主取消订单";
-        private const string WorksheetDispatchFinished = "完成订单";
-
-        private const string ExportFileNamePrefix = @"C:\order\派送明细";
-        private const string XlsxFileExt = ".xlsx";
-        private const string UnarrivedFileNamePrefix = @"C:\order\未到商品订单";
-
         public bool WriteList(List<Order> orders, string fileNamePrefix, string worksheetName)
         {
             bool result;
@@ -71,35 +59,35 @@ namespace orderProcessor
                 Workbook workbook = application.Workbooks.Add(Type.Missing);
 
                 // write merchandise total
-                new MerchandiseOrderSheet(application, workbook, processResult.OngoingMerchandises, processResult.MergedOngoingOrders, WorksheetMerchandisesSum).Create();
+                new MerchandiseOrderSheet(application, workbook, processResult.OngoingMerchandises, processResult.MergedOngoingOrders, FileNamesWorksheetNames.WorksheetMerchandisesSum).Create();
 
                 // write barrhaven dispatch
-                GenerateDispatchOrders(application, workbook, processResult.BarrhavenGroupedOrders, WorksheetDispatchBarrhaven);
+                GenerateDispatchOrders(application, workbook, processResult.BarrhavenGroupedOrders, FileNamesWorksheetNames.WorksheetDispatchBarrhaven);
 
                 // write kanata dispatch
-                GenerateDispatchOrders(application, workbook, processResult.KanataGroupedOrders, WorksheetDispatchKanata);
+                GenerateDispatchOrders(application, workbook, processResult.KanataGroupedOrders, FileNamesWorksheetNames.WorksheetDispatchKanata);
 
                 // write user cancelled orders
-                GenerateDispatchOrders(application, workbook, processResult.UserCancelledOrders, WorksheetDispatchUserCancelled);
+                GenerateDispatchOrders(application, workbook, processResult.UserCancelledOrders, FileNamesWorksheetNames.WorksheetDispatchUserCancelled);
 
                 // write seller cancelled orders
-                GenerateDispatchOrders(application, workbook, processResult.SellerCancelledOrders, WorksheetDispatchSellerCancelled);
+                GenerateDispatchOrders(application, workbook, processResult.SellerCancelledOrders, FileNamesWorksheetNames.WorksheetDispatchSellerCancelled);
 
                 // write cancelled orders
-                GenerateDispatchOrders(application, workbook, processResult.FinishedOrders, WorksheetDispatchFinished);
+                GenerateDispatchOrders(application, workbook, processResult.FinishedOrders, FileNamesWorksheetNames.WorksheetDispatchFinished);
 
 
                 // save the application  
-                workbook.SaveAs(GenerateFileName(ExportFileNamePrefix), Type.Missing, Type.Missing, Type.Missing, Type.Missing, Type.Missing, XlSaveAsAccessMode.xlExclusive, Type.Missing, Type.Missing, Type.Missing, Type.Missing);
+                workbook.SaveAs(GenerateFileName(FileNamesWorksheetNames.DispatcherFileNamePrefix), Type.Missing, Type.Missing, Type.Missing, Type.Missing, Type.Missing, XlSaveAsAccessMode.xlExclusive, Type.Missing, Type.Missing, Type.Missing, Type.Missing);
 
                 // creating new WorkBook within Excel application  
                 if (processResult.UnarrivedOrdersForThisWeek.Count > 0)
                 {
                     Workbook workbookUnarrived = application.Workbooks.Add(Type.Missing);
                     // unarrived merchandises orders
-                    new UnarrivedOrderSheet(application, workbookUnarrived, processResult.UnarrivedOrdersForThisWeek, WorksheetUnarrived).Create();
+                    new UnarrivedOrderSheet(application, workbookUnarrived, processResult.UnarrivedOrdersForThisWeek, FileNamesWorksheetNames.UnarrivedOrdersWorksheetName).Create();
                     // save the application  
-                    workbookUnarrived.SaveAs(GenerateFileName(UnarrivedFileNamePrefix), Type.Missing, Type.Missing, Type.Missing, Type.Missing, Type.Missing, XlSaveAsAccessMode.xlExclusive, Type.Missing, Type.Missing, Type.Missing, Type.Missing);
+                    workbookUnarrived.SaveAs(GenerateFileName(FileNamesWorksheetNames.UnarrivedFileNamePrefix), Type.Missing, Type.Missing, Type.Missing, Type.Missing, Type.Missing, XlSaveAsAccessMode.xlExclusive, Type.Missing, Type.Missing, Type.Missing, Type.Missing);
                 }
                 return true;
             }
@@ -123,7 +111,7 @@ namespace orderProcessor
 
         private string GenerateFileName(string fileName)
         {
-            return fileName + DateTime.Now.ToString("yyMMdd") + XlsxFileExt;
+            return fileName + DateTime.Now.ToString("yyMMdd") + FileNamesWorksheetNames.XlsxFileExt;
         }
     }
 }

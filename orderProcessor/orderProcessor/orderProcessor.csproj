@@ -84,6 +84,7 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Controller.cs" />
+    <Compile Include="FileNamesWorksheetNames.cs" />
     <Compile Include="FormMain.cs">
       <SubType>Form</SubType>
     </Compile>
