@@ -14,7 +14,7 @@ namespace orderProcessor
         private const string WorksheetDispatchSellerCancelled = "群主取消订单";
         private const string WorksheetDispatchFinished = "完成订单";
 
-        private const string ExportFileNamePrefix = @"C:\order\export";
+        private const string ExportFileNamePrefix = @"C:\order\派送明细";
         private const string XlsxFileExt = ".xlsx";
         private const string UnarrivedFileNamePrefix = @"C:\order\未到商品订单";
 

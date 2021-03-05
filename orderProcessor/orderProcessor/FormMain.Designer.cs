@@ -76,7 +76,7 @@ namespace orderProcessor
             // 
             // openWechatFileDialog
             // 
-            this.openWechatFileDialog.Filter = "xlsx File (*.xlsx) | *.xlsx";
+            this.openWechatFileDialog.Filter = "xlsx File (*.xlsx)|*.xlsx";
             this.openWechatFileDialog.InitialDirectory = "C:\\\\order\\";
             this.openWechatFileDialog.FileOk += new System.ComponentModel.CancelEventHandler(this.openWechatFileDialog_FileOk);
             // 

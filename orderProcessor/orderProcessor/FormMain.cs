@@ -60,8 +60,10 @@ namespace orderProcessor
             btnSelectUnarrived.Enabled = false;
             btnOrder.Enabled = false;
 
+            DateTime start = DateTime.Now;
             controller.Process();
-
+            long processTime = (long)((DateTime.Now - start).TotalSeconds);
+            MessageBox.Show(processTime.ToString());
             btnLoad.Enabled = true;
             btnProcess.Enabled = false;
             btnSelectUnarrived.Enabled = false;
