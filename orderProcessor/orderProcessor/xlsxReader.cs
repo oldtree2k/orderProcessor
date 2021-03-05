@@ -1,12 +1,41 @@
 ﻿using LinqToExcel.Query;
+using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Linq;
 
 namespace orderProcessor
 {
     class XlsxReader
     {
-        public List<Order> Load(string fileName, string sheetName)
+        public List<Order> LoadWechatOrders(string fileName)
+        {
+            return LoadOrders(fileName, FileNamesWorksheetNames.WechatOrdersWorksheetName);
+        }
+
+        public List<Order> LoadManualOrders(string fileName)
+        {
+            return LoadOrders(fileName, FileNamesWorksheetNames.ManualOrdersWorksheetName);
+        }
+
+        public List<Order> LoadUnarrivedOrders(string fileName)
+        {
+            return LoadOrders(fileName, FileNamesWorksheetNames.UnarrivedOrdersWorksheetName);
+        }
+
+        private List<Order> LoadOrders(string fileName, string sheetName)
+        {
+            List<Order> orders = null;
+            if (String.IsNullOrEmpty(fileName))
+                orders = new List<Order>();
+            else
+                if (File.Exists(fileName))
+                orders = LoadFile(fileName, sheetName);
+
+            return orders;
+        }
+
+        private List<Order> LoadFile(string fileName, string sheetName)
         {
             var file = new LinqToExcel.ExcelQueryFactory(fileName);
             var orders = file.WorksheetRange<Order>("A2", "P50000", sheetName);

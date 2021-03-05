@@ -40,44 +40,29 @@ namespace orderProcessor
 
         public bool LoadFiles(string wechatFileName, string unarrivedOrdersFromLastWeekFileName, string manualOrdersFromThisWeekFileName)
         {
-            if (File.Exists(wechatFileName))
-            {
-                wechatOrdersFromThisWeek = xlsxReader.Load(wechatFileName, FileNamesWorksheetNames.WechatOrdersWorksheetName);
+            wechatOrdersFromThisWeek = xlsxReader.LoadWechatOrders(wechatFileName);
+            if (wechatOrdersFromThisWeek == null || wechatOrdersFromThisWeek.Count == 0)
+                return false;
 
-                unarrivedOrdersFromLastWeek = LoadOrders(unarrivedOrdersFromLastWeekFileName, FileNamesWorksheetNames.UnarrivedOrdersWorksheetName);
-                if (unarrivedOrdersFromLastWeek == null) return false;
-                unarrivedOrdersFromLastWeek.ForEach(o => o.SequenceNumber -= UnarrivedSubstractStep);
+            unarrivedOrdersFromLastWeek = xlsxReader.LoadUnarrivedOrders(unarrivedOrdersFromLastWeekFileName);
+            if (unarrivedOrdersFromLastWeek == null) return false;
+            unarrivedOrdersFromLastWeek.ForEach(o => o.SequenceNumber -= UnarrivedSubstractStep);
 
-                manualOrdersFromThisWeek = LoadOrders(manualOrdersFromThisWeekFileName, FileNamesWorksheetNames.ManualOrdersWorksheetName);
-                if (manualOrdersFromThisWeek == null) return false;
+            manualOrdersFromThisWeek = xlsxReader.LoadManualOrders(manualOrdersFromThisWeekFileName);
+            if (manualOrdersFromThisWeek == null) return false;
 
-                nextManualOrderSequnceNumber = Math.Max(ManualOrderStartSequenceNumber, manualOrdersFromThisWeek.Count > 0 ? manualOrdersFromThisWeek.Max(o => o.SequenceNumber) : 0) + 1;
-                // merge orders 
-                List<Order> orders = MergeOrders(wechatOrdersFromThisWeek, unarrivedOrdersFromLastWeek, manualOrdersFromThisWeek).OrderBy(o => o.SequenceNumber).ToList();
-                distinctMerchandises = orders.GroupBy(order => order.Merchandise.OriginalName).Select(grp => grp.First().Merchandise).OrderBy(m => m.OriginalName).ToList();
-                distinctUsers = orders.GroupBy(o => new User { Buyer = o.Buyer, Receiver = o.Receiver }).Select(g => g.Key).OrderBy(u => u.Buyer).ToList();
-                unarrivedMerchandisesForThisWeek = ImmutableDictionary<string, int>.Empty;
-                return true;
-            }
-            return false;
-
-        }
-
-        private List<Order> LoadOrders(string fileName, string sheetName)
-        {
-            List<Order> orders = null;
-            if (String.IsNullOrEmpty(fileName))
-                orders = new List<Order>();
-            else
-                if (File.Exists(fileName))
-                    orders = xlsxReader.Load(fileName, sheetName);
-
-            return orders;
+            nextManualOrderSequnceNumber = Math.Max(ManualOrderStartSequenceNumber, manualOrdersFromThisWeek.Count > 0 ? manualOrdersFromThisWeek.Max(o => o.SequenceNumber) : 0);
+            // merge orders 
+            List<Order> orders = MergeOrders(wechatOrdersFromThisWeek, unarrivedOrdersFromLastWeek, manualOrdersFromThisWeek).OrderBy(o => o.SequenceNumber).ToList();
+            distinctMerchandises = orders.GroupBy(order => order.Merchandise.OriginalName).Select(grp => grp.First().Merchandise).OrderBy(m => m.OriginalName).ToList();
+            distinctUsers = orders.GroupBy(o => new User { Buyer = o.Buyer, Receiver = o.Receiver }).Select(g => g.Key).OrderBy(u => u.Buyer).ToList();
+            unarrivedMerchandisesForThisWeek = ImmutableDictionary<string, int>.Empty;
+            return true;
         }
 
         public long GetNextManualOrderSequnceNumber()
         {
-            return nextManualOrderSequnceNumber;
+            return ++nextManualOrderSequnceNumber;
         }
 
         public void AddManualOrder(Order order)
@@ -86,7 +71,6 @@ namespace orderProcessor
             User user = new User { Buyer = order.Buyer, Receiver = order.Receiver };
             AddUser(user);
             AddMerchandise(order.MerchandiseName);
-            nextManualOrderSequnceNumber++;
         }
 
         public void SaveManualOrders()
@@ -102,25 +86,6 @@ namespace orderProcessor
         public List<User> GetDistinctUsers()
         {
             return distinctUsers;
-        }
-
-        private void AddUser(User user)
-        {
-            if (!distinctUsers.Any(u => u.Buyer == user.Buyer && u.Receiver == user.Receiver))
-            {
-                distinctUsers.Add(user);
-                distinctUsers.Sort();
-            }
-               
-        }
-
-        private void AddMerchandise(String merchandiseName)
-        {
-            if (!distinctMerchandises.Any(m => m.OriginalName == merchandiseName))
-            {
-                distinctMerchandises.Add(new Merchandise(merchandiseName));
-                distinctMerchandises.Sort();
-            }
         }
 
         public List<Merchandise> GetAllMerchandises()
@@ -156,6 +121,25 @@ namespace orderProcessor
                 orders.AddRange(manualOrdersFromThisWeek);
 
             return orders;
+        }
+
+        private void AddUser(User user)
+        {
+            if (!distinctUsers.Any(u => u.Buyer == user.Buyer && u.Receiver == user.Receiver))
+            {
+                distinctUsers.Add(user);
+                distinctUsers.Sort();
+            }
+
+        }
+
+        private void AddMerchandise(String merchandiseName)
+        {
+            if (!distinctMerchandises.Any(m => m.OriginalName == merchandiseName))
+            {
+                distinctMerchandises.Add(new Merchandise(merchandiseName));
+                distinctMerchandises.Sort();
+            }
         }
     }
 }
