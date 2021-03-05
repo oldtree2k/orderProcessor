@@ -24,20 +24,21 @@ namespace orderProcessor
         {
             DataGridViewTextBoxColumn orderSequenceNumberColumn = new DataGridViewTextBoxColumn
             {
+                Name = "SequenceNumber",
                 HeaderText = "接龙号",
                 Width = 70,
                 DataPropertyName = "SequenceNumber",
                 ReadOnly = true
             };
-            dataGridViewUnarrivedOrder.Columns.Add(orderSequenceNumberColumn);
+            dataGridViewManualOrder.Columns.Add(orderSequenceNumberColumn);
             DataGridViewTextBoxColumn orderBuyerColumn = new DataGridViewTextBoxColumn
             {
                 HeaderText = "购买人",
-                Width = 260,
+                Width = 200,
                 DataPropertyName = "Buyer",
                 ReadOnly = true
             };
-            dataGridViewUnarrivedOrder.Columns.Add(orderBuyerColumn);
+            dataGridViewManualOrder.Columns.Add(orderBuyerColumn);
             DataGridViewTextBoxColumn orderReceiverColumn = new DataGridViewTextBoxColumn
             {
                 HeaderText = "收货人",
@@ -45,15 +46,15 @@ namespace orderProcessor
                 DataPropertyName = "Receiver",
                 ReadOnly = true
             };
-            dataGridViewUnarrivedOrder.Columns.Add(orderReceiverColumn);
+            dataGridViewManualOrder.Columns.Add(orderReceiverColumn);
             DataGridViewTextBoxColumn orderMerchandiseColumn = new DataGridViewTextBoxColumn
             {
                 HeaderText = "商品",
-                Width = 500,
+                Width = 450,
                 DataPropertyName = "MerchandiseName",
                 ReadOnly = true
             };
-            dataGridViewUnarrivedOrder.Columns.Add(orderMerchandiseColumn);
+            dataGridViewManualOrder.Columns.Add(orderMerchandiseColumn);
             DataGridViewTextBoxColumn orderQuantityColumn = new DataGridViewTextBoxColumn
             {
                 HeaderText = "数量",
@@ -61,7 +62,7 @@ namespace orderProcessor
                 DataPropertyName = "Quantity",
                 ReadOnly = true
             };
-            dataGridViewUnarrivedOrder.Columns.Add(orderQuantityColumn);
+            dataGridViewManualOrder.Columns.Add(orderQuantityColumn);
             DataGridViewTextBoxColumn orderAmountColumn = new DataGridViewTextBoxColumn
             {
                 HeaderText = "金额",
@@ -69,18 +70,27 @@ namespace orderProcessor
                 DataPropertyName = "Amount",
                 ReadOnly = true
             };
-            dataGridViewUnarrivedOrder.Columns.Add(orderAmountColumn);
+            dataGridViewManualOrder.Columns.Add(orderAmountColumn);
+            DataGridViewTextBoxColumn orderSellerMemoColumn = new DataGridViewTextBoxColumn
+            {
+                HeaderText = "群主备注",
+                Width = 160,
+                DataPropertyName = "SellerMemo",
+                ReadOnly = true
+            };
+            dataGridViewManualOrder.Columns.Add(orderSellerMemoColumn);
 
-            bindingSourceUnarrivedOrder.DataSource = controller.GetManualOrders().Select(o => new 
+            bindingSourceManualOrder.DataSource = controller.GetManualOrders().Select(o => new 
             {
                 o.SequenceNumber,
                 o.Buyer,
                 o.Receiver,
                 o.MerchandiseName,
                 o.Quantity,
-                o.Amount
+                o.Amount,
+                o.SellerMemo
             });
-            dataGridViewUnarrivedOrder.DataSource = bindingSourceUnarrivedOrder;
+            dataGridViewManualOrder.DataSource = bindingSourceManualOrder;
 
 
             DataGridViewTextBoxColumn buyerColumn = new DataGridViewTextBoxColumn
@@ -216,16 +226,30 @@ namespace orderProcessor
             };
 
             controller.AddManualOrder(order);
-            bindingSourceUnarrivedOrder.DataSource = controller.GetManualOrders().Select(o => new
+            bindingSourceManualOrder.DataSource = controller.GetManualOrders().Select(o => new
             {
                 o.SequenceNumber,
                 o.Buyer,
                 o.Receiver,
                 o.MerchandiseName,
                 o.Quantity,
-                o.Amount
+                o.Amount,
+                o.SellerMemo
             });
 
+            foreach (DataGridViewRow row in dataGridViewManualOrder.Rows)
+            {
+                if (row.Cells["SequenceNumber"].Value.ToString().Equals(tbSequenceNumber.Text))
+                {
+                    row.Selected = true;
+                    dataGridViewManualOrder.FirstDisplayedScrollingRowIndex = row.Index;
+                    //dataGridViewManualOrder.CurrentCell = dataGridViewManualOrder["SequenceNumber", row.Index];
+                    break;
+                }
+            }
+
+            tbBuyer.Text = "";
+            tbReceiver.Text = "";
             tbQuantity.Text = "";
             tbAmount.Text = "";
             tbSellerMemo.Text = "";

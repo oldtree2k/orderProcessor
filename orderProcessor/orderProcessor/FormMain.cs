@@ -85,6 +85,8 @@ namespace orderProcessor
             tbUnarrivedOrdersFromLastWeekFileName.Enabled = cbUnarrivedOrdersFromLastWeekFileName.Checked;
             if (!cbUnarrivedOrdersFromLastWeekFileName.Checked)
                 tbUnarrivedOrdersFromLastWeekFileName.Text = "";
+            else
+                openUnarrivedOrdersFileDialog.ShowDialog();
         }
 
         private void btnSelectUnarrived_Click(object sender, EventArgs e)
@@ -127,6 +129,8 @@ namespace orderProcessor
             tbManualOrdersFromThisWeekFileName.Enabled = cbManualOrdersFromThisWeekFileName.Checked;
             if (!cbManualOrdersFromThisWeekFileName.Checked)
                 tbManualOrdersFromThisWeekFileName.Text = "";
+            else
+                openManualOrdersFileDialog.ShowDialog();
         }
     }
 }
