@@ -130,9 +130,9 @@ namespace orderProcessor
             this.cbUnarrivedOrdersFromLastWeekFileName.AutoSize = true;
             this.cbUnarrivedOrdersFromLastWeekFileName.Location = new System.Drawing.Point(12, 72);
             this.cbUnarrivedOrdersFromLastWeekFileName.Name = "cbUnarrivedOrdersFromLastWeekFileName";
-            this.cbUnarrivedOrdersFromLastWeekFileName.Size = new System.Drawing.Size(195, 24);
+            this.cbUnarrivedOrdersFromLastWeekFileName.Size = new System.Drawing.Size(227, 24);
             this.cbUnarrivedOrdersFromLastWeekFileName.TabIndex = 8;
-            this.cbUnarrivedOrdersFromLastWeekFileName.Text = "上周未到商品文件名：";
+            this.cbUnarrivedOrdersFromLastWeekFileName.Text = "上周未到商品订单文件名：";
             this.cbUnarrivedOrdersFromLastWeekFileName.UseVisualStyleBackColor = true;
             this.cbUnarrivedOrdersFromLastWeekFileName.CheckedChanged += new System.EventHandler(this.cbUnarrivedOrdersFromLastWeekFileName_CheckedChanged);
             // 
