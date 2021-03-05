@@ -71,7 +71,7 @@ namespace orderProcessor
             };
             dataGridViewUnarrivedOrder.Columns.Add(orderAmountColumn);
 
-            bindingSourceUnarrivedOrder.DataSource = controller.GetUnarrivedOrders().Select(o => new 
+            bindingSourceUnarrivedOrder.DataSource = controller.GetManualOrders().Select(o => new 
             {
                 o.SequenceNumber,
                 o.Buyer,
@@ -135,7 +135,7 @@ namespace orderProcessor
             bindingSourceMerchandise.DataSource = merchandises;
             dataGridViewMerchandise.DataSource = bindingSourceMerchandise;
 
-            tbSequenceNumber.Text = controller.GetNextUnarrivedSequnceNumber().ToString();
+            tbSequenceNumber.Text = controller.GetNextManualOrderSequnceNumber().ToString();
         }
 
         private void tbUserName_TextChanged(object sender, EventArgs e)
@@ -215,8 +215,8 @@ namespace orderProcessor
                 SellerMemo = tbSellerMemo.Text.Trim()
             };
 
-            controller.AddUnarrivedOrder(order);
-            bindingSourceUnarrivedOrder.DataSource = controller.GetUnarrivedOrders().Select(o => new
+            controller.AddManualOrder(order);
+            bindingSourceUnarrivedOrder.DataSource = controller.GetManualOrders().Select(o => new
             {
                 o.SequenceNumber,
                 o.Buyer,
@@ -229,7 +229,7 @@ namespace orderProcessor
             tbQuantity.Text = "";
             tbAmount.Text = "";
             tbSellerMemo.Text = "";
-            tbSequenceNumber.Text = controller.GetNextUnarrivedSequnceNumber().ToString();
+            tbSequenceNumber.Text = controller.GetNextManualOrderSequnceNumber().ToString();
         }
 
         private void btnClose_Click(object sender, EventArgs e)
@@ -242,7 +242,7 @@ namespace orderProcessor
             btnAdd.Enabled = false;
             btnSave.Enabled = false;
             btnClose.Enabled = false;
-            controller.SaveUnarrivedOrders();
+            controller.SaveManualOrders();
             btnAdd.Enabled = true;
             btnSave.Enabled = true;
             btnClose.Enabled = true;

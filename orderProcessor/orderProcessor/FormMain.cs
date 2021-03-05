@@ -17,7 +17,7 @@ namespace orderProcessor
 
         private void openWechatFileDialog_FileOk(object sender, CancelEventArgs e)
         {
-            tbFileName.Text = openWechatFileDialog.FileName;
+            tbWechatFileName.Text = openWechatFileDialog.FileName;
         }
 
         private void tbWechatFileName_DoubleClick(object sender, EventArgs e)
@@ -32,11 +32,14 @@ namespace orderProcessor
             btnSelectUnarrived.Enabled = false;
             btnOrder.Enabled = false;
 
-            string fileName = tbFileName.Text;
-            string unarrivedOrdersFileNameFromLastWeek = tbUnarrivedOrdersFromLastWeekFileName.Text;
+            string wechatFileName = tbWechatFileName.Text;
+            string unarrivedOrdersFromLastWeekFileName = tbUnarrivedOrdersFromLastWeekFileName.Text;
+            string manualOrdersFromThisWeekFileName = tbManualOrdersFromThisWeekFileName.Text;
 
-            if (!controller.LoadFiles(fileName, unarrivedOrdersFileNameFromLastWeek))
+            if (!controller.LoadFiles(wechatFileName, unarrivedOrdersFromLastWeekFileName, manualOrdersFromThisWeekFileName))
             {
+                MessageBox.Show("文件不存在！");
+
                 btnLoad.Enabled = true;
                 btnProcess.Enabled = false;
                 btnSelectUnarrived.Enabled = false;
@@ -113,7 +116,7 @@ namespace orderProcessor
 
         private void tbManualOrdersFromThisWeekFileName_DoubleClick(object sender, EventArgs e)
         {
-
+            openManualOrdersFileDialog.ShowDialog();
         }
 
         private void cbManualOrdersFromThisWeekFileName_CheckedChanged(object sender, EventArgs e)

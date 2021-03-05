@@ -15,10 +15,19 @@ namespace orderProcessor
         private ImmutableDictionary<string, int> unarrivedMerchandisesForThisWeek;
         private List<Merchandise> distinctMerchandises = new List<Merchandise>();
         private List<User> distinctUsers = new List<User>();
-        private const long MinimumUnarriverdOrderSequenceNumber = 300;
-        private long nextUnarrivedSequnceNumber = MinimumUnarriverdOrderSequenceNumber;
-        private List<Order> ordersInThisWeek;
+        private const long ManualOrderStartSequenceNumber = 500;
+        private long nextManualOrderSequnceNumber = ManualOrderStartSequenceNumber;
+        private List<Order> wechatOrdersFromThisWeek;
         private List<Order> unarrivedOrdersFromLastWeek;
+        private List<Order> manualOrdersFromThisWeek;
+        private const long UnarrivedSubstractStep = 1000;
+
+        private const string WechatOrdersWorksheetName = "订单数据";
+        private const string UnarrivedOrdersWorksheetName = "未到商品明细";
+        private const string ManualOrdersWorksheetName = "手工订单";
+
+        private const string ManualOrdersFileName = @"C:\order\手工订单";
+        private const string XlsxFileExt = ".xlsx";
 
         private Controller()
         {
@@ -35,38 +44,24 @@ namespace orderProcessor
             return controller;
         }
 
-        public bool LoadFiles(string fileName, string unarrivedOrdersFileNameFromLastWeek)
+        public bool LoadFiles(string wechatFileName, string unarrivedOrdersFromLastWeekFileName, string manualOrdersFromThisWeekFileName)
         {
-            if (File.Exists(fileName))
+            if (File.Exists(wechatFileName))
             {
-                ordersInThisWeek = xlsxReader.Load(fileName);
+                wechatOrdersFromThisWeek = xlsxReader.Load(wechatFileName, WechatOrdersWorksheetName);
 
-                if (String.IsNullOrEmpty(unarrivedOrdersFileNameFromLastWeek))
-                    unarrivedOrdersFromLastWeek = new List<Order>();
-                else
-                    if (File.Exists(unarrivedOrdersFileNameFromLastWeek))
-                        unarrivedOrdersFromLastWeek = xlsxReader.LoadUnarrived(unarrivedOrdersFileNameFromLastWeek);
-                    else
-                        return false;
+                unarrivedOrdersFromLastWeek = LoadOrders(unarrivedOrdersFromLastWeekFileName, UnarrivedOrdersWorksheetName);
+                if (unarrivedOrdersFromLastWeek == null) return false;
+                unarrivedOrdersFromLastWeek.ForEach(o => o.SequenceNumber -= UnarrivedSubstractStep);
 
-                if (unarrivedOrdersFromLastWeek.Count > 0)
-                {
-                    // unarrived order from last week might have some manual orders from this week. we need to 
-                    // 1. if the merchandise name is same as one of the short names of this week's merchandise list (because it is manually entered), we will change the the merchandise name to original name
-                    // ShortName could be duplicated because seller changes original name, so we have to create the dicationary in the the reverse way.
-                    var merchandiseShortNameOriginalName = ordersInThisWeek.GroupBy(order => order.Merchandise.OriginalName).Select(grp => grp.First().Merchandise).ToDictionary(m => m.OriginalName, m => m.ShortName);
-                    unarrivedOrdersFromLastWeek.ForEach(o =>
-                    {
-                        KeyValuePair<string, string> merchandise = merchandiseShortNameOriginalName.FirstOrDefault(m => m.Value == o.MerchandiseName);
-                        if (!merchandise.Equals(default(KeyValuePair<string, string>)))
-                            o.MerchandiseName = merchandise.Key;
-                    });
-                }
+                manualOrdersFromThisWeek = LoadOrders(manualOrdersFromThisWeekFileName, ManualOrdersWorksheetName);
+                if (manualOrdersFromThisWeek == null) return false;
 
-                nextUnarrivedSequnceNumber = Math.Max(MinimumUnarriverdOrderSequenceNumber, unarrivedOrdersFromLastWeek.Count > 0 ? unarrivedOrdersFromLastWeek.Max(o => o.SequenceNumber) : 0) + 1;
-                List<Order> orders = MergeOrders(ordersInThisWeek, unarrivedOrdersFromLastWeek).OrderBy(o => o.SequenceNumber).ToList();
+                nextManualOrderSequnceNumber = Math.Max(ManualOrderStartSequenceNumber, manualOrdersFromThisWeek.Count > 0 ? manualOrdersFromThisWeek.Max(o => o.SequenceNumber) : 0) + 1;
+                // merge orders 
+                List<Order> orders = MergeOrders(wechatOrdersFromThisWeek, unarrivedOrdersFromLastWeek, manualOrdersFromThisWeek).OrderBy(o => o.SequenceNumber).ToList();
                 distinctMerchandises = orders.GroupBy(order => order.Merchandise.OriginalName).Select(grp => grp.First().Merchandise).OrderBy(m => m.OriginalName).ToList();
-                distinctUsers = orders.GroupBy(o => new { o.Buyer, o.Receiver }).Select(g => new User { Buyer = g.Key.Buyer, Receiver = g.Key.Receiver }).OrderBy(u => u.Buyer).ToList();
+                distinctUsers = orders.GroupBy(o => new User { Buyer = o.Buyer, Receiver = o.Receiver }).Select(g => g.Key).OrderBy(u => u.Buyer).ToList();
                 unarrivedMerchandisesForThisWeek = ImmutableDictionary<string, int>.Empty;
                 return true;
             }
@@ -74,28 +69,40 @@ namespace orderProcessor
 
         }
 
-        public long GetNextUnarrivedSequnceNumber()
+        private List<Order> LoadOrders(string fileName, string sheetName)
         {
-            return nextUnarrivedSequnceNumber;
+            List<Order> orders = null;
+            if (String.IsNullOrEmpty(fileName))
+                orders = new List<Order>();
+            else
+                if (File.Exists(fileName))
+                    orders = xlsxReader.Load(fileName, sheetName);
+
+            return orders;
         }
 
-        public void AddUnarrivedOrder(Order order)
+        public long GetNextManualOrderSequnceNumber()
         {
-            unarrivedOrdersFromLastWeek.Add(order);
+            return nextManualOrderSequnceNumber;
+        }
+
+        public void AddManualOrder(Order order)
+        {
+            manualOrdersFromThisWeek.Add(order);
             User user = new User { Buyer = order.Buyer, Receiver = order.Receiver };
             AddUser(user);
             AddMerchandise(order.MerchandiseName);
-            nextUnarrivedSequnceNumber++;
+            nextManualOrderSequnceNumber++;
         }
 
-        public void SaveUnarrivedOrders()
+        public void SaveManualOrders()
         {
-            xlsxWriter.WriteUnarrived(unarrivedOrdersFromLastWeek);
+            xlsxWriter.WriteList(manualOrdersFromThisWeek, GenerateManualOrdersFileName(), ManualOrdersWorksheetName);
         }
 
-        public List<Order> GetUnarrivedOrders()
+        public List<Order> GetManualOrders()
         { 
-            return unarrivedOrdersFromLastWeek;
+            return manualOrdersFromThisWeek;
         }
         
         public List<User> GetDistinctUsers()
@@ -120,7 +127,6 @@ namespace orderProcessor
                 distinctMerchandises.Add(new Merchandise(merchandiseName));
                 distinctMerchandises.Sort();
             }
-                
         }
 
         public List<Merchandise> GetAllMerchandises()
@@ -140,19 +146,34 @@ namespace orderProcessor
 
         public void Process()
         {
-            orderProcessor.Process(MergeOrders(ordersInThisWeek, unarrivedOrdersFromLastWeek), distinctMerchandises, unarrivedMerchandisesForThisWeek);
+            var orders = MergeOrders(wechatOrdersFromThisWeek, unarrivedOrdersFromLastWeek, manualOrdersFromThisWeek);
+            ProcessResult processResult = orderProcessor.Process(orders, distinctMerchandises, unarrivedMerchandisesForThisWeek);
+            xlsxWriter.WriteDispatcher(processResult);
         }
 
-        private List<Order> MergeOrders(List<Order> theseOrders, List<Order> thoseOrders)
+        private List<Order> MergeOrders(List<Order> wechatOrders, List<Order> unarrivedOrderFromLastWeeks, List<Order> manualOrdersFromThisWeek)
         {
             List<Order> orders = new List<Order>();
-            if (theseOrders != null && theseOrders.Count > 0)
-                orders.AddRange(theseOrders);
-            if (thoseOrders != null && thoseOrders.Count > 0)
-                orders.AddRange(thoseOrders);
-            return orders;
+            if (wechatOrders != null && wechatOrders.Count > 0)
+                orders.AddRange(wechatOrders);
+            if (unarrivedOrderFromLastWeeks != null && unarrivedOrderFromLastWeeks.Count > 0)
+                orders.AddRange(unarrivedOrderFromLastWeeks);
+            if (manualOrdersFromThisWeek != null && manualOrdersFromThisWeek.Count > 0)
+                orders.AddRange(manualOrdersFromThisWeek);
 
+            return orders;
         }
+
+        private string GetDate()
+        {
+            return DateTime.Now.ToString("yyMMdd");
+        }
+
+        private string GenerateManualOrdersFileName()
+        {
+            return ManualOrdersFileName + GetDate() + XlsxFileExt;
+        }
+
 
 
     }

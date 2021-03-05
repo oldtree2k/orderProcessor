@@ -6,17 +6,7 @@ namespace orderProcessor
 {
     class XlsxReader
     {
-        public List<Order> Load(string fileName)
-        {
-            return LoadFile(fileName, "订单数据");
-        }
-
-        public List<Order> LoadUnarrived(string fileName)
-        {
-            return LoadFile(fileName, OrderProcessor.WorksheetUnarrived);
-        }
-
-        private List<Order> LoadFile(string fileName, string sheetName)
+        public List<Order> Load(string fileName, string sheetName)
         {
             var file = new LinqToExcel.ExcelQueryFactory(fileName);
             var orders = file.WorksheetRange<Order>("A2", "P50000", sheetName);

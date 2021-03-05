@@ -29,7 +29,7 @@ namespace orderProcessor
         /// </summary>
         private void InitializeComponent()
         {
-            this.tbFileName = new System.Windows.Forms.TextBox();
+            this.tbWechatFileName = new System.Windows.Forms.TextBox();
             this.btnLoad = new System.Windows.Forms.Button();
             this.lbWechatFileName = new System.Windows.Forms.Label();
             this.openWechatFileDialog = new System.Windows.Forms.OpenFileDialog();
@@ -46,14 +46,14 @@ namespace orderProcessor
             this.openManualOrdersFileDialog = new System.Windows.Forms.OpenFileDialog();
             this.SuspendLayout();
             // 
-            // tbFileName
+            // tbWechatFileName
             // 
-            this.tbFileName.Location = new System.Drawing.Point(12, 35);
-            this.tbFileName.Name = "tbFileName";
-            this.tbFileName.Size = new System.Drawing.Size(939, 26);
-            this.tbFileName.TabIndex = 0;
-            this.tbFileName.Text = "C:\\order\\0224.xlsx";
-            this.tbFileName.DoubleClick += new System.EventHandler(this.tbWechatFileName_DoubleClick);
+            this.tbWechatFileName.Location = new System.Drawing.Point(12, 35);
+            this.tbWechatFileName.Name = "tbWechatFileName";
+            this.tbWechatFileName.Size = new System.Drawing.Size(939, 26);
+            this.tbWechatFileName.TabIndex = 0;
+            this.tbWechatFileName.Text = "C:\\order\\0224.xlsx";
+            this.tbWechatFileName.DoubleClick += new System.EventHandler(this.tbWechatFileName_DoubleClick);
             // 
             // btnLoad
             // 
@@ -121,7 +121,7 @@ namespace orderProcessor
             // 
             // openUnarrivedOrdersFileDialog
             // 
-            this.openUnarrivedOrdersFileDialog.Filter = "xlsx File (*.xlsx) | *.xlsx";
+            this.openUnarrivedOrdersFileDialog.Filter = "xlsx File (未到商品订单*.xlsx) | 未到商品订单*.xlsx";
             this.openUnarrivedOrdersFileDialog.InitialDirectory = "C:\\\\order\\";
             this.openUnarrivedOrdersFileDialog.FileOk += new System.ComponentModel.CancelEventHandler(this.openUnarrivedOrdersFileDialog_FileOk);
             // 
@@ -180,7 +180,7 @@ namespace orderProcessor
             // 
             // openManualOrdersFileDialog
             // 
-            this.openManualOrdersFileDialog.Filter = "xlsx File (*.xlsx) | *.xlsx";
+            this.openManualOrdersFileDialog.Filter = "xlsx File (手工订单*.xlsx) | 手工订单*.xlsx";
             this.openManualOrdersFileDialog.InitialDirectory = "C:\\\\order\\";
             this.openManualOrdersFileDialog.FileOk += new System.ComponentModel.CancelEventHandler(this.openManualOrdersFileDialog_FileOk);
             // 
@@ -200,7 +200,7 @@ namespace orderProcessor
             this.Controls.Add(this.lvUnarrivedMerchandises);
             this.Controls.Add(this.lbWechatFileName);
             this.Controls.Add(this.btnLoad);
-            this.Controls.Add(this.tbFileName);
+            this.Controls.Add(this.tbWechatFileName);
             this.Name = "FormMain";
             this.Text = "订单处理";
             this.ResumeLayout(false);
@@ -210,7 +210,7 @@ namespace orderProcessor
 
         #endregion
 
-        private System.Windows.Forms.TextBox tbFileName;
+        private System.Windows.Forms.TextBox tbWechatFileName;
         private System.Windows.Forms.Button btnLoad;
         private System.Windows.Forms.Label lbWechatFileName;
         private System.Windows.Forms.OpenFileDialog openWechatFileDialog;
