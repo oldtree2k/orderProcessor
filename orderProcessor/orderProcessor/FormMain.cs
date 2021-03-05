@@ -81,7 +81,8 @@ namespace orderProcessor
         private void cbUnarrivedOrdersFromLastWeekFileName_CheckedChanged(object sender, EventArgs e)
         {
             tbUnarrivedOrdersFromLastWeekFileName.Enabled = cbUnarrivedOrdersFromLastWeekFileName.Checked;
-            tbUnarrivedOrdersFromLastWeekFileName.Text = cbUnarrivedOrdersFromLastWeekFileName.Checked ? @"C:\order\unarrived.xlsx" : "";
+            if (!cbUnarrivedOrdersFromLastWeekFileName.Checked)
+                tbUnarrivedOrdersFromLastWeekFileName.Text = "";
         }
 
         private void btnSelectUnarrived_Click(object sender, EventArgs e)
@@ -122,8 +123,8 @@ namespace orderProcessor
         private void cbManualOrdersFromThisWeekFileName_CheckedChanged(object sender, EventArgs e)
         {
             tbManualOrdersFromThisWeekFileName.Enabled = cbManualOrdersFromThisWeekFileName.Checked;
-            tbManualOrdersFromThisWeekFileName.Text = cbManualOrdersFromThisWeekFileName.Checked ? @"C:\order\manual.xlsx" : "";
-
+            if (!cbManualOrdersFromThisWeekFileName.Checked)
+                tbManualOrdersFromThisWeekFileName.Text = "";
         }
     }
 }

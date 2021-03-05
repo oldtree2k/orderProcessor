@@ -121,7 +121,7 @@ namespace orderProcessor
             // 
             // openUnarrivedOrdersFileDialog
             // 
-            this.openUnarrivedOrdersFileDialog.Filter = "xlsx File (未到商品订单*.xlsx) | 未到商品订单*.xlsx";
+            this.openUnarrivedOrdersFileDialog.Filter = "xlsx File (未到商品订单*.xlsx)|未到商品订单*.xlsx|xlsx File (*.xlsx)|*.xlsx";
             this.openUnarrivedOrdersFileDialog.InitialDirectory = "C:\\\\order\\";
             this.openUnarrivedOrdersFileDialog.FileOk += new System.ComponentModel.CancelEventHandler(this.openUnarrivedOrdersFileDialog_FileOk);
             // 
@@ -180,7 +180,7 @@ namespace orderProcessor
             // 
             // openManualOrdersFileDialog
             // 
-            this.openManualOrdersFileDialog.Filter = "xlsx File (手工订单*.xlsx) | 手工订单*.xlsx";
+            this.openManualOrdersFileDialog.Filter = "xlsx File (手工订单*.xlsx)|手工订单*.xlsx|xlsx File (*.xlsx)|*.xlsx";
             this.openManualOrdersFileDialog.InitialDirectory = "C:\\\\order\\";
             this.openManualOrdersFileDialog.FileOk += new System.ComponentModel.CancelEventHandler(this.openManualOrdersFileDialog_FileOk);
             // 
