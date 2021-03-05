@@ -75,7 +75,7 @@ namespace orderProcessor
 
         public void SaveManualOrders()
         {
-            xlsxWriter.WriteList(manualOrdersFromThisWeek, FileNamesWorksheetNames.ManualOrdersFileNamePrefix, FileNamesWorksheetNames.ManualOrdersWorksheetName);
+            xlsxWriter.WriteManualOrders(manualOrdersFromThisWeek);
         }
 
         public List<Order> GetManualOrders()

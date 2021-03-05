@@ -6,7 +6,12 @@ namespace orderProcessor
 {
     public class XlsxWriter
     {
-        public bool WriteList(List<Order> orders, string fileNamePrefix, string worksheetName)
+        public bool WriteManualOrders(List<Order> orders)
+        {
+            return WriteList(orders, FileNamesWorksheetNames.ManualOrdersFileNamePrefix, FileNamesWorksheetNames.ManualOrdersWorksheetName);
+        }
+
+        private bool WriteList(List<Order> orders, string fileNamePrefix, string worksheetName)
         {
             bool result;
             Microsoft.Office.Interop.Excel.Application application = null;
