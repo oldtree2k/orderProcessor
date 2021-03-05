@@ -133,11 +133,11 @@ namespace orderProcessor
                         double amount = samePersonOrder.Merchandise.NeedWeight ? 0 : samePersonOrder.Amount;
                         worksheet.Cells[sheetRowIndex, PredefinedPriceOrderAmountColumnIndex].Value2 = amount;
 
+                        worksheet.Rows[sheetRowIndex].EntireRow.Borders.Color = System.Drawing.Color.Black;
                         if (greyRow)
                         {
                             //worksheet.Rows[sheetRowIndex].EntireRow.Interior.Pattern = XlPattern.xlPatternGray8;
                             worksheet.Rows[sheetRowIndex].EntireRow.Interior.Color = System.Drawing.Color.LightGray;
-                            worksheet.Rows[sheetRowIndex].EntireRow.Borders.Color = System.Drawing.Color.Black;
                         }
                         sheetRowIndex++;
                     }
