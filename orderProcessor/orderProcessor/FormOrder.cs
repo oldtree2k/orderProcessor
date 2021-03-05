@@ -80,16 +80,7 @@ namespace orderProcessor
             };
             dataGridViewManualOrder.Columns.Add(orderSellerMemoColumn);
 
-            bindingSourceManualOrder.DataSource = controller.GetManualOrders().Select(o => new 
-            {
-                o.SequenceNumber,
-                o.Buyer,
-                o.Receiver,
-                o.MerchandiseName,
-                o.Quantity,
-                o.Amount,
-                o.SellerMemo
-            });
+            bindingSourceManualOrder.DataSource = controller.GetManualOrders().Select(o => new ManualOrderViewModel(o));
             dataGridViewManualOrder.DataSource = bindingSourceManualOrder;
 
 
@@ -226,20 +217,12 @@ namespace orderProcessor
             };
 
             controller.AddManualOrder(order);
-            bindingSourceManualOrder.DataSource = controller.GetManualOrders().Select(o => new
-            {
-                o.SequenceNumber,
-                o.Buyer,
-                o.Receiver,
-                o.MerchandiseName,
-                o.Quantity,
-                o.Amount,
-                o.SellerMemo
-            });
+            bindingSourceManualOrder.DataSource = controller.GetManualOrders().Select(o => new ManualOrderViewModel(o));
 
             foreach (DataGridViewRow row in dataGridViewManualOrder.Rows)
             {
-                if (row.Cells["SequenceNumber"].Value.ToString().Equals(tbSequenceNumber.Text))
+                ManualOrderViewModel manualOrerViewModel = (ManualOrderViewModel)row.DataBoundItem;
+                if (manualOrerViewModel.SequenceNumber ==  sequenceNumber)
                 {
                     //row.Selected = true;
                     //dataGridViewManualOrder.FirstDisplayedScrollingRowIndex = row.Index;
