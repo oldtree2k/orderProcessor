@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace orderProcessor
 {
-    public class FileNamesWorksheetNames
+    public sealed class FileNamesWorksheetNames
     {
         private const string CommonFolderName = @"C:\order\";
         public const string ManualOrdersFileNamePrefix = CommonFolderName + "手工订单";
