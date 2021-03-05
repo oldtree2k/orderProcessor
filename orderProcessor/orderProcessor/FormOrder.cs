@@ -241,9 +241,9 @@ namespace orderProcessor
             {
                 if (row.Cells["SequenceNumber"].Value.ToString().Equals(tbSequenceNumber.Text))
                 {
-                    row.Selected = true;
-                    dataGridViewManualOrder.FirstDisplayedScrollingRowIndex = row.Index;
-                    //dataGridViewManualOrder.CurrentCell = dataGridViewManualOrder["SequenceNumber", row.Index];
+                    //row.Selected = true;
+                    //dataGridViewManualOrder.FirstDisplayedScrollingRowIndex = row.Index;
+                    dataGridViewManualOrder.CurrentCell = dataGridViewManualOrder["SequenceNumber", row.Index];
                     break;
                 }
             }
