@@ -14,11 +14,11 @@ namespace orderProcessor
         private const string WorksheetDispatchSellerCancelled = "群主取消订单";
         private const string WorksheetDispatchFinished = "完成订单";
 
-        private const string ExportFileName = @"C:\order\export";
+        private const string ExportFileNamePrefix = @"C:\order\export";
         private const string XlsxFileExt = ".xlsx";
-        private const string UnarrivedFileName = @"C:\order\未到商品订单";
+        private const string UnarrivedFileNamePrefix = @"C:\order\未到商品订单";
 
-        public bool WriteList(List<Order> orders, string fileName, string worksheetName)
+        public bool WriteList(List<Order> orders, string fileNamePrefix, string worksheetName)
         {
             bool result;
             Microsoft.Office.Interop.Excel.Application application = null;
@@ -36,9 +36,9 @@ namespace orderProcessor
                 {
                     Workbook workbook = application.Workbooks.Add(Type.Missing);
                     // unarrived merchandises orders
-                    new UnarrivedOrderSheet(application, workbook, null, orders, worksheetName).Create();
+                    new UnarrivedOrderSheet(application, workbook, orders, worksheetName).Create();
                     // save the application  
-                    workbook.SaveAs(fileName, Type.Missing, Type.Missing, Type.Missing, Type.Missing, Type.Missing, XlSaveAsAccessMode.xlExclusive, Type.Missing, Type.Missing, Type.Missing, Type.Missing);
+                    workbook.SaveAs(GenerateFileName(fileNamePrefix), Type.Missing, Type.Missing, Type.Missing, Type.Missing, Type.Missing, XlSaveAsAccessMode.xlExclusive, Type.Missing, Type.Missing, Type.Missing, Type.Missing);
                 }
                 result = true;
             }
@@ -74,32 +74,32 @@ namespace orderProcessor
                 new MerchandiseOrderSheet(application, workbook, processResult.OngoingMerchandises, processResult.MergedOngoingOrders, WorksheetMerchandisesSum).Create();
 
                 // write barrhaven dispatch
-                GenerateDispatchOrders(application, workbook, processResult.OngoingMerchandises, processResult.BarrhavenGroupedOrders, WorksheetDispatchBarrhaven);
+                GenerateDispatchOrders(application, workbook, processResult.BarrhavenGroupedOrders, WorksheetDispatchBarrhaven);
 
                 // write kanata dispatch
-                GenerateDispatchOrders(application, workbook, processResult.OngoingMerchandises, processResult.KanataGroupedOrders, WorksheetDispatchKanata);
+                GenerateDispatchOrders(application, workbook, processResult.KanataGroupedOrders, WorksheetDispatchKanata);
 
                 // write user cancelled orders
-                GenerateDispatchOrders(application, workbook, processResult.OngoingMerchandises, processResult.UserCancelledOrders, WorksheetDispatchUserCancelled);
+                GenerateDispatchOrders(application, workbook, processResult.UserCancelledOrders, WorksheetDispatchUserCancelled);
 
                 // write seller cancelled orders
-                GenerateDispatchOrders(application, workbook, processResult.OngoingMerchandises, processResult.SellerCancelledOrders, WorksheetDispatchSellerCancelled);
+                GenerateDispatchOrders(application, workbook, processResult.SellerCancelledOrders, WorksheetDispatchSellerCancelled);
 
                 // write cancelled orders
-                GenerateDispatchOrders(application, workbook, processResult.OngoingMerchandises, processResult.FinishedOrders, WorksheetDispatchFinished);
+                GenerateDispatchOrders(application, workbook, processResult.FinishedOrders, WorksheetDispatchFinished);
 
 
                 // save the application  
-                workbook.SaveAs(GenerateFileName(ExportFileName), Type.Missing, Type.Missing, Type.Missing, Type.Missing, Type.Missing, XlSaveAsAccessMode.xlExclusive, Type.Missing, Type.Missing, Type.Missing, Type.Missing);
+                workbook.SaveAs(GenerateFileName(ExportFileNamePrefix), Type.Missing, Type.Missing, Type.Missing, Type.Missing, Type.Missing, XlSaveAsAccessMode.xlExclusive, Type.Missing, Type.Missing, Type.Missing, Type.Missing);
 
                 // creating new WorkBook within Excel application  
                 if (processResult.UnarrivedOrdersForThisWeek.Count > 0)
                 {
                     Workbook workbookUnarrived = application.Workbooks.Add(Type.Missing);
                     // unarrived merchandises orders
-                    new UnarrivedOrderSheet(application, workbookUnarrived, processResult.OngoingMerchandises, processResult.UnarrivedOrdersForThisWeek, WorksheetUnarrived).Create();
+                    new UnarrivedOrderSheet(application, workbookUnarrived, processResult.UnarrivedOrdersForThisWeek, WorksheetUnarrived).Create();
                     // save the application  
-                    workbookUnarrived.SaveAs(GenerateFileName(UnarrivedFileName), Type.Missing, Type.Missing, Type.Missing, Type.Missing, Type.Missing, XlSaveAsAccessMode.xlExclusive, Type.Missing, Type.Missing, Type.Missing, Type.Missing);
+                    workbookUnarrived.SaveAs(GenerateFileName(UnarrivedFileNamePrefix), Type.Missing, Type.Missing, Type.Missing, Type.Missing, Type.Missing, XlSaveAsAccessMode.xlExclusive, Type.Missing, Type.Missing, Type.Missing, Type.Missing);
                 }
                 return true;
             }
@@ -115,10 +115,10 @@ namespace orderProcessor
             }
         }
 
-        private void GenerateDispatchOrders(Microsoft.Office.Interop.Excel.Application application, Workbook workbook, List<Merchandise> distinctMerchandises, List<Order> orders, string sheetName)
+        private void GenerateDispatchOrders(Microsoft.Office.Interop.Excel.Application application, Workbook workbook, List<Order> orders, string sheetName)
         {
             if (orders.Count > 0)
-                new DispatchOrderSheet(application, workbook, distinctMerchandises, orders, sheetName).Create();
+                new DispatchOrderSheet(application, workbook, orders, sheetName).Create();
         }
 
         private string GenerateFileName(string fileName)

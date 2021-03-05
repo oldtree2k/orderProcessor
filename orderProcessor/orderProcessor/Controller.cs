@@ -26,8 +26,7 @@ namespace orderProcessor
         private const string UnarrivedOrdersWorksheetName = "未到商品明细";
         private const string ManualOrdersWorksheetName = "手工订单";
 
-        private const string ManualOrdersFileName = @"C:\order\手工订单";
-        private const string XlsxFileExt = ".xlsx";
+        private const string ManualOrdersFileNamePrefix = @"C:\order\手工订单";
 
         private Controller()
         {
@@ -97,7 +96,7 @@ namespace orderProcessor
 
         public void SaveManualOrders()
         {
-            xlsxWriter.WriteList(manualOrdersFromThisWeek, GenerateManualOrdersFileName(), ManualOrdersWorksheetName);
+            xlsxWriter.WriteList(manualOrdersFromThisWeek, ManualOrdersFileNamePrefix, ManualOrdersWorksheetName);
         }
 
         public List<Order> GetManualOrders()
@@ -163,18 +162,5 @@ namespace orderProcessor
 
             return orders;
         }
-
-        private string GetDate()
-        {
-            return DateTime.Now.ToString("yyMMdd");
-        }
-
-        private string GenerateManualOrdersFileName()
-        {
-            return ManualOrdersFileName + GetDate() + XlsxFileExt;
-        }
-
-
-
     }
 }

@@ -10,9 +10,12 @@ namespace orderProcessor
         private const int FirstMerchandiseColumnIndex = MaxOrderSheetColumnIndex + 1;
         private const int ExtraRowIndexForTotal = 3;
         private const int FirstDataRowIndex = 4;
+        private readonly List<Merchandise> distinctSortedMerchandises;
 
-        public MerchandiseOrderSheet(Application application, Workbook workbook, List<Merchandise> distinctSortedMerchandises, List<Order> sortedOrders, string worksheetName) : base(application, workbook, distinctSortedMerchandises, sortedOrders, worksheetName)
-        { }
+        public MerchandiseOrderSheet(Application application, Workbook workbook, List<Merchandise> distinctSortedMerchandises, List<Order> sortedOrders, string worksheetName) : base(application, workbook, sortedOrders, worksheetName)
+        {
+            this.distinctSortedMerchandises = distinctSortedMerchandises;
+        }
 
         protected override void WriteSheetNameRowExtra(int sheetRowIndex)
         {

@@ -23,7 +23,7 @@ namespace orderProcessor
 
         private const int FirstDataRowIndex = 3;
 
-        public DispatchOrderSheet(Application application, Workbook workbook, List<Merchandise> distinctSortedMerchandises, List<Order> sortedOrders, string worksheetName) : base(application, workbook, distinctSortedMerchandises, sortedOrders, worksheetName)
+        public DispatchOrderSheet(Application application, Workbook workbook, List<Order> sortedOrders, string worksheetName) : base(application, workbook, sortedOrders, worksheetName)
         { }
 
         protected override void WriteSheetNameRowExtra(int sheetRowIndex)
