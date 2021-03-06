@@ -98,16 +98,12 @@ namespace WpfOrderProcessor
 
         private void CbUnarrivedOrdersFromLastWeekFileName_Checked(object sender, RoutedEventArgs e)
         {
-            TbUnarrivedOrdersFromLastWeekFileName.IsEnabled = true;
-            BtnUnarrivedOrdersFromLastWeekFileName.IsEnabled = true;
             SelectUnarrivedOrdersFromLastWeekFileName();
         }
 
         private void CbUnarrivedOrdersFromLastWeekFileName_Unchecked(object sender, RoutedEventArgs e)
         {
             TbUnarrivedOrdersFromLastWeekFileName.Text = "";
-            TbUnarrivedOrdersFromLastWeekFileName.IsEnabled = false;
-            BtnUnarrivedOrdersFromLastWeekFileName.IsEnabled = false;
         }
 
         private void SelectManualOrdersFromThisWeekFileName()
@@ -126,14 +122,10 @@ namespace WpfOrderProcessor
         private void CbManualOrdersFromThisWeekFileName_Unchecked(object sender, RoutedEventArgs e)
         {
             TbManualOrdersFromThisWeekFileName.Text = "";
-            TbManualOrdersFromThisWeekFileName.IsEnabled = false;
-            BtnManualOrdersFromThisWeekFileName.IsEnabled = false;
         }
 
         private void CbManualOrdersFromThisWeekFileName_Checked(object sender, RoutedEventArgs e)
         {
-            TbManualOrdersFromThisWeekFileName.IsEnabled = true;
-            BtnManualOrdersFromThisWeekFileName.IsEnabled = true;
             SelectManualOrdersFromThisWeekFileName();
         }
 

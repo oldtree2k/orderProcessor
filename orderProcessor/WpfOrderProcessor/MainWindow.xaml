@@ -37,12 +37,12 @@
             <Button Name="BtnWechatFileName" Click="BtnWechatFileName_Click" Content="..." Grid.Row="1" Grid.Column="1" HorizontalAlignment="Stretch" VerticalAlignment="Top" Height="24" Margin="0.333,0.333,-0.333,0"/>
             
             <CheckBox Name="CbUnarrivedOrdersFromLastWeekFileName" Unchecked="CbUnarrivedOrdersFromLastWeekFileName_Unchecked" Grid.Row="2" Content="上周未到商品订单文件名：" HorizontalAlignment="Stretch" VerticalAlignment="Bottom" Checked="CbUnarrivedOrdersFromLastWeekFileName_Checked"/>
-            <TextBox Name="TbUnarrivedOrdersFromLastWeekFileName" Grid.Row="3" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" IsEnabled="False"/>
-            <Button Name="BtnUnarrivedOrdersFromLastWeekFileName" Click="BtnUnarrivedOrdersFromLastWeekFileName_Click" Content="..." Grid.Row="3" Grid.Column="1" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" IsEnabled="False"/>
+            <TextBox Name="TbUnarrivedOrdersFromLastWeekFileName" Grid.Row="3" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" IsEnabled="{Binding ElementName=CbUnarrivedOrdersFromLastWeekFileName, Path=IsChecked}"/>
+            <Button Name="BtnUnarrivedOrdersFromLastWeekFileName" Click="BtnUnarrivedOrdersFromLastWeekFileName_Click" Content="..." Grid.Row="3" Grid.Column="1" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" IsEnabled="{Binding ElementName=CbUnarrivedOrdersFromLastWeekFileName, Path=IsChecked}"/>
             
             <CheckBox Name="CbManualOrdersFromThisWeekFileName" Unchecked="CbManualOrdersFromThisWeekFileName_Unchecked" Checked="CbManualOrdersFromThisWeekFileName_Checked" Grid.Row="4" Content="本周手工订单文件名：" HorizontalAlignment="Stretch" VerticalAlignment="Bottom"/>
-            <TextBox Name="TbManualOrdersFromThisWeekFileName" Grid.Row="5" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" IsEnabled="False"/>
-            <Button Name="BtnManualOrdersFromThisWeekFileName" Click="BtnManualOrdersFromThisWeekFileName_Click" Content="..." Grid.Row="5" Grid.Column="1" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" IsEnabled="False"/>
+            <TextBox Name="TbManualOrdersFromThisWeekFileName" Grid.Row="5" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" IsEnabled="{Binding ElementName=CbManualOrdersFromThisWeekFileName, Path=IsChecked}"/>
+            <Button Name="BtnManualOrdersFromThisWeekFileName" Click="BtnManualOrdersFromThisWeekFileName_Click" Content="..." Grid.Row="5" Grid.Column="1" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" IsEnabled="{Binding ElementName=CbManualOrdersFromThisWeekFileName, Path=IsChecked}"/>
         </Grid>
         <Button Name="BtnReadFiles" Click="BtnReadFiles_Click" Grid.Row="0" Grid.Column="1" Content="读取文件" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" Margin="10,10,10,10"/>
 
