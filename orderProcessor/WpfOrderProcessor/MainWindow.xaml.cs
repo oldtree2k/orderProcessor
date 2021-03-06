@@ -20,9 +20,31 @@ namespace WpfOrderProcessor
     /// </summary>
     public partial class MainWindow : Window
     {
+        readonly Controller controller = Controller.GetInstance();
         public MainWindow()
         {
             InitializeComponent();
         }
+
+        private void ReadFiles_Click(object sender, RoutedEventArgs e)
+        {
+            MessageBox.Show("1");
+        }
+
+        private void ManualOrder_Click(object sender, RoutedEventArgs e)
+        {
+            MessageBox.Show("2");
+        }
+
+        private void UnarrivedMerchandise_Click(object sender, RoutedEventArgs e)
+        {
+
+        }
+
+        private void GenerateResult_Click(object sender, RoutedEventArgs e)
+        {
+
+        }
+
     }
 }

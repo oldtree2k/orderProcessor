@@ -4,7 +4,7 @@
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:WpfOrderProcessor"
-        Title="订单处理" Height="450" Width="700" MinHeight="450" MinWidth="450">
+        Title="订单处理" Height="500" Width="700" MinHeight="450" MinWidth="500">
     <Grid>
         <Grid.ColumnDefinitions>
             <ColumnDefinition Width="4*"/>
@@ -15,7 +15,7 @@
             <RowDefinition Height="5"/>
             <RowDefinition Height="1*"/>
             <RowDefinition Height="5"/>
-            <RowDefinition Height="4*"/>
+            <RowDefinition Height="5*"/>
             <RowDefinition Height="5"/>
             <RowDefinition Height="1*"/>
         </Grid.RowDefinitions>
@@ -38,10 +38,10 @@
             <Label Grid.Row="4" Content="本周手工订单文件名：" HorizontalAlignment="Stretch" VerticalAlignment="Stretch"/>
             <TextBox Grid.Row="5" HorizontalAlignment="Stretch" VerticalAlignment="Stretch"/>
         </Grid>
-        <Button Grid.Row="0" Grid.Column="1" Content="读取文件" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" Margin="10,10,10,10"/>
+        <Button Click="ReadFiles_Click" Grid.Row="0" Grid.Column="1" Content="读取文件" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" Margin="10,10,10,10"/>
 
         <Separator Grid.Row="1" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" Grid.ColumnSpan="2"/>
-        <Button Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="2" Content="手工订单" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" Margin="10,10,10,10"/>
+        <Button Click="ManualOrder_Click" Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="2" Content="手工订单" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" Margin="10,10,10,10"/>
         <Separator Grid.Row="3" HorizontalAlignment="Stretch" VerticalAlignment="Top" Grid.ColumnSpan="2"/>
         <ListView Grid.Row="4" HorizontalAlignment="Stretch" Margin="10,10,10,10" VerticalAlignment="Stretch">
             <ListView.View>
@@ -50,8 +50,8 @@
                 </GridView>
             </ListView.View>
         </ListView>
-        <Button Grid.Row="4" Grid.Column="1" Content="未到货商品" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" Margin="10,10,10,10"/>
+        <Button Click="UnarrivedMerchandise_Click" Grid.Row="4" Grid.Column="1" Content="未到货商品" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" Margin="10,10,10,10"/>
         <Separator Grid.Row="5" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" Grid.ColumnSpan="2"/>
-        <Button Grid.Row="6" Grid.Column="0" Grid.ColumnSpan="2" Content="生成结果" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" Margin="10,10,10,10"/>
+        <Button Click="GenerateResult_Click" Grid.Row="6" Grid.Column="0" Grid.ColumnSpan="2" Content="生成结果" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" Margin="10,10,10,10"/>
     </Grid>
 </Window>
