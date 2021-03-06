@@ -27,7 +27,7 @@ namespace WpfOrderProcessor
             InitializeComponent();
         }
 
-        private void NeedToReadFilesAgain()
+        private void SetButtonsToForceReadFilesAgain()
         {
             BtnReadFiles.IsEnabled = true;
             BtnGenerateReport.IsEnabled = false;
@@ -37,10 +37,7 @@ namespace WpfOrderProcessor
 
         private void BtnReadFiles_Click(object sender, RoutedEventArgs e)
         {
-            BtnReadFiles.IsEnabled = false;
-            BtnGenerateReport.IsEnabled = false;
-            BtnSelectUnarrivedMerchandise.IsEnabled = false;
-            BtnAddManualOrder.IsEnabled = false;
+            RootGrid.IsEnabled = false;
 
             string wechatFileName = TbWechatFileName.Text;
             string unarrivedOrdersFromLastWeekFileName = TbUnarrivedOrdersFromLastWeekFileName.Text;
@@ -49,7 +46,7 @@ namespace WpfOrderProcessor
             if (!controller.LoadFiles(wechatFileName, unarrivedOrdersFromLastWeekFileName, manualOrdersFromThisWeekFileName))
             {
                 MessageBox.Show("请选择正确的文件！");
-                NeedToReadFilesAgain();
+                SetButtonsToForceReadFilesAgain();
                 return;
             }
 
@@ -57,6 +54,8 @@ namespace WpfOrderProcessor
             BtnGenerateReport.IsEnabled = true;
             BtnSelectUnarrivedMerchandise.IsEnabled = true;
             BtnAddManualOrder.IsEnabled = true;
+
+            RootGrid.IsEnabled = true;
         }
 
         private string SelectFileName(string filter)
@@ -68,7 +67,7 @@ namespace WpfOrderProcessor
             };
             if (openFileDialog.ShowDialog() == true)
             {
-                NeedToReadFilesAgain();
+                SetButtonsToForceReadFilesAgain();
                 return openFileDialog.FileName;
             }
             else
@@ -138,6 +137,11 @@ namespace WpfOrderProcessor
             SelectManualOrdersFromThisWeekFileName();
         }
 
+        private void BtnAddManualOrder_Click(object sender, RoutedEventArgs e)
+        {
+
+        }
+
         private void BtnSelectUnarrivedMerchandise_Click(object sender, RoutedEventArgs e)
         {
 
@@ -145,14 +149,27 @@ namespace WpfOrderProcessor
 
         private void BtnGenerateReport_Click(object sender, RoutedEventArgs e)
         {
+            RootGrid.IsEnabled = false;
+            Mouse.OverrideCursor = Cursors.Wait; // set the cursor to loading spinner
 
+            Task.Factory.StartNew(() =>
+            {
+                DateTime start = DateTime.Now;
+                controller.Process();
+                long processTime = (long)((DateTime.Now - start).TotalSeconds);
+                MessageBox.Show(processTime.ToString());
+                this.Dispatcher.Invoke(() => 
+                { 
+                    RootGrid.IsEnabled = true;
+                    SetButtonsToForceReadFilesAgain();
+                });
+            }).ContinueWith(task =>
+                {
+                    Mouse.OverrideCursor = Cursors.Arrow; // set the cursor back to arrow
+                }, 
+                System.Threading.CancellationToken.None, 
+                TaskContinuationOptions.None, 
+                TaskScheduler.FromCurrentSynchronizationContext());
         }
-
-        private void BtnAddManualOrder_Click(object sender, RoutedEventArgs e)
-        {
-
-        }
-
-
     }
 }
