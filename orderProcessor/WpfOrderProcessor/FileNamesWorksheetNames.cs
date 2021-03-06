@@ -8,10 +8,13 @@ namespace WpfOrderProcessor
 {
     public sealed class FileNamesWorksheetNames
     {
-        private const string CommonFolderName = @"C:\order\";
-        public const string ManualOrdersFileNamePrefix = CommonFolderName + "手工订单";
-        public const string UnarrivedFileNamePrefix = CommonFolderName + "未到商品订单";
-        public const string DispatcherFileNamePrefix = CommonFolderName + "派送明细";
+        public const string CommonFolderName = @"C:\order\";
+        public const string ManualOrdersFileName = "手工订单";
+        public const string ManualOrdersFileNamePrefix = CommonFolderName + ManualOrdersFileName;
+        public const string UnarrivedFileName = "未到商品订单";
+        public const string UnarrivedFileNamePrefix = CommonFolderName + UnarrivedFileName;
+        public const string DispatcherFileName = "派送明细";
+        public const string DispatcherFileNamePrefix = CommonFolderName + DispatcherFileName;
         public const string XlsxFileExt = ".xlsx";
 
         public const string WechatOrdersWorksheetName = "订单数据";

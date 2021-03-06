@@ -1,4 +1,5 @@
-﻿using System;
+﻿using Microsoft.Win32;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -26,25 +27,132 @@ namespace WpfOrderProcessor
             InitializeComponent();
         }
 
-        private void ReadFiles_Click(object sender, RoutedEventArgs e)
+        private void NeedToReadFilesAgain()
         {
-            MessageBox.Show("1");
+            BtnReadFiles.IsEnabled = true;
+            BtnGenerateReport.IsEnabled = false;
+            BtnSelectUnarrivedMerchandise.IsEnabled = false;
+            BtnAddManualOrder.IsEnabled = false;
         }
 
-        private void ManualOrder_Click(object sender, RoutedEventArgs e)
+        private void BtnReadFiles_Click(object sender, RoutedEventArgs e)
         {
-            MessageBox.Show("2");
+            BtnReadFiles.IsEnabled = false;
+            BtnGenerateReport.IsEnabled = false;
+            BtnSelectUnarrivedMerchandise.IsEnabled = false;
+            BtnAddManualOrder.IsEnabled = false;
+
+            string wechatFileName = TbWechatFileName.Text;
+            string unarrivedOrdersFromLastWeekFileName = TbUnarrivedOrdersFromLastWeekFileName.Text;
+            string manualOrdersFromThisWeekFileName = TbManualOrdersFromThisWeekFileName.Text;
+
+            if (!controller.LoadFiles(wechatFileName, unarrivedOrdersFromLastWeekFileName, manualOrdersFromThisWeekFileName))
+            {
+                MessageBox.Show("请选择正确的文件！");
+                NeedToReadFilesAgain();
+                return;
+            }
+
+            BtnReadFiles.IsEnabled = true;
+            BtnGenerateReport.IsEnabled = true;
+            BtnSelectUnarrivedMerchandise.IsEnabled = true;
+            BtnAddManualOrder.IsEnabled = true;
         }
 
-        private void UnarrivedMerchandise_Click(object sender, RoutedEventArgs e)
+        private string SelectFileName(string filter)
+        {
+            OpenFileDialog openFileDialog = new OpenFileDialog
+            {
+                Filter = filter,
+                InitialDirectory = FileNamesWorksheetNames.CommonFolderName
+            };
+            if (openFileDialog.ShowDialog() == true)
+            {
+                NeedToReadFilesAgain();
+                return openFileDialog.FileName;
+            }
+            else
+                return null;
+        }
+
+        private void BtnWechatFileName_Click(object sender, RoutedEventArgs e)
+        {
+            string filter = "xlsx File(*.xlsx)| *.xlsx";
+            string fileName = SelectFileName(filter);
+            if (fileName != null)
+                TbWechatFileName.Text = fileName;
+        }
+
+
+        private void SelectUnarrivedOrdersFromLastWeekFileName()
+        {
+            string filter = $"xlsx File ({FileNamesWorksheetNames.UnarrivedFileName}*.xlsx)|{FileNamesWorksheetNames.UnarrivedFileName}*.xlsx|xlsx File (*.xlsx)|*.xlsx";
+            string fileName = SelectFileName(filter);
+            if (fileName != null)
+                TbUnarrivedOrdersFromLastWeekFileName.Text = fileName;
+        }
+
+        private void BtnUnarrivedOrdersFromLastWeekFileName_Click(object sender, RoutedEventArgs e)
+        {
+            SelectUnarrivedOrdersFromLastWeekFileName();
+        }
+
+        private void CbUnarrivedOrdersFromLastWeekFileName_Checked(object sender, RoutedEventArgs e)
+        {
+            TbUnarrivedOrdersFromLastWeekFileName.IsEnabled = true;
+            BtnUnarrivedOrdersFromLastWeekFileName.IsEnabled = true;
+            SelectUnarrivedOrdersFromLastWeekFileName();
+        }
+
+        private void CbUnarrivedOrdersFromLastWeekFileName_Unchecked(object sender, RoutedEventArgs e)
+        {
+            TbUnarrivedOrdersFromLastWeekFileName.Text = "";
+            TbUnarrivedOrdersFromLastWeekFileName.IsEnabled = false;
+            BtnUnarrivedOrdersFromLastWeekFileName.IsEnabled = false;
+        }
+
+        private void SelectManualOrdersFromThisWeekFileName()
+        {
+            string filter = $"xlsx File ({FileNamesWorksheetNames.ManualOrdersFileName}*.xlsx)|{FileNamesWorksheetNames.ManualOrdersFileName}*.xlsx|xlsx File (*.xlsx)|*.xlsx";
+            string fileName = SelectFileName(filter);
+            if (fileName != null)
+                TbManualOrdersFromThisWeekFileName.Text = fileName;
+        }
+
+        private void BtnManualOrdersFromThisWeekFileName_Click(object sender, RoutedEventArgs e)
+        {
+            SelectManualOrdersFromThisWeekFileName();
+        }
+
+        private void CbManualOrdersFromThisWeekFileName_Unchecked(object sender, RoutedEventArgs e)
+        {
+            TbManualOrdersFromThisWeekFileName.Text = "";
+            TbManualOrdersFromThisWeekFileName.IsEnabled = false;
+            BtnManualOrdersFromThisWeekFileName.IsEnabled = false;
+        }
+
+        private void CbManualOrdersFromThisWeekFileName_Checked(object sender, RoutedEventArgs e)
+        {
+            TbManualOrdersFromThisWeekFileName.IsEnabled = true;
+            BtnManualOrdersFromThisWeekFileName.IsEnabled = true;
+            SelectManualOrdersFromThisWeekFileName();
+        }
+
+        private void BtnSelectUnarrivedMerchandise_Click(object sender, RoutedEventArgs e)
         {
 
         }
 
-        private void GenerateResult_Click(object sender, RoutedEventArgs e)
+        private void BtnGenerateReport_Click(object sender, RoutedEventArgs e)
         {
 
         }
+
+        private void BtnAddManualOrder_Click(object sender, RoutedEventArgs e)
+        {
+
+        }
+
 
     }
 }
