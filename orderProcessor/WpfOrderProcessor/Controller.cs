@@ -28,6 +28,7 @@ namespace WpfOrderProcessor
             xlsxReader = new XlsxReader();
             xlsxWriter = new XlsxWriter();
             orderProcessor = new OrderProcessor();
+            unarrivedMerchandisesForThisWeek = ImmutableDictionary<string, int>.Empty;
         }
 
         public static Controller GetInstance()

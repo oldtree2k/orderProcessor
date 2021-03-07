@@ -7,7 +7,7 @@ namespace WpfOrderProcessor
     public class UnarrivedMerchandiseViewModel : INotifyPropertyChanged
     {
         private readonly Controller controller;
-        private ObservableCollection<UnarrivedMerchandise> unarrivedMerchandises;
+        private readonly ObservableCollection<UnarrivedMerchandise> unarrivedMerchandises;
         public UnarrivedMerchandiseViewModel(Controller controller)
         {
             this.controller = controller;

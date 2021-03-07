@@ -49,11 +49,11 @@
         <Separator Grid.Row="1" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" Grid.ColumnSpan="2"/>
         <Button Name="BtnAddManualOrder" Click="BtnAddManualOrder_Click"  Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="2" Content="添加手工订单" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" Margin="10,10,10,10" IsEnabled="False"/>
         <Separator Grid.Row="3" HorizontalAlignment="Stretch" VerticalAlignment="Top" Grid.ColumnSpan="2"/>
-        <ListView Grid.Row="4" HorizontalAlignment="Stretch" Margin="10,10,10,10" VerticalAlignment="Stretch">
+        <ListView Grid.Row="4" ItemsSource="{Binding UnarrivedMerchandises}" HorizontalAlignment="Stretch" Margin="10,10,10,10" VerticalAlignment="Stretch">
             <ListView.View>
                 <GridView>
-                    <GridViewColumn Header="未到商品名称" Width="120" DisplayMemberBinding="{Binding Name}" />
-                    <GridViewColumn Header="到货数量" Width="50" DisplayMemberBinding="{Binding Age}" />
+                    <GridViewColumn Header="到货数量" DisplayMemberBinding="{Binding Value}" Width="Auto" />
+                    <GridViewColumn Header="未到商品名称" DisplayMemberBinding="{Binding Key}" Width="Auto" />
                 </GridView>
             </ListView.View>
         </ListView>

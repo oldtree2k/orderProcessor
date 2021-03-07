@@ -21,10 +21,14 @@ namespace WpfOrderProcessor
     /// </summary>
     public partial class MainWindow : Window
     {
-        readonly Controller controller = Controller.GetInstance();
+        private readonly Controller controller = Controller.GetInstance();
+        private readonly MainViewModel mainViewModel;
+
         public MainWindow()
         {
             InitializeComponent();
+            mainViewModel = new MainViewModel();
+            DataContext = mainViewModel;
         }
 
         private void SetButtonsToForceReadFilesAgain()
@@ -138,6 +142,7 @@ namespace WpfOrderProcessor
         private void BtnSelectUnarrivedMerchandise_Click(object sender, RoutedEventArgs e)
         {
             new UnarrivedMerchandiseWindow(controller).ShowDialog();
+            mainViewModel.UnarrivedMerchandises = controller.GetUnarrivedMerchandises();
         }
 
         private void BtnGenerateReport_Click(object sender, RoutedEventArgs e)

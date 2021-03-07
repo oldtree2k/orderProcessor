@@ -91,6 +91,7 @@
     <Compile Include="DataGrideNumericColumn.cs" />
     <Compile Include="DispatchOrderSheet.cs" />
     <Compile Include="FileNamesWorksheetNames.cs" />
+    <Compile Include="MainViewModel.cs" />
     <Compile Include="ManualOrderViewModel.cs" />
     <Compile Include="Merchandise.cs" />
     <Compile Include="MerchandiseOrderSheet.cs" />

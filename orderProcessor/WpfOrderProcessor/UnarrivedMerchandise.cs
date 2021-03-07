@@ -11,7 +11,5 @@ namespace WpfOrderProcessor
         public bool NotArrived { get; set; }
         public string Name { get; set; }
         public int ArrivedQuantity { get; set; }
-
-
     }
 }
