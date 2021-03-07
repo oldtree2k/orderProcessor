@@ -305,9 +305,9 @@ namespace orderProcessor
             this.lbUnarrivedOrders.AutoSize = true;
             this.lbUnarrivedOrders.Location = new System.Drawing.Point(8, 14);
             this.lbUnarrivedOrders.Name = "lbUnarrivedOrders";
-            this.lbUnarrivedOrders.Size = new System.Drawing.Size(217, 20);
+            this.lbUnarrivedOrders.Size = new System.Drawing.Size(89, 20);
             this.lbUnarrivedOrders.TabIndex = 107;
-            this.lbUnarrivedOrders.Text = "上周未到货订单和手工订单：";
+            this.lbUnarrivedOrders.Text = "手工订单：";
             // 
             // btnAddUser
             // 
@@ -362,7 +362,7 @@ namespace orderProcessor
             this.Controls.Add(this.dataGridViewUser);
             this.Controls.Add(this.tbSearchUserName);
             this.Name = "FormOrder";
-            this.Text = "上周未到货订单和手工订单";
+            this.Text = "手工订单";
             this.Load += new System.EventHandler(this.FormOrder_Load);
             ((System.ComponentModel.ISupportInitialize)(this.bindingSourceUser)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.dataGridViewUser)).EndInit();
