@@ -34,7 +34,7 @@
             </Grid.RowDefinitions>
             <Label Grid.Row="0" Content="接龙程序导出文件名：" HorizontalAlignment="Stretch" VerticalAlignment="Bottom"/>
             <TextBox Name="TbWechatFileName" Text="C:\order\0224.xlsx" Grid.Row="1" HorizontalAlignment="Stretch" VerticalAlignment="Stretch"/>
-            <Button Name="BtnWechatFileName" Click="BtnWechatFileName_Click" Content="..." Grid.Row="1" Grid.Column="1" HorizontalAlignment="Stretch" VerticalAlignment="Top" Height="24" Margin="0.333,0.333,-0.333,0"/>
+            <Button Name="BtnWechatFileName" Click="BtnWechatFileName_Click" Content="..." Grid.Row="1" Grid.Column="1" HorizontalAlignment="Stretch" VerticalAlignment="Stretch"/>
             
             <CheckBox Name="CbUnarrivedOrdersFromLastWeekFileName" Unchecked="CbUnarrivedOrdersFromLastWeekFileName_Unchecked" Grid.Row="2" Content="上周未到商品订单文件名：" HorizontalAlignment="Stretch" VerticalAlignment="Bottom" Checked="CbUnarrivedOrdersFromLastWeekFileName_Checked"/>
             <TextBox Name="TbUnarrivedOrdersFromLastWeekFileName" Grid.Row="3" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" IsEnabled="{Binding ElementName=CbUnarrivedOrdersFromLastWeekFileName, Path=IsChecked}"/>
@@ -49,14 +49,12 @@
         <Separator Grid.Row="1" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" Grid.ColumnSpan="2"/>
         <Button Name="BtnAddManualOrder" Click="BtnAddManualOrder_Click"  Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="2" Content="添加手工订单" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" Margin="10,10,10,10" IsEnabled="False"/>
         <Separator Grid.Row="3" HorizontalAlignment="Stretch" VerticalAlignment="Top" Grid.ColumnSpan="2"/>
-        <ListView Grid.Row="4" ItemsSource="{Binding UnarrivedMerchandises}" HorizontalAlignment="Stretch" Margin="10,10,10,10" VerticalAlignment="Stretch">
-            <ListView.View>
-                <GridView>
-                    <GridViewColumn Header="到货数量" DisplayMemberBinding="{Binding Value}" Width="Auto" />
-                    <GridViewColumn Header="未到商品名称" DisplayMemberBinding="{Binding Key}" Width="Auto" />
-                </GridView>
-            </ListView.View>
-        </ListView>
+        <DataGrid Grid.Row="4" ItemsSource="{Binding UnarrivedMerchandises}" HorizontalAlignment="Stretch" Margin="10,10,10,10" VerticalAlignment="Stretch" IsReadOnly="true" AutoGenerateColumns="False">
+            <DataGrid.Columns>
+                <local:DataGridNumericColumn Header="到货数量" Binding="{Binding Path=Value}" Width="60" MinWidth="60"/>
+                <DataGridTextColumn Header="未到商品名称" Binding="{Binding Path=Key}" IsReadOnly="True" Width="*"/>
+            </DataGrid.Columns>
+        </DataGrid>
         <Button Name="BtnSelectUnarrivedMerchandise" Click="BtnSelectUnarrivedMerchandise_Click" Grid.Row="4" Grid.Column="1" Content="选择未到商品" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" Margin="10,10,10,10" IsEnabled="False"/>
         <Separator Grid.Row="5" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" Grid.ColumnSpan="2"/>
         <Button Name="BtnGenerateReport" Click="BtnGenerateReport_Click"  Grid.Row="6" Grid.Column="0" Grid.ColumnSpan="2" Content="生成报表" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" Margin="10,10,10,10" IsEnabled="False"/>

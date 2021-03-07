@@ -11,14 +11,15 @@ namespace WpfOrderProcessor
         public UnarrivedMerchandiseViewModel(Controller controller)
         {
             this.controller = controller;
+            var selectedUnarrivedMerchandises = controller.GetUnarrivedMerchandises();
             var merchandises = controller.GetAllMerchandises().Select(m =>
-                                                                new UnarrivedMerchandise
-                                                                {
-                                                                    NotArrived = false,
-                                                                    Name = m.OriginalName,
-                                                                    ArrivedQuantity = 0
-                                                                }
-                                                               );
+                                new UnarrivedMerchandise
+                                {
+                                    NotArrived = selectedUnarrivedMerchandises.ContainsKey(m.OriginalName),
+                                    Name = m.OriginalName,
+                                    ArrivedQuantity = selectedUnarrivedMerchandises.ContainsKey(m.OriginalName) ? selectedUnarrivedMerchandises[m.OriginalName] : 0
+                                }
+                                );
             unarrivedMerchandises = new ObservableCollection<UnarrivedMerchandise>(merchandises);
         }
 
