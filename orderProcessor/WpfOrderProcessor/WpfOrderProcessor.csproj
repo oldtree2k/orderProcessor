@@ -87,7 +87,6 @@
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </ApplicationDefinition>
-    <Compile Include="AddOrderCommand.cs" />
     <Compile Include="Controller.cs" />
     <Compile Include="DataGrideNumericColumn.cs" />
     <Compile Include="DispatchOrderSheet.cs" />

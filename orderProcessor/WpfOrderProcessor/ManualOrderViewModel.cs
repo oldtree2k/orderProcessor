@@ -22,7 +22,6 @@ namespace WpfOrderProcessor
         private int quantity;
         private double amount;
         private string sellerMemo;
-        private ICommand addOrderCommand;
 
         public ManualOrderViewModel(Controller controller)
         {
@@ -136,6 +135,11 @@ namespace WpfOrderProcessor
             }
         }
 
+        internal void SaveManualOrders()
+        {
+            controller.SaveManualOrders();
+        }
+
         public double Amount
         {
             get { return amount; }
@@ -167,7 +171,7 @@ namespace WpfOrderProcessor
             errors = new List<string>();
             if (String.IsNullOrEmpty(Buyer) || String.IsNullOrEmpty(Receiver))
             {
-                errors.Add("请选择用户名");
+                errors.Add("请选择购买人和收货人");
             }
             if (String.IsNullOrEmpty(MerchandiseName))
             {
@@ -209,17 +213,19 @@ namespace WpfOrderProcessor
             Merchandises = controller.GetAllMerchandises().Where(m => m.OriginalName.Contains(search)).ToList();
         }
 
-        public ICommand AddOrderCommand
+        public void ReloadManualOrders()
         {
-            get 
-            {
-                if (addOrderCommand == null)
-                    addOrderCommand = new AddOrderCommand();
-                return addOrderCommand;
-            }
-
-            set { addOrderCommand = value; }
+            ManualOrders = controller.GetManualOrders().Select(o => new ManualOrder(o)).ToList();
         }
 
+        public void ResetValuesForNextOrder()
+        {
+            SequenceNumber = controller.GetNextManualOrderSequnceNumber();
+            Buyer = "";
+            Receiver = "";
+            Amount = 0;
+            Quantity = 0;
+            SellerMemo = "";
+        }
     }
 }

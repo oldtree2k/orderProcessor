@@ -5,7 +5,7 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:WpfOrderProcessor"
         mc:Ignorable="d"
-        Title="ManualOrderWindow" Height="600" Width="800" MinHeight="500" MinWidth="600">
+        Title="手工订单" Height="600" Width="800" MinHeight="500" MinWidth="600">
     <Window.Resources>
         <ControlTemplate x:Key="ValidationTemplate">
             <DockPanel>
@@ -37,7 +37,7 @@
     </Window.Resources>
     
     
-    <Grid Name="RootGrid">
+    <Grid Name="GridRoot">
         <Grid.ColumnDefinitions>
             <ColumnDefinition Width="*"/>
         </Grid.ColumnDefinitions>
@@ -49,9 +49,20 @@
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
-        <DataGrid Grid.Row="0" Grid.ColumnSpan="2" Margin="10,10,10.,10"></DataGrid>
+        <DataGrid Name="DgdManualOrders" Grid.Row="0" ItemsSource="{Binding ManualOrders}" Margin="10,10,10,10" AutoGenerateColumns="False" IsReadOnly="True">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="接龙号" Binding="{Binding Path=SequenceNumber}" Width="*"/>
+                <DataGridTextColumn Header="购买人" Binding="{Binding Path=Buyer}" Width="*"/>
+                <DataGridTextColumn Header="收货人" Binding="{Binding Path=Receiver}" Width="*"/>
+                <DataGridTextColumn Header="商品名称" Binding="{Binding Path=MerchandiseName}" Width="*"/>
+                <DataGridTextColumn Header="数量" Binding="{Binding Path=Quantity}" Width="*"/>
+                <DataGridTextColumn Header="金额" Binding="{Binding Path=Amount}" Width="*"/>
+                <DataGridTextColumn Header="群主备注" Binding="{Binding Path=SellerMemo}" Width="*"/>
+            </DataGrid.Columns>
+
+        </DataGrid>
         <Separator Grid.Row="1" HorizontalAlignment="Stretch" VerticalAlignment="Stretch"/>
-        <Grid Grid.Row="2" Margin="10,5,10,5" Grid.ColumnSpan="2">
+        <Grid Grid.Row="2" Margin="10,5,10,5">
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="5*"/>
                 <ColumnDefinition Width="Auto"/>
@@ -64,7 +75,7 @@
                 <RowDefinition Height="*"/>
             </Grid.RowDefinitions>
             <Label Grid.Row="0" Grid.Column="0" Content="查询用户：" HorizontalAlignment="Left" VerticalAlignment="Top"/>
-            <TextBox Name="TbUser" Grid.Row="1" Grid.Column="0" HorizontalAlignment="Stretch" TextChanged="TbUser_TextChanged" />
+            <TextBox Name="TbSearchUser" Grid.Row="1" Grid.Column="0" HorizontalAlignment="Stretch" TextChanged="TbSearchUser_TextChanged" />
             <Button Name="BtnNewUser" Click="BtnNewUser_Click" Grid.Row="1" Grid.Column="1" Content="新用户" HorizontalAlignment="Stretch"/>
             <DataGrid Name="DgdUser" ItemsSource="{Binding Users}" MouseDoubleClick="DgdUser_MouseDoubleClick" Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="2" IsReadOnly="True" AutoGenerateColumns="False" SelectionMode="Single">
                 <DataGrid.Columns>
@@ -74,7 +85,7 @@
             </DataGrid>
             
             <Label Grid.Row="0" Grid.Column="2" Content="查询商品：" HorizontalAlignment="Left" VerticalAlignment="Top"/>
-            <TextBox Name="TbMerchandise" TextChanged="TbMerchandise_TextChanged"  Grid.Row="1" Grid.Column="2" HorizontalAlignment="Stretch"/>
+            <TextBox Name="TbSearchMerchandise" TextChanged="TbSearchMerchandise_TextChanged"  Grid.Row="1" Grid.Column="2" HorizontalAlignment="Stretch"/>
             <Button Name="BtnNewMerchandise" Click="BtnNewMerchandise_Click" Grid.Row="1" Grid.Column="3" Content="新商品" HorizontalAlignment="Stretch"/>
             <DataGrid Name="DgdMerchandise" ItemsSource="{Binding Merchandises}" MouseDoubleClick="DgdMerchandise_MouseDoubleClick" Grid.Row="2" Grid.Column="2" Grid.ColumnSpan="2" IsReadOnly="True" AutoGenerateColumns="False" SelectionMode="Single">
                 <DataGrid.Columns>
@@ -102,7 +113,7 @@
                 <TextBox.Text>
                     <Binding Path="SequenceNumber">
                         <Binding.ValidationRules>
-                            <local:ValueRequiredValidationRule/>
+                            <local:ValueRequiredValidationRule ValidationStep="RawProposedValue"/>
                         </Binding.ValidationRules>
                     </Binding>
                 </TextBox.Text>
@@ -111,9 +122,9 @@
             <Label Grid.Row="0" Grid.Column="1" Content="购买人："/>
             <TextBox Name="TbBuyer" Grid.Row="1" Grid.Column="1" IsReadOnly="True">
                 <TextBox.Text>
-                    <Binding Path="Buyer">
+                    <Binding Path="Buyer" UpdateSourceTrigger="PropertyChanged" NotifyOnValidationError="True">
                         <Binding.ValidationRules>
-                            <local:ValueRequiredValidationRule/>
+                            <local:ValueRequiredValidationRule ValidationStep="RawProposedValue"/>
                         </Binding.ValidationRules>
                     </Binding>
                 </TextBox.Text>
@@ -121,9 +132,9 @@
             <Label Grid.Row="0" Grid.Column="2" Content="收货人："/>
             <TextBox Name="TbReceiver" Grid.Row="1" Grid.Column="2" IsReadOnly="True">
                 <TextBox.Text>
-                    <Binding Path="Receiver">
+                    <Binding Path="Receiver" UpdateSourceTrigger="PropertyChanged" NotifyOnValidationError="True">
                         <Binding.ValidationRules>
-                            <local:ValueRequiredValidationRule/>
+                            <local:ValueRequiredValidationRule ValidationStep="RawProposedValue"/>
                         </Binding.ValidationRules>
                     </Binding>
                 </TextBox.Text>
@@ -131,9 +142,9 @@
             <Label Grid.Row="0" Grid.Column="3" Content="商品名称："/>
             <TextBox Name="TbMerchandiseName" Grid.Row="1" Grid.Column="3" IsReadOnly="True">
                 <TextBox.Text>
-                    <Binding Path="MerchandiseName">
+                    <Binding Path="MerchandiseName" NotifyOnValidationError="True">
                         <Binding.ValidationRules>
-                            <local:ValueRequiredValidationRule/>
+                            <local:ValueRequiredValidationRule ValidationStep="RawProposedValue"/>
                         </Binding.ValidationRules>
                     </Binding>
                 </TextBox.Text>
@@ -142,7 +153,7 @@
             <Label Grid.Row="2" Grid.Column="0" Content="数量："/>
             <TextBox Name="TbQuantity" Grid.Row="3" Grid.Column="0">
                 <TextBox.Text>
-                    <Binding Path="Quantity" UpdateSourceTrigger="PropertyChanged">
+                    <Binding Path="Quantity" UpdateSourceTrigger="PropertyChanged" NotifyOnValidationError="True">
                         <Binding.ValidationRules>
                             <local:IntegerValidationRule ValidationStep="RawProposedValue"/>
                         </Binding.ValidationRules>
@@ -152,9 +163,9 @@
             <Label Grid.Row="2" Grid.Column="1" Content="金额："/>
             <TextBox Name="TbAmount" Grid.Row="3" Grid.Column="1">
                 <TextBox.Text>
-                    <Binding Path="Amount">
+                    <Binding Path="Amount" UpdateSourceTrigger="PropertyChanged" >
                         <Binding.ValidationRules>
-                            <local:DoubleValidationRule/>
+                            <local:DoubleValidationRule ValidationStep="RawProposedValue"/>
                         </Binding.ValidationRules>
                     </Binding>
                 </TextBox.Text>
@@ -173,7 +184,7 @@
             <Grid.RowDefinitions>
                 <RowDefinition Height="Auto"/>
             </Grid.RowDefinitions>
-            <Button Name="BtnAddOrder" Command="{Binding Path=AddOrderCommand}" Content="添加" Grid.Column="1" Width="75" HorizontalAlignment="Right">
+            <Button Name="BtnAddOrder" Click="BtnAddOrder_Click" Content="添加" Grid.Column="1" Width="75" HorizontalAlignment="Right">
                 <Button.Style>
                     <Style TargetType="Button">
                         <Setter Property="IsEnabled" Value="False"/>
@@ -185,6 +196,7 @@
                                     <Condition Binding="{Binding Path=(Validation.HasError), ElementName=TbBuyer}" Value="False"/>
                                     <Condition Binding="{Binding Path=(Validation.HasError), ElementName=TbReceiver}" Value="False"/>
                                     <Condition Binding="{Binding Path=(Validation.HasError), ElementName=TbMerchandiseName}" Value="False"/>
+                                    <Condition Binding="{Binding Path=(Validation.HasError), ElementName=TbSequenceNumber}" Value="False"/>
                                 </MultiDataTrigger.Conditions>
                                 <Setter Property="IsEnabled" Value="True"/>
                             </MultiDataTrigger>
@@ -193,9 +205,9 @@
                 </Button.Style>
 
             </Button>
-            <Button Content="存盘" Grid.Column="2" Width="75" HorizontalAlignment="Right">
+            <Button Name="BtnSave" Click="BtnSave_Click" Content="存盘" Grid.Column="2" Width="75" HorizontalAlignment="Right">
             </Button>
-            <Button Content="关闭" Grid.Column="3" Width="75" HorizontalAlignment="Right"/>
+            <Button Name="BtnClose" Click="BtnClose_Click" Content="关闭"  Grid.Column="3" Width="75" HorizontalAlignment="Right"/>
         </Grid>
         
     </Grid>
