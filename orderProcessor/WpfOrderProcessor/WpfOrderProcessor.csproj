@@ -96,6 +96,11 @@
     <Compile Include="Order.cs" />
     <Compile Include="OrderProcessor.cs" />
     <Compile Include="OrderSheet.cs" />
+    <Compile Include="UnarrivedMerchandise.cs" />
+    <Compile Include="UnarrivedMerchandiseWindow.xaml.cs">
+      <DependentUpon>UnarrivedMerchandiseWindow.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UnarrivedMerchandiseViewModel.cs" />
     <Compile Include="UnarrivedOrderSheet.cs" />
     <Compile Include="User.cs" />
     <Compile Include="XlsxReader.cs" />
@@ -112,6 +117,10 @@
       <DependentUpon>MainWindow.xaml</DependentUpon>
       <SubType>Code</SubType>
     </Compile>
+    <Page Include="UnarrivedMerchandiseWindow.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
   </ItemGroup>
   <ItemGroup>
     <Compile Include="ProcessResult.cs" />

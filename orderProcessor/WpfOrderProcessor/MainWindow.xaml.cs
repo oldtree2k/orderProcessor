@@ -132,11 +132,12 @@ namespace WpfOrderProcessor
         private void BtnAddManualOrder_Click(object sender, RoutedEventArgs e)
         {
 
+
         }
 
         private void BtnSelectUnarrivedMerchandise_Click(object sender, RoutedEventArgs e)
         {
-
+            new UnarrivedMerchandiseWindow(controller).ShowDialog();
         }
 
         private void BtnGenerateReport_Click(object sender, RoutedEventArgs e)
