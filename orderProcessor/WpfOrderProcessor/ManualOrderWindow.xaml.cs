@@ -67,45 +67,13 @@ namespace WpfOrderProcessor
 
         private void BtnAddOrder_Click(object sender, RoutedEventArgs e)
         {
-            //if (String.IsNullOrEmpty(tbBuyer.Text) || String.IsNullOrEmpty(tbReceiver.Text))
-            //{
-            //    MessageBox.Show("请选择用户名");
-            //    return;
-            //}
-            //if (String.IsNullOrEmpty(tbMerchandise.Text))
-            //{
-            //    MessageBox.Show("请选择商品名");
-            //    return;
-            //}
-            //if (!Int32.TryParse(tbQuantity.Text, out int quantity))
-            //{
-            //    tbQuantity.BackColor = Color.Red;
-            //    return;
-            //}
-            //else
-            //    tbQuantity.BackColor = Color.White;
-            //if (!Double.TryParse(tbAmount.Text, out double amount))
-            //{
-            //    tbAmount.BackColor = Color.Red;
-            //    return;
-            //}
-            //else
-            //    tbAmount.BackColor = Color.White;
+            TbBuyer.GetBindingExpression(TextBox.TextProperty).UpdateSource();
+            bool result = manualOrderViewModel.AddOrder(out List<string> errors);
 
-            //long sequenceNumber = Int64.Parse(tbSequenceNumber.Text);
-            //Order order = new Order
-            //{
-            //    SequenceNumber = sequenceNumber,
-            //    Buyer = tbBuyer.Text,
-            //    Receiver = tbReceiver.Text,
-            //    MerchandiseName = tbMerchandise.Text,
-            //    Quantity = quantity,
-            //    Amount = amount,
-            //    SellerMemo = tbSellerMemo.Text.Trim()
-            //};
 
-            //controller.AddManualOrder(order);
-            //bindingSourceManualOrder.DataSource = controller.GetManualOrders().Select(o => new ManualOrderViewModel(o));
+
+            
+//            bindingSourceManualOrder.DataSource = controller.GetManualOrders().Select(o => new ManualOrderViewModel(o));
 
             //foreach (DataGridViewRow row in dataGridViewManualOrder.Rows)
             //{

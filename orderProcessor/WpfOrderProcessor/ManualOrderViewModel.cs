@@ -5,6 +5,7 @@ using System.Linq;
 using System.Runtime.CompilerServices;
 using System.Text;
 using System.Threading.Tasks;
+using System.Windows.Input;
 
 namespace WpfOrderProcessor
 {
@@ -20,6 +21,8 @@ namespace WpfOrderProcessor
         private long sequenceNumber;
         private int quantity;
         private double amount;
+        private string sellerMemo;
+        private ICommand addOrderCommand;
 
         public ManualOrderViewModel(Controller controller)
         {
@@ -28,6 +31,14 @@ namespace WpfOrderProcessor
             Users = controller.GetDistinctUsers();
             merchandises = controller.GetAllMerchandises();
             sequenceNumber = controller.GetNextManualOrderSequnceNumber();
+        }
+
+        public event PropertyChangedEventHandler PropertyChanged;
+        // Create the OnPropertyChanged method to raise the event
+        // The calling member's name will be used as the parameter.
+        protected void OnPropertyChanged([CallerMemberName] string name = null)
+        {
+            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(name));
         }
 
         public List<ManualOrder> ManualOrders
@@ -138,6 +149,54 @@ namespace WpfOrderProcessor
             }
         }
 
+        public string SellerMemo
+        {
+            get { return sellerMemo; }
+            set
+            {
+                if (sellerMemo != value)
+                {
+                    sellerMemo = value;
+                    OnPropertyChanged();
+                }
+            }
+        }
+
+        public bool ValidateOrder(out List<string> errors)
+        {
+            errors = new List<string>();
+            if (String.IsNullOrEmpty(Buyer) || String.IsNullOrEmpty(Receiver))
+            {
+                errors.Add("请选择用户名");
+            }
+            if (String.IsNullOrEmpty(MerchandiseName))
+            {
+                errors.Add("请选择商品名");
+            }
+
+            return (errors.Count == 0);
+        }
+
+        public bool AddOrder(out List<string> errors)
+        {
+            if (!ValidateOrder(out errors))
+                return false;
+
+            Order order = new Order
+            {
+                SequenceNumber = sequenceNumber,
+                Buyer = Buyer,
+                Receiver = Receiver,
+                MerchandiseName = MerchandiseName,
+                Quantity = Quantity,
+                Amount = Amount,
+                SellerMemo = SellerMemo == null ? "" : SellerMemo.Trim()
+            };
+
+            controller.AddManualOrder(order);
+            return true;
+        }
+
         public void FilterUsers(string userName)
         {
             string search = userName.Trim();
@@ -150,12 +209,17 @@ namespace WpfOrderProcessor
             Merchandises = controller.GetAllMerchandises().Where(m => m.OriginalName.Contains(search)).ToList();
         }
 
-        public event PropertyChangedEventHandler PropertyChanged;
-        // Create the OnPropertyChanged method to raise the event
-        // The calling member's name will be used as the parameter.
-        protected void OnPropertyChanged([CallerMemberName] string name = null)
+        public ICommand AddOrderCommand
         {
-            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(name));
+            get 
+            {
+                if (addOrderCommand == null)
+                    addOrderCommand = new AddOrderCommand();
+                return addOrderCommand;
+            }
+
+            set { addOrderCommand = value; }
         }
+
     }
 }

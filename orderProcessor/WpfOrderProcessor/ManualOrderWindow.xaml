@@ -19,7 +19,6 @@
                 <Setter.Value>
                     <ControlTemplate>
                         <DockPanel LastChildFill="True">
-                            <TextBlock DockPanel.Dock="Right" VerticalAlignment="Center" Foreground="Red" FontSize="12pt">*</TextBlock>
                             <Border BorderBrush="Red" BorderThickness="1">
                                 <AdornedElementPlaceholder />
                             </Border>
@@ -36,7 +35,8 @@
             </Style.Triggers>
         </Style>
     </Window.Resources>
-
+    
+    
     <Grid Name="RootGrid">
         <Grid.ColumnDefinitions>
             <ColumnDefinition Width="*"/>
@@ -98,20 +98,53 @@
             </Grid.RowDefinitions>
             
             <Label Grid.Row="0" Grid.Column="0" Content="接龙号："/>
-            <TextBox Grid.Row="1" Grid.Column="0" Text="{Binding SequenceNumber}" IsReadOnly="True"/>
+            <TextBox Name="TbSequenceNumber" Grid.Row="1" Grid.Column="0" IsReadOnly="True">
+                <TextBox.Text>
+                    <Binding Path="SequenceNumber">
+                        <Binding.ValidationRules>
+                            <local:ValueRequiredValidationRule/>
+                        </Binding.ValidationRules>
+                    </Binding>
+                </TextBox.Text>
+            </TextBox>
+
             <Label Grid.Row="0" Grid.Column="1" Content="购买人："/>
-            <TextBox Grid.Row="1" Grid.Column="1" Text="{Binding Buyer}" IsReadOnly="True"/>
+            <TextBox Name="TbBuyer" Grid.Row="1" Grid.Column="1" IsReadOnly="True">
+                <TextBox.Text>
+                    <Binding Path="Buyer">
+                        <Binding.ValidationRules>
+                            <local:ValueRequiredValidationRule/>
+                        </Binding.ValidationRules>
+                    </Binding>
+                </TextBox.Text>
+            </TextBox>
             <Label Grid.Row="0" Grid.Column="2" Content="收货人："/>
-            <TextBox Grid.Row="1" Grid.Column="2" Text="{Binding Receiver}" IsReadOnly="True"/>
+            <TextBox Name="TbReceiver" Grid.Row="1" Grid.Column="2" IsReadOnly="True">
+                <TextBox.Text>
+                    <Binding Path="Receiver">
+                        <Binding.ValidationRules>
+                            <local:ValueRequiredValidationRule/>
+                        </Binding.ValidationRules>
+                    </Binding>
+                </TextBox.Text>
+            </TextBox>
             <Label Grid.Row="0" Grid.Column="3" Content="商品名称："/>
-            <TextBox Grid.Row="1" Grid.Column="3" Text="{Binding MerchandiseName}" IsReadOnly="True"/>
+            <TextBox Name="TbMerchandiseName" Grid.Row="1" Grid.Column="3" IsReadOnly="True">
+                <TextBox.Text>
+                    <Binding Path="MerchandiseName">
+                        <Binding.ValidationRules>
+                            <local:ValueRequiredValidationRule/>
+                        </Binding.ValidationRules>
+                    </Binding>
+                </TextBox.Text>
+            </TextBox>
 
             <Label Grid.Row="2" Grid.Column="0" Content="数量："/>
             <TextBox Name="TbQuantity" Grid.Row="3" Grid.Column="0">
                 <TextBox.Text>
-                    <Binding Path="Quantity">
+                    <Binding Path="Quantity" UpdateSourceTrigger="PropertyChanged">
                         <Binding.ValidationRules>
-                            <local:IntegerValidationRule/>
+                            <local:IntegerValidationRule ValidationStep="RawProposedValue"/>
                         </Binding.ValidationRules>
                     </Binding>
                 </TextBox.Text>
@@ -127,7 +160,7 @@
                 </TextBox.Text>
             </TextBox>
             <Label Grid.Row="2" Grid.Column="2" Content="群主备注：" Grid.ColumnSpan="2"/>
-            <TextBox Name="TbSellerMemo" Grid.Row="3" Grid.Column="2" Grid.ColumnSpan="2"/>
+            <TextBox Text="{Binding SellerMemo}" Name="TbSellerMemo" Grid.Row="3" Grid.Column="2" Grid.ColumnSpan="2"/>
 
         </Grid>
         <Grid Grid.Row="5" Margin="10,0,10,10">
@@ -140,8 +173,28 @@
             <Grid.RowDefinitions>
                 <RowDefinition Height="Auto"/>
             </Grid.RowDefinitions>
-            <Button Name="BtnAddOrder" Click="BtnAddOrder_Click" Content="添加" Grid.Column="1" Width="75" HorizontalAlignment="Right"/>
-            <Button Content="存盘" Grid.Column="2" Width="75" HorizontalAlignment="Right"/>
+            <Button Name="BtnAddOrder" Command="{Binding Path=AddOrderCommand}" Content="添加" Grid.Column="1" Width="75" HorizontalAlignment="Right">
+                <Button.Style>
+                    <Style TargetType="Button">
+                        <Setter Property="IsEnabled" Value="False"/>
+                        <Style.Triggers>
+                            <MultiDataTrigger>
+                                <MultiDataTrigger.Conditions>
+                                    <Condition Binding="{Binding Path=(Validation.HasError), ElementName=TbQuantity}" Value="False"/>
+                                    <Condition Binding="{Binding Path=(Validation.HasError), ElementName=TbAmount}" Value="False"/>
+                                    <Condition Binding="{Binding Path=(Validation.HasError), ElementName=TbBuyer}" Value="False"/>
+                                    <Condition Binding="{Binding Path=(Validation.HasError), ElementName=TbReceiver}" Value="False"/>
+                                    <Condition Binding="{Binding Path=(Validation.HasError), ElementName=TbMerchandiseName}" Value="False"/>
+                                </MultiDataTrigger.Conditions>
+                                <Setter Property="IsEnabled" Value="True"/>
+                            </MultiDataTrigger>
+                        </Style.Triggers>
+                    </Style>
+                </Button.Style>
+
+            </Button>
+            <Button Content="存盘" Grid.Column="2" Width="75" HorizontalAlignment="Right">
+            </Button>
             <Button Content="关闭" Grid.Column="3" Width="75" HorizontalAlignment="Right"/>
         </Grid>
         

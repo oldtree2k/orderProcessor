@@ -87,6 +87,7 @@
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </ApplicationDefinition>
+    <Compile Include="AddOrderCommand.cs" />
     <Compile Include="Controller.cs" />
     <Compile Include="DataGrideNumericColumn.cs" />
     <Compile Include="DispatchOrderSheet.cs" />
@@ -112,6 +113,7 @@
     <Compile Include="UnarrivedMerchandiseViewModel.cs" />
     <Compile Include="UnarrivedOrderSheet.cs" />
     <Compile Include="User.cs" />
+    <Compile Include="ValueRequiredValidationRule.cs" />
     <Compile Include="XlsxReader.cs" />
     <Compile Include="XlsxWriter.cs" />
     <Page Include="MainWindow.xaml">
