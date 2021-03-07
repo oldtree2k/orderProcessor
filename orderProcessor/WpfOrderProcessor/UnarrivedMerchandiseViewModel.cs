@@ -13,13 +13,21 @@ namespace WpfOrderProcessor
             this.controller = controller;
             var selectedUnarrivedMerchandises = controller.GetUnarrivedMerchandises();
             var merchandises = controller.GetAllMerchandises().Select(m =>
-                                new UnarrivedMerchandise
-                                {
-                                    NotArrived = selectedUnarrivedMerchandises.ContainsKey(m.OriginalName),
-                                    Name = m.OriginalName,
-                                    ArrivedQuantity = selectedUnarrivedMerchandises.ContainsKey(m.OriginalName) ? selectedUnarrivedMerchandises[m.OriginalName] : 0
-                                }
-                                );
+            {
+                int arrivedQuantity = 0;
+                bool notArrived = false;
+                if (selectedUnarrivedMerchandises.ContainsKey(m.OriginalName))
+                {
+                    arrivedQuantity = selectedUnarrivedMerchandises[m.OriginalName];
+                    notArrived = true;
+                }
+                return new UnarrivedMerchandise
+                {
+                    NotArrived = notArrived,
+                    Name = m.OriginalName,
+                    ArrivedQuantity = arrivedQuantity
+                };
+            });
             unarrivedMerchandises = new ObservableCollection<UnarrivedMerchandise>(merchandises);
         }
 
