@@ -5,22 +5,145 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:WpfOrderProcessor"
         mc:Ignorable="d"
-        Title="ManualOrderWindow" Height="450" Width="800">
+        Title="ManualOrderWindow" Height="600" Width="800" MinHeight="500" MinWidth="600">
+    <Window.Resources>
+        <ControlTemplate x:Key="ValidationTemplate">
+            <DockPanel>
+                <TextBlock Foreground="Red" FontSize="20">!</TextBlock>
+                <AdornedElementPlaceholder/>
+            </DockPanel>
+        </ControlTemplate>
+
+        <Style TargetType="{x:Type TextBox}">
+            <Setter Property="Validation.ErrorTemplate">
+                <Setter.Value>
+                    <ControlTemplate>
+                        <DockPanel LastChildFill="True">
+                            <TextBlock DockPanel.Dock="Right" VerticalAlignment="Center" Foreground="Red" FontSize="12pt">*</TextBlock>
+                            <Border BorderBrush="Red" BorderThickness="1">
+                                <AdornedElementPlaceholder />
+                            </Border>
+                        </DockPanel>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+            <Style.Triggers>
+                <Trigger Property="Validation.HasError" Value="True">
+                    <Setter Property="ToolTip"
+                        Value="{Binding RelativeSource={RelativeSource Self}, 
+                               Path=(Validation.Errors)[0].ErrorContent}"/> 
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+    </Window.Resources>
+
     <Grid Name="RootGrid">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
         <Grid.RowDefinitions>
-            <RowDefinition Height="4*"/>
+            <RowDefinition Height="5*"/>
             <RowDefinition Height="5"/>
-            <RowDefinition Height="1*"/>
+            <RowDefinition Height="5*"/>
             <RowDefinition Height="5"/>
-            <RowDefinition Height="6*"/>
-            <RowDefinition Height="5"/>
-            <RowDefinition Height="4*"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
-        <DataGrid Grid.Row="0"></DataGrid>
+        <DataGrid Grid.Row="0" Grid.ColumnSpan="2" Margin="10,10,10.,10"></DataGrid>
         <Separator Grid.Row="1" HorizontalAlignment="Stretch" VerticalAlignment="Stretch"/>
+        <Grid Grid.Row="2" Margin="10,5,10,5" Grid.ColumnSpan="2">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="5*"/>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="5*"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+            <Label Grid.Row="0" Grid.Column="0" Content="查询用户：" HorizontalAlignment="Left" VerticalAlignment="Top"/>
+            <TextBox Name="TbUser" Grid.Row="1" Grid.Column="0" HorizontalAlignment="Stretch" TextChanged="TbUser_TextChanged" />
+            <Button Name="BtnNewUser" Click="BtnNewUser_Click" Grid.Row="1" Grid.Column="1" Content="新用户" HorizontalAlignment="Stretch"/>
+            <DataGrid Name="DgdUser" ItemsSource="{Binding Users}" MouseDoubleClick="DgdUser_MouseDoubleClick" Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="2" IsReadOnly="True" AutoGenerateColumns="False" SelectionMode="Single">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="购买人" Binding="{Binding Path=Buyer}" Width="*"/>
+                    <DataGridTextColumn Header="收货人" Binding="{Binding Path=Receiver}" Width="*"/>
+                </DataGrid.Columns>
+            </DataGrid>
+            
+            <Label Grid.Row="0" Grid.Column="2" Content="查询商品：" HorizontalAlignment="Left" VerticalAlignment="Top"/>
+            <TextBox Name="TbMerchandise" TextChanged="TbMerchandise_TextChanged"  Grid.Row="1" Grid.Column="2" HorizontalAlignment="Stretch"/>
+            <Button Name="BtnNewMerchandise" Click="BtnNewMerchandise_Click" Grid.Row="1" Grid.Column="3" Content="新商品" HorizontalAlignment="Stretch"/>
+            <DataGrid Name="DgdMerchandise" ItemsSource="{Binding Merchandises}" MouseDoubleClick="DgdMerchandise_MouseDoubleClick" Grid.Row="2" Grid.Column="2" Grid.ColumnSpan="2" IsReadOnly="True" AutoGenerateColumns="False" SelectionMode="Single">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="商品名称" Binding="{Binding Path=OriginalName}" Width="*"/>
+                </DataGrid.Columns>
+            </DataGrid>
+        </Grid>
         <Separator Grid.Row="3" HorizontalAlignment="Stretch" VerticalAlignment="Stretch"/>
-        <Separator Grid.Row="5" HorizontalAlignment="Stretch" VerticalAlignment="Stretch"/>
+        <Grid Grid.Row="4" Margin="10,5,10,10">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="1*"/>
+                <ColumnDefinition Width="3*"/>
+                <ColumnDefinition Width="3*"/>
+                <ColumnDefinition Width="8*"/>
+            </Grid.ColumnDefinitions>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+            
+            <Label Grid.Row="0" Grid.Column="0" Content="接龙号："/>
+            <TextBox Grid.Row="1" Grid.Column="0" Text="{Binding SequenceNumber}" IsReadOnly="True"/>
+            <Label Grid.Row="0" Grid.Column="1" Content="购买人："/>
+            <TextBox Grid.Row="1" Grid.Column="1" Text="{Binding Buyer}" IsReadOnly="True"/>
+            <Label Grid.Row="0" Grid.Column="2" Content="收货人："/>
+            <TextBox Grid.Row="1" Grid.Column="2" Text="{Binding Receiver}" IsReadOnly="True"/>
+            <Label Grid.Row="0" Grid.Column="3" Content="商品名称："/>
+            <TextBox Grid.Row="1" Grid.Column="3" Text="{Binding MerchandiseName}" IsReadOnly="True"/>
 
+            <Label Grid.Row="2" Grid.Column="0" Content="数量："/>
+            <TextBox Name="TbQuantity" Grid.Row="3" Grid.Column="0">
+                <TextBox.Text>
+                    <Binding Path="Quantity">
+                        <Binding.ValidationRules>
+                            <local:IntegerValidationRule/>
+                        </Binding.ValidationRules>
+                    </Binding>
+                </TextBox.Text>
+            </TextBox>
+            <Label Grid.Row="2" Grid.Column="1" Content="金额："/>
+            <TextBox Name="TbAmount" Grid.Row="3" Grid.Column="1">
+                <TextBox.Text>
+                    <Binding Path="Amount">
+                        <Binding.ValidationRules>
+                            <local:DoubleValidationRule/>
+                        </Binding.ValidationRules>
+                    </Binding>
+                </TextBox.Text>
+            </TextBox>
+            <Label Grid.Row="2" Grid.Column="2" Content="群主备注：" Grid.ColumnSpan="2"/>
+            <TextBox Name="TbSellerMemo" Grid.Row="3" Grid.Column="2" Grid.ColumnSpan="2"/>
 
+        </Grid>
+        <Grid Grid.Row="5" Margin="10,0,10,10">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="4*"/>
+                <ColumnDefinition Width="1*"/>
+                <ColumnDefinition Width="1*"/>
+                <ColumnDefinition Width="1*"/>
+            </Grid.ColumnDefinitions>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+            <Button Name="BtnAddOrder" Click="BtnAddOrder_Click" Content="添加" Grid.Column="1" Width="75" HorizontalAlignment="Right"/>
+            <Button Content="存盘" Grid.Column="2" Width="75" HorizontalAlignment="Right"/>
+            <Button Content="关闭" Grid.Column="3" Width="75" HorizontalAlignment="Right"/>
+        </Grid>
+        
     </Grid>
 </Window>

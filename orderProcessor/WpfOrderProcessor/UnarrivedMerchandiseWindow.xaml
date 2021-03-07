@@ -14,7 +14,7 @@
         </Grid.RowDefinitions>
 
         <Label Grid.Row="0" Content="请选择未到货商品（取消商品和订单请输入-1）：" Margin="10,10,10,0" HorizontalAlignment="Left" VerticalAlignment="Top"/>
-        <DataGrid ItemsSource="{Binding UnarrivedMerchandises}" Name="DgdMerchandise" Grid.Row="1" HorizontalAlignment="Stretch" Margin="10,10,10,0" VerticalAlignment="Stretch" AutoGenerateColumns="False">
+        <DataGrid ItemsSource="{Binding UnarrivedMerchandises}" Name="DgdMerchandise" Grid.Row="1" HorizontalAlignment="Stretch" Margin="10,0,10,0" VerticalAlignment="Stretch" AutoGenerateColumns="False">
             <DataGrid.Columns>
                 <DataGridCheckBoxColumn Header="未到" Binding="{Binding Path=NotArrived}" Width="35" MinWidth="35"/>
                 <local:DataGridNumericColumn Header="到货数量" Binding="{Binding Path=ArrivedQuantity}" Width="60" MinWidth="60"/>

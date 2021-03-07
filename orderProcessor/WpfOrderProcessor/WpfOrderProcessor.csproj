@@ -90,14 +90,18 @@
     <Compile Include="Controller.cs" />
     <Compile Include="DataGrideNumericColumn.cs" />
     <Compile Include="DispatchOrderSheet.cs" />
+    <Compile Include="DoubleValidationRule.cs" />
     <Compile Include="FileNamesWorksheetNames.cs" />
+    <Compile Include="IntegerValidationRule.cs" />
     <Compile Include="MainViewModel.cs" />
     <Compile Include="ManualOrder.cs" />
+    <Compile Include="ManualOrderViewModel.cs" />
     <Compile Include="ManualOrderWindow.xaml.cs">
       <DependentUpon>ManualOrderWindow.xaml</DependentUpon>
     </Compile>
     <Compile Include="Merchandise.cs" />
     <Compile Include="MerchandiseOrderSheet.cs" />
+    <Compile Include="NumberValidator.cs" />
     <Compile Include="Order.cs" />
     <Compile Include="OrderProcessor.cs" />
     <Compile Include="OrderSheet.cs" />

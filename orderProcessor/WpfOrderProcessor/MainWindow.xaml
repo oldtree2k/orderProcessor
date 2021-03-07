@@ -4,14 +4,14 @@
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:WpfOrderProcessor"
-        Title="订单处理" Height="500" Width="600" MinHeight="500" MinWidth="600">
+        Title="订单处理" Height="580" Width="700" MinHeight="500" MinWidth="600">
     <Grid Name="RootGrid">
         <Grid.ColumnDefinitions>
             <ColumnDefinition Width="4*"/>
             <ColumnDefinition/>
         </Grid.ColumnDefinitions>
         <Grid.RowDefinitions>
-            <RowDefinition Height="4*"/>
+            <RowDefinition Height="Auto"/>
             <RowDefinition Height="5"/>
             <RowDefinition Height="1*"/>
             <RowDefinition Height="5"/>
@@ -19,37 +19,37 @@
             <RowDefinition Height="5"/>
             <RowDefinition Height="1*"/>
         </Grid.RowDefinitions>
-        <Grid Grid.Row="0" Grid.Column="0" Margin="10,10,10,10">
+        <Grid Grid.Row="0" Grid.Column="0" Margin="10,10,10,5">
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="11*"/>
                 <ColumnDefinition/>
             </Grid.ColumnDefinitions>
             <Grid.RowDefinitions>
-                <RowDefinition Height="6*"/>
-                <RowDefinition Height="6*"/>
-                <RowDefinition Height="4*"/>
-                <RowDefinition Height="6*"/>
-                <RowDefinition Height="4*"/>
-                <RowDefinition Height="6*"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
             </Grid.RowDefinitions>
             <Label Grid.Row="0" Content="接龙程序导出文件名：" HorizontalAlignment="Stretch" VerticalAlignment="Bottom"/>
             <TextBox Name="TbWechatFileName" Text="C:\order\0224.xlsx" Grid.Row="1" HorizontalAlignment="Stretch" VerticalAlignment="Stretch"/>
             <Button Name="BtnWechatFileName" Click="BtnWechatFileName_Click" Content="..." Grid.Row="1" Grid.Column="1" HorizontalAlignment="Stretch" VerticalAlignment="Stretch"/>
-            
+
             <CheckBox Name="CbUnarrivedOrdersFromLastWeekFileName" Unchecked="CbUnarrivedOrdersFromLastWeekFileName_Unchecked" Grid.Row="2" Content="上周未到商品订单文件名：" HorizontalAlignment="Stretch" VerticalAlignment="Bottom" Checked="CbUnarrivedOrdersFromLastWeekFileName_Checked"/>
             <TextBox Name="TbUnarrivedOrdersFromLastWeekFileName" Grid.Row="3" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" IsEnabled="{Binding ElementName=CbUnarrivedOrdersFromLastWeekFileName, Path=IsChecked}"/>
             <Button Name="BtnUnarrivedOrdersFromLastWeekFileName" Click="BtnUnarrivedOrdersFromLastWeekFileName_Click" Content="..." Grid.Row="3" Grid.Column="1" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" IsEnabled="{Binding ElementName=CbUnarrivedOrdersFromLastWeekFileName, Path=IsChecked}"/>
-            
+
             <CheckBox Name="CbManualOrdersFromThisWeekFileName" Unchecked="CbManualOrdersFromThisWeekFileName_Unchecked" Checked="CbManualOrdersFromThisWeekFileName_Checked" Grid.Row="4" Content="本周手工订单文件名：" HorizontalAlignment="Stretch" VerticalAlignment="Bottom"/>
             <TextBox Name="TbManualOrdersFromThisWeekFileName" Grid.Row="5" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" IsEnabled="{Binding ElementName=CbManualOrdersFromThisWeekFileName, Path=IsChecked}"/>
             <Button Name="BtnManualOrdersFromThisWeekFileName" Click="BtnManualOrdersFromThisWeekFileName_Click" Content="..." Grid.Row="5" Grid.Column="1" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" IsEnabled="{Binding ElementName=CbManualOrdersFromThisWeekFileName, Path=IsChecked}"/>
         </Grid>
-        <Button Name="BtnReadFiles" Click="BtnReadFiles_Click" Grid.Row="0" Grid.Column="1" Content="读取文件" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" Margin="10,10,10,10"/>
+        <Button Name="BtnReadFiles" Click="BtnReadFiles_Click" Grid.Row="0" Grid.Column="1" Content="读取文件" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" Margin="10,10,10,5"/>
 
         <Separator Grid.Row="1" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" Grid.ColumnSpan="2"/>
-        <Button Name="BtnAddManualOrder" Click="BtnAddManualOrder_Click"  Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="2" Content="添加手工订单" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" Margin="10,10,10,10" IsEnabled="False"/>
+        <Button Name="BtnAddManualOrder" Click="BtnAddManualOrder_Click"  Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="2" Content="添加手工订单" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" Margin="10,5,10,5" IsEnabled="False"/>
         <Separator Grid.Row="3" HorizontalAlignment="Stretch" VerticalAlignment="Top" Grid.ColumnSpan="2"/>
-        <DataGrid Grid.Row="4" ItemsSource="{Binding UnarrivedMerchandises}" HorizontalAlignment="Stretch" Margin="10,10,10,10" VerticalAlignment="Stretch" IsReadOnly="true" AutoGenerateColumns="False">
+        <DataGrid Grid.Row="4" ItemsSource="{Binding UnarrivedMerchandises}" HorizontalAlignment="Stretch" Margin="10,5,10,5" VerticalAlignment="Stretch" IsReadOnly="true" AutoGenerateColumns="False">
             <DataGrid.Columns>
                 <local:DataGridNumericColumn Header="到货数量" Binding="{Binding Path=Value}" Width="60" MinWidth="60"/>
                 <DataGridTextColumn Header="未到商品名称" Binding="{Binding Path=Key}" IsReadOnly="True" Width="*"/>
@@ -57,6 +57,6 @@
         </DataGrid>
         <Button Name="BtnSelectUnarrivedMerchandise" Click="BtnSelectUnarrivedMerchandise_Click" Grid.Row="4" Grid.Column="1" Content="选择未到商品" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" Margin="10,10,10,10" IsEnabled="False"/>
         <Separator Grid.Row="5" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" Grid.ColumnSpan="2"/>
-        <Button Name="BtnGenerateReport" Click="BtnGenerateReport_Click"  Grid.Row="6" Grid.Column="0" Grid.ColumnSpan="2" Content="生成报表" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" Margin="10,10,10,10" IsEnabled="False"/>
+        <Button Name="BtnGenerateReport" Click="BtnGenerateReport_Click"  Grid.Row="6" Grid.Column="0" Grid.ColumnSpan="2" Content="生成报表" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" Margin="10,5,10,10" IsEnabled="False"/>
     </Grid>
 </Window>
