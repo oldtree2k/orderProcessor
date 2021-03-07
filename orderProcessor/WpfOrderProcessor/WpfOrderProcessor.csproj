@@ -88,6 +88,7 @@
       <SubType>Designer</SubType>
     </ApplicationDefinition>
     <Compile Include="Controller.cs" />
+    <Compile Include="DataGrideNumericColumn.cs" />
     <Compile Include="DispatchOrderSheet.cs" />
     <Compile Include="FileNamesWorksheetNames.cs" />
     <Compile Include="ManualOrderViewModel.cs" />

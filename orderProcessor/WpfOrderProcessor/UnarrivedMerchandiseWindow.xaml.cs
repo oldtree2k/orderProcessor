@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Collections.Immutable;
 using System.Collections.ObjectModel;
 using System.Linq;
 using System.Text;
@@ -30,6 +31,19 @@ namespace WpfOrderProcessor
             this.controller = controller;
             unarrivedMerchandiseViewModel = new UnarrivedMerchandiseViewModel(controller);
             DataContext = unarrivedMerchandiseViewModel;
+        }
+
+        private void BtnOk_Click(object sender, RoutedEventArgs e)
+        {
+            Dictionary<string, int> unarrivedMerchandises = new Dictionary<string, int>();
+            var merchandises = unarrivedMerchandiseViewModel.UnarrivedMerchandises.ToList();
+            merchandises.ForEach(m =>
+            {
+                if (m.NotArrived)
+                    unarrivedMerchandises.Add(m.Name, m.ArrivedQuantity);
+            });
+            controller.SetUnarrivedMerchandisesForThisWeek(unarrivedMerchandises.ToImmutableDictionary());
+            this.Close();
         }
     }
 }
