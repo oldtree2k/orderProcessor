@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace WpfOrderProcessor
 {
-    public class ManualOrderViewModel
+    public class ManualOrder
     {
         public long SequenceNumber { get; }
         public string Buyer { get; }
@@ -16,7 +16,7 @@ namespace WpfOrderProcessor
         public double Amount { get; }
         public string SellerMemo { get; }
 
-        public ManualOrderViewModel(Order order)
+        public ManualOrder(Order order)
         {
             this.SequenceNumber = order.SequenceNumber;
             this.Buyer = order.Buyer;

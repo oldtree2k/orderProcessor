@@ -1,0 +1,26 @@
+﻿<Window x:Class="WpfOrderProcessor.ManualOrderWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:WpfOrderProcessor"
+        mc:Ignorable="d"
+        Title="ManualOrderWindow" Height="450" Width="800">
+    <Grid Name="RootGrid">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="4*"/>
+            <RowDefinition Height="5"/>
+            <RowDefinition Height="1*"/>
+            <RowDefinition Height="5"/>
+            <RowDefinition Height="6*"/>
+            <RowDefinition Height="5"/>
+            <RowDefinition Height="4*"/>
+        </Grid.RowDefinitions>
+        <DataGrid Grid.Row="0"></DataGrid>
+        <Separator Grid.Row="1" HorizontalAlignment="Stretch" VerticalAlignment="Stretch"/>
+        <Separator Grid.Row="3" HorizontalAlignment="Stretch" VerticalAlignment="Stretch"/>
+        <Separator Grid.Row="5" HorizontalAlignment="Stretch" VerticalAlignment="Stretch"/>
+
+
+    </Grid>
+</Window>
