@@ -13,7 +13,8 @@ namespace WpfOrderProcessor
         public override ValidationResult Validate(object value, CultureInfo cultureInfo)
         {
             ValidationResult result = new ValidationResult(true, null);
-            if (String.IsNullOrEmpty((string)value))
+            string stringValue = (string)value;
+            if (String.IsNullOrEmpty(stringValue) || stringValue.Trim() == "")
                 result = new ValidationResult(false, "不能为空");
             return result;
         }
