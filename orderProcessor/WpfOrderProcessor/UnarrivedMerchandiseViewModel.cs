@@ -4,13 +4,14 @@ using System.Collections.Immutable;
 using System.Collections.ObjectModel;
 using System.ComponentModel;
 using System.Linq;
+using System.Runtime.CompilerServices;
 
 namespace WpfOrderProcessor
 {
     public class UnarrivedMerchandiseViewModel : INotifyPropertyChanged
     {
         private readonly Controller controller = Controller.GetInstance();
-        private readonly ObservableCollection<UnarrivedMerchandise> unarrivedMerchandises;
+        private ObservableCollection<UnarrivedMerchandise> unarrivedMerchandises;
         public UnarrivedMerchandiseViewModel()
         {
             var selectedUnarrivedMerchandises = controller.GetUnarrivedMerchandisesForThisWeek();
@@ -30,7 +31,7 @@ namespace WpfOrderProcessor
                     ArrivedQuantity = arrivedQuantity
                 };
             });
-            unarrivedMerchandises = new ObservableCollection<UnarrivedMerchandise>(merchandises);
+            UnarrivedMerchandises = new ObservableCollection<UnarrivedMerchandise>(merchandises);
         }
 
         internal void SaveUnarrivedMerchandise()
@@ -51,9 +52,21 @@ namespace WpfOrderProcessor
             {
                 return unarrivedMerchandises;
             }
+            set 
+            {
+                unarrivedMerchandises = value;
+                OnPropertyChanged();
+            }
         }
 
         public event PropertyChangedEventHandler PropertyChanged;
-        
+
+        // Create the OnPropertyChanged method to raise the event
+        // The calling member's name will be used as the parameter.
+        protected void OnPropertyChanged([CallerMemberName] string name = null)
+        {
+            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(name));
+        }
+
     }
 }
