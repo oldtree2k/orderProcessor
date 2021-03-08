@@ -1,6 +1,7 @@
 ﻿using Microsoft.Win32;
 using System;
 using System.Collections.Generic;
+using System.Collections.Immutable;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -46,6 +47,7 @@ namespace WpfOrderProcessor
             string wechatFileName = TbWechatFileName.Text;
             string unarrivedOrdersFromLastWeekFileName = TbUnarrivedOrdersFromLastWeekFileName.Text;
             string manualOrdersFromThisWeekFileName = TbManualOrdersFromThisWeekFileName.Text;
+            mainViewModel.UnarrivedMerchandises = ImmutableDictionary<string, int>.Empty;
 
             if (!controller.LoadFiles(wechatFileName, unarrivedOrdersFromLastWeekFileName, manualOrdersFromThisWeekFileName))
             {
