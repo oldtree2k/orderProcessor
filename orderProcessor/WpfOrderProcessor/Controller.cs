@@ -99,7 +99,7 @@ namespace WpfOrderProcessor
             this.unarrivedMerchandisesForThisWeek = unarrivedMerchandisesForThisWeek;
         }
 
-        public ImmutableDictionary<string, int> GetUnarrivedMerchandises()
+        public ImmutableDictionary<string, int> GetUnarrivedMerchandisesForThisWeek()
         {
             return unarrivedMerchandisesForThisWeek;
         }

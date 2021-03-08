@@ -9,12 +9,11 @@ namespace WpfOrderProcessor
 {
     public class UnarrivedMerchandiseViewModel : INotifyPropertyChanged
     {
-        private readonly Controller controller;
+        private readonly Controller controller = Controller.GetInstance();
         private readonly ObservableCollection<UnarrivedMerchandise> unarrivedMerchandises;
-        public UnarrivedMerchandiseViewModel(Controller controller)
+        public UnarrivedMerchandiseViewModel()
         {
-            this.controller = controller;
-            var selectedUnarrivedMerchandises = controller.GetUnarrivedMerchandises();
+            var selectedUnarrivedMerchandises = controller.GetUnarrivedMerchandisesForThisWeek();
             var merchandises = controller.GetAllMerchandises().Select(m =>
             {
                 int arrivedQuantity = 0;

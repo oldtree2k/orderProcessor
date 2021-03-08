@@ -11,7 +11,7 @@ namespace WpfOrderProcessor
 {
     public class ManualOrderViewModel : INotifyPropertyChanged
     {
-        private readonly Controller controller;
+        private readonly Controller controller = Controller.GetInstance();
         private List<ManualOrder> manualOrders;
         private List<User> users;
         private List<Merchandise> merchandises;
@@ -23,9 +23,8 @@ namespace WpfOrderProcessor
         private double amount;
         private string sellerMemo;
 
-        public ManualOrderViewModel(Controller controller)
+        public ManualOrderViewModel()
         {
-            this.controller = controller;
             ManualOrders = controller.GetManualOrders().Select(o=> new ManualOrder(o)).ToList();
             Users = controller.GetDistinctUsers();
             merchandises = controller.GetAllMerchandises();

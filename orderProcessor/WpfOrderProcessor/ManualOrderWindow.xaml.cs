@@ -22,10 +22,10 @@ namespace WpfOrderProcessor
     {
         private readonly ManualOrderViewModel manualOrderViewModel;
 
-        public ManualOrderWindow(Controller controller)
+        public ManualOrderWindow()
         {
             InitializeComponent();
-            manualOrderViewModel = new ManualOrderViewModel(controller);
+            manualOrderViewModel = new ManualOrderViewModel();
             DataContext = manualOrderViewModel;
 
         }

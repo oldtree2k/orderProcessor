@@ -22,7 +22,6 @@ namespace WpfOrderProcessor
     /// </summary>
     public partial class MainWindow : Window
     {
-        private readonly Controller controller = Controller.GetInstance();
         private readonly MainViewModel mainViewModel;
 
         public MainWindow()
@@ -49,7 +48,7 @@ namespace WpfOrderProcessor
             string manualOrdersFromThisWeekFileName = TbManualOrdersFromThisWeekFileName.Text;
             mainViewModel.UnarrivedMerchandises = ImmutableDictionary<string, int>.Empty;
 
-            if (!controller.LoadFiles(wechatFileName, unarrivedOrdersFromLastWeekFileName, manualOrdersFromThisWeekFileName))
+            if (!mainViewModel.LoadFiles(wechatFileName, unarrivedOrdersFromLastWeekFileName, manualOrdersFromThisWeekFileName))
             {
                 MessageBox.Show("请选择正确的文件！");
                 SetButtonsToForceReadFilesAgain();
@@ -137,13 +136,13 @@ namespace WpfOrderProcessor
 
         private void BtnAddManualOrder_Click(object sender, RoutedEventArgs e)
         {
-            new ManualOrderWindow(controller).ShowDialog();
+            new ManualOrderWindow().ShowDialog();
         }
 
         private void BtnSelectUnarrivedMerchandise_Click(object sender, RoutedEventArgs e)
         {
-            new UnarrivedMerchandiseWindow(controller).ShowDialog();
-            mainViewModel.UnarrivedMerchandises = controller.GetUnarrivedMerchandises();
+            new UnarrivedMerchandiseWindow().ShowDialog();
+            mainViewModel.ReloadUnarrivedMerchandiesesForThisWeek();
         }
 
         private void BtnGenerateReport_Click(object sender, RoutedEventArgs e)
@@ -154,7 +153,7 @@ namespace WpfOrderProcessor
             Task.Factory.StartNew(() =>
             {
                 DateTime start = DateTime.Now;
-                controller.Process();
+                mainViewModel.Process();
                 long processTime = (long)((DateTime.Now - start).TotalSeconds);
                 MessageBox.Show(processTime.ToString());
                 this.Dispatcher.Invoke(() => 

@@ -23,11 +23,11 @@ namespace WpfOrderProcessor
     {
         private readonly UnarrivedMerchandiseViewModel unarrivedMerchandiseViewModel;
 
-        public UnarrivedMerchandiseWindow(Controller controller)
+        public UnarrivedMerchandiseWindow()
         {
             InitializeComponent();
 
-            unarrivedMerchandiseViewModel = new UnarrivedMerchandiseViewModel(controller);
+            unarrivedMerchandiseViewModel = new UnarrivedMerchandiseViewModel();
             DataContext = unarrivedMerchandiseViewModel;
         }
 
