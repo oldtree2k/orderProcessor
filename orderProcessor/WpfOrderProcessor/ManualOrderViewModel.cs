@@ -168,14 +168,14 @@ namespace WpfOrderProcessor
         public bool ValidateOrder(out List<string> errors)
         {
             errors = new List<string>();
-            if (String.IsNullOrEmpty(Buyer) || String.IsNullOrEmpty(Receiver))
-            {
-                errors.Add("请选择购买人和收货人");
-            }
-            if (String.IsNullOrEmpty(MerchandiseName))
-            {
-                errors.Add("请选择商品名");
-            }
+            if (String.IsNullOrWhiteSpace(Buyer))
+                errors.Add("请输入购买人");
+
+            if (String.IsNullOrWhiteSpace(Receiver))
+                errors.Add("请输入收货人");
+
+            if (String.IsNullOrWhiteSpace(MerchandiseName))
+                errors.Add("请输入商品名");
 
             return (errors.Count == 0);
         }
@@ -188,9 +188,9 @@ namespace WpfOrderProcessor
             Order order = new Order
             {
                 SequenceNumber = sequenceNumber,
-                Buyer = Buyer,
-                Receiver = Receiver,
-                MerchandiseName = MerchandiseName,
+                Buyer = Buyer.Trim(),
+                Receiver = Receiver.Trim(),
+                MerchandiseName = MerchandiseName.Trim(),
                 Quantity = Quantity,
                 Amount = Amount,
                 SellerMemo = SellerMemo == null ? "" : SellerMemo.Trim()
