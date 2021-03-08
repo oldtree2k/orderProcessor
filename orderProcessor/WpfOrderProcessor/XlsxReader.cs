@@ -30,7 +30,7 @@ namespace WpfOrderProcessor
                 orders = new List<Order>();
             else
                 if (File.Exists(fileName))
-                orders = LoadFile(fileName, sheetName);
+                    orders = LoadFile(fileName, sheetName);
 
             return orders;
         }

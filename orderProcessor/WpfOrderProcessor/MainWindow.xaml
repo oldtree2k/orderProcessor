@@ -5,6 +5,9 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:WpfOrderProcessor"
         Title="订单处理" Height="580" Width="700" MinHeight="500" MinWidth="600">
+    <Window.DataContext>
+        <local:MainViewModel/>
+    </Window.DataContext>
     <Grid Name="RootGrid">
         <Grid.ColumnDefinitions>
             <ColumnDefinition Width="4*"/>
@@ -52,7 +55,7 @@
         <DataGrid Grid.Row="4" ItemsSource="{Binding UnarrivedMerchandises}" HorizontalAlignment="Stretch" Margin="10,5,10,5" VerticalAlignment="Stretch" IsReadOnly="true" AutoGenerateColumns="False">
             <DataGrid.Columns>
                 <local:DataGridNumericColumn Header="到货数量" Binding="{Binding Path=Value}" Width="60" MinWidth="60"/>
-                <DataGridTextColumn Header="未到商品名称" Binding="{Binding Path=Key}" IsReadOnly="True" Width="*"/>
+                <DataGridTextColumn Header="本周未到商品名称" Binding="{Binding Path=Key}" IsReadOnly="True" Width="*"/>
             </DataGrid.Columns>
         </DataGrid>
         <Button Name="BtnSelectUnarrivedMerchandise" Click="BtnSelectUnarrivedMerchandise_Click" Grid.Row="4" Grid.Column="1" Content="选择未到商品" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" Margin="10,10,10,10" IsEnabled="False"/>
