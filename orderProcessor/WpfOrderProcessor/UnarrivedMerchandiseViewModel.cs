@@ -1,4 +1,7 @@
-﻿using System.Collections.ObjectModel;
+﻿using System;
+using System.Collections.Generic;
+using System.Collections.Immutable;
+using System.Collections.ObjectModel;
 using System.ComponentModel;
 using System.Linq;
 
@@ -29,6 +32,18 @@ namespace WpfOrderProcessor
                 };
             });
             unarrivedMerchandises = new ObservableCollection<UnarrivedMerchandise>(merchandises);
+        }
+
+        internal void SaveUnarrivedMerchandise()
+        {
+            Dictionary<string, int> unarrivedMerchandises = new Dictionary<string, int>();
+            UnarrivedMerchandises.ToList().ForEach(m =>
+            {
+                if (m.NotArrived)
+                    unarrivedMerchandises.Add(m.Name, m.ArrivedQuantity);
+            });
+            controller.SetUnarrivedMerchandisesForThisWeek(unarrivedMerchandises.ToImmutableDictionary());
+
         }
 
         public ObservableCollection<UnarrivedMerchandise> UnarrivedMerchandises
