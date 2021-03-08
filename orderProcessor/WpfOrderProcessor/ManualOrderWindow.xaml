@@ -64,10 +64,8 @@
         <Separator Grid.Row="1" HorizontalAlignment="Stretch" VerticalAlignment="Stretch"/>
         <Grid Grid.Row="2" Margin="10,5,10,5">
             <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="5*"/>
-                <ColumnDefinition Width="Auto"/>
-                <ColumnDefinition Width="5*"/>
-                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="4*"/>
+                <ColumnDefinition Width="6*"/>
             </Grid.ColumnDefinitions>
             <Grid.RowDefinitions>
                 <RowDefinition Height="Auto"/>
@@ -76,18 +74,16 @@
             </Grid.RowDefinitions>
             <Label Grid.Row="0" Grid.Column="0" Content="查询用户：" HorizontalAlignment="Left" VerticalAlignment="Top"/>
             <TextBox Name="TbSearchUser" Grid.Row="1" Grid.Column="0" HorizontalAlignment="Stretch" TextChanged="TbSearchUser_TextChanged" />
-            <Button Name="BtnNewUser" Click="BtnNewUser_Click" Grid.Row="1" Grid.Column="1" Content="新用户" HorizontalAlignment="Stretch"/>
-            <DataGrid Name="DgdUser" ItemsSource="{Binding Users}" MouseDoubleClick="DgdUser_MouseDoubleClick" Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="2" IsReadOnly="True" AutoGenerateColumns="False" SelectionMode="Single">
+            <DataGrid Name="DgdUser" ItemsSource="{Binding Users}" MouseDoubleClick="DgdUser_MouseDoubleClick" Grid.Row="2" Grid.Column="0" IsReadOnly="True" AutoGenerateColumns="False" SelectionMode="Single">
                 <DataGrid.Columns>
-                    <DataGridTextColumn Header="购买人" Binding="{Binding Path=Buyer}" Width="*"/>
+                    <DataGridTextColumn Header="购买人" Binding="{Binding Path=Buyer}" Width="Auto"/>
                     <DataGridTextColumn Header="收货人" Binding="{Binding Path=Receiver}" Width="*"/>
                 </DataGrid.Columns>
             </DataGrid>
             
-            <Label Grid.Row="0" Grid.Column="2" Content="查询商品：" HorizontalAlignment="Left" VerticalAlignment="Top"/>
-            <TextBox Name="TbSearchMerchandise" TextChanged="TbSearchMerchandise_TextChanged"  Grid.Row="1" Grid.Column="2" HorizontalAlignment="Stretch"/>
-            <Button Name="BtnNewMerchandise" Click="BtnNewMerchandise_Click" Grid.Row="1" Grid.Column="3" Content="新商品" HorizontalAlignment="Stretch"/>
-            <DataGrid Name="DgdMerchandise" ItemsSource="{Binding Merchandises}" MouseDoubleClick="DgdMerchandise_MouseDoubleClick" Grid.Row="2" Grid.Column="2" Grid.ColumnSpan="2" IsReadOnly="True" AutoGenerateColumns="False" SelectionMode="Single">
+            <Label Grid.Row="0" Grid.Column="1" Content="查询商品：" HorizontalAlignment="Left" VerticalAlignment="Top"/>
+            <TextBox Name="TbSearchMerchandise" TextChanged="TbSearchMerchandise_TextChanged"  Grid.Row="1" Grid.Column="1" HorizontalAlignment="Stretch"/>
+            <DataGrid Name="DgdMerchandise" ItemsSource="{Binding Merchandises}" MouseDoubleClick="DgdMerchandise_MouseDoubleClick" Grid.Row="2" Grid.Column="1" IsReadOnly="True" AutoGenerateColumns="False" SelectionMode="Single">
                 <DataGrid.Columns>
                     <DataGridTextColumn Header="商品名称" Binding="{Binding Path=OriginalName}" Width="*"/>
                 </DataGrid.Columns>
@@ -120,7 +116,7 @@
             </TextBox>
 
             <Label Grid.Row="0" Grid.Column="1" Content="购买人："/>
-            <TextBox Name="TbBuyer" Grid.Row="1" Grid.Column="1" IsReadOnly="True">
+            <TextBox Name="TbBuyer" Grid.Row="1" Grid.Column="1">
                 <TextBox.Text>
                     <Binding Path="Buyer" UpdateSourceTrigger="PropertyChanged" NotifyOnValidationError="True">
                         <Binding.ValidationRules>
@@ -130,7 +126,7 @@
                 </TextBox.Text>
             </TextBox>
             <Label Grid.Row="0" Grid.Column="2" Content="收货人："/>
-            <TextBox Name="TbReceiver" Grid.Row="1" Grid.Column="2" IsReadOnly="True">
+            <TextBox Name="TbReceiver" Grid.Row="1" Grid.Column="2">
                 <TextBox.Text>
                     <Binding Path="Receiver" UpdateSourceTrigger="PropertyChanged" NotifyOnValidationError="True">
                         <Binding.ValidationRules>
@@ -140,7 +136,7 @@
                 </TextBox.Text>
             </TextBox>
             <Label Grid.Row="0" Grid.Column="3" Content="商品名称："/>
-            <TextBox Name="TbMerchandiseName" Grid.Row="1" Grid.Column="3" IsReadOnly="True">
+            <TextBox Name="TbMerchandiseName" Grid.Row="1" Grid.Column="3">
                 <TextBox.Text>
                     <Binding Path="MerchandiseName" NotifyOnValidationError="True">
                         <Binding.ValidationRules>

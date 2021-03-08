@@ -47,31 +47,6 @@ namespace WpfOrderProcessor
             manualOrderViewModel.Receiver = user.Receiver;
         }
 
-        private void BtnNewUser_Click(object sender, RoutedEventArgs e)
-        {
-            string[] names = TbSearchUser.Text.Trim().Split('`');
-            if (names.Count() < 2 || names.Any(n => n.Trim().Length < 1))
-            {
-                MessageBox.Show("用户名格式：购买人姓名`收货人姓名");
-                return;
-            }
-
-            TbBuyer.Text = names[0].Trim();
-            TbReceiver.Text = names[1].Trim();
-        }
-
-        private void BtnNewMerchandise_Click(object sender, RoutedEventArgs e)
-        {
-            string newMerchandiseName = TbSearchMerchandise.Text.Trim();
-            if (newMerchandiseName.Length < 0)
-            {
-                MessageBox.Show("商品名不能为空");
-                return;
-            }
-
-            TbMerchandiseName.Text = newMerchandiseName;
-        }
-
         private void DgdMerchandise_MouseDoubleClick(object sender, MouseButtonEventArgs e)
         {
             var merchandise = (Merchandise)DgdMerchandise.SelectedItem;
