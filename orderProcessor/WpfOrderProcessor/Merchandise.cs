@@ -1,8 +1,4 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace WpfOrderProcessor
 {
@@ -21,6 +17,7 @@ namespace WpfOrderProcessor
 
             OriginalName = name;
             string temp = name.Substring(0, Math.Min(ShortNameLength, name.Length));
+            // chinese parenthesis and english parenthesis
             ShortName = GetSubStringUntilOrOriginal(GetSubStringUntilOrOriginal(temp, '('), '（');
 
             NeedWeight = (name.Contains(NeedWeightDescription));
