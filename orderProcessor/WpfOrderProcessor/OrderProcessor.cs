@@ -37,6 +37,13 @@ namespace WpfOrderProcessor
                                                     && (o.OrderStatus != OrderFinished)
                                                     && !sellerCancelledMerchandises.Contains(o.Merchandise.OriginalName));
 
+            // if same person buy same merchandise multiple times (in different order), we will merge them into the first order
+            // for example: if person P1 bought merchandise M1 2 times, first time he bought 1, second time he bought 2
+            // the program will merge them and consider P1 bought M1 1 time (with order information from 1st order) 
+            // and quantity is 3.
+            // this could also be used in situation like this: P1 bought 5 M1, then he wants to subtract 1.
+            // since he can't change quantity in wechat problem, we can create a manual order that P1 bought -1 M1
+            // the program will merge these two orders (1 wechat order, 1 manual order): P1 bought 4(5-1) M1
             var mergedOngoingOrders = ongoingOrders.GroupBy(o => new { o.Buyer, o.Receiver, o.Merchandise.OriginalName })
                 .Select(g => g.Aggregate(new Order(), (result, next) => result.Merge(next)))
                 .Where(o => o.Quantity != 0)
