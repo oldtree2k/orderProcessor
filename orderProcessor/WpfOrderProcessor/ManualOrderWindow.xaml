@@ -109,7 +109,7 @@
                 <TextBox.Text>
                     <Binding Path="SequenceNumber">
                         <Binding.ValidationRules>
-                            <local:ValueRequiredValidationRule ValidationStep="RawProposedValue"/>
+                            <local:NotWhiteSpaceValidationRule ValidationStep="RawProposedValue"/>
                         </Binding.ValidationRules>
                     </Binding>
                 </TextBox.Text>
@@ -120,7 +120,7 @@
                 <TextBox.Text>
                     <Binding Path="Buyer" UpdateSourceTrigger="PropertyChanged" NotifyOnValidationError="True">
                         <Binding.ValidationRules>
-                            <local:ValueRequiredValidationRule ValidationStep="RawProposedValue"/>
+                            <local:NotWhiteSpaceValidationRule ValidationStep="RawProposedValue"/>
                         </Binding.ValidationRules>
                     </Binding>
                 </TextBox.Text>
@@ -130,7 +130,7 @@
                 <TextBox.Text>
                     <Binding Path="Receiver" UpdateSourceTrigger="PropertyChanged" NotifyOnValidationError="True">
                         <Binding.ValidationRules>
-                            <local:ValueRequiredValidationRule ValidationStep="RawProposedValue"/>
+                            <local:NotWhiteSpaceValidationRule ValidationStep="RawProposedValue"/>
                         </Binding.ValidationRules>
                     </Binding>
                 </TextBox.Text>
@@ -140,7 +140,7 @@
                 <TextBox.Text>
                     <Binding Path="MerchandiseName" NotifyOnValidationError="True">
                         <Binding.ValidationRules>
-                            <local:ValueRequiredValidationRule ValidationStep="RawProposedValue"/>
+                            <local:NotWhiteSpaceValidationRule ValidationStep="RawProposedValue"/>
                         </Binding.ValidationRules>
                     </Binding>
                 </TextBox.Text>

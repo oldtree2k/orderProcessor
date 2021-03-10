@@ -8,13 +8,13 @@ using System.Windows.Controls;
 
 namespace WpfOrderProcessor
 {
-    class ValueRequiredValidationRule : ValidationRule
+    class NotWhiteSpaceValidationRule : ValidationRule
     {
         public override ValidationResult Validate(object value, CultureInfo cultureInfo)
         {
             ValidationResult result = new ValidationResult(true, null);
             string stringValue = (string)value;
-            if (String.IsNullOrEmpty(stringValue) || stringValue.Trim() == "")
+            if (String.IsNullOrWhiteSpace(stringValue))
                 result = new ValidationResult(false, "不能为空");
             return result;
         }
