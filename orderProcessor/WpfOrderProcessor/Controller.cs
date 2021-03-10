@@ -55,8 +55,19 @@ namespace WpfOrderProcessor
             nextManualOrderSequnceNumber = Math.Max(ManualOrderStartSequenceNumber, manualOrdersFromThisWeek.Count > 0 ? manualOrdersFromThisWeek.Max(o => o.SequenceNumber) : 0);
             // merge orders 
             List<Order> orders = MergeOrders(wechatOrdersFromThisWeek, unarrivedOrdersFromLastWeek, manualOrdersFromThisWeek).OrderBy(o => o.SequenceNumber).ToList();
-            distinctMerchandises = orders.GroupBy(order => order.Merchandise.OriginalName).Select(grp => grp.First().Merchandise).OrderBy(m => m.OriginalName).ToList();
-            distinctUsers = orders.GroupBy(o => new User { Buyer = o.Buyer, Receiver = o.Receiver }).Select(g => g.Key).OrderBy(u => u.Buyer).ToList();
+            // merge merchandises
+            var merchandisesFromOrders = orders.GroupBy(order => order.Merchandise.OriginalName).Select(grp => grp.First().Merchandise).OrderBy(m => m.OriginalName).ToList();
+            var merchandisesFromTextFile = new MerchandiseReader().ReadMerchandises();
+            merchandisesFromOrders.AddRange(merchandisesFromTextFile);
+            distinctMerchandises = merchandisesFromOrders.Distinct().ToList();
+            distinctMerchandises.Sort();
+            // merge users
+            var usersFromOrders = orders.GroupBy(o => new User { Buyer = o.Buyer, Receiver = o.Receiver }).Select(g => g.Key).OrderBy(u => u.Buyer).ToList();
+            var usersFromTextFile = new UserReader().ReadUsers();
+            usersFromOrders.AddRange(usersFromTextFile);
+            distinctUsers = usersFromOrders.Distinct().ToList();
+            distinctUsers.Sort();
+
             unarrivedMerchandisesForThisWeek = ImmutableDictionary<string, int>.Empty;
             return true;
         }
@@ -77,6 +88,8 @@ namespace WpfOrderProcessor
         public void SaveManualOrders()
         {
             xlsxWriter.WriteManualOrders(manualOrdersFromThisWeek);
+            new UserWriter().WriteUsers(distinctUsers);
+            new MerchandiseWriter().WriteMerchandises(distinctMerchandises);
         }
 
         public List<Order> GetManualOrders()
@@ -109,6 +122,8 @@ namespace WpfOrderProcessor
             var orders = MergeOrders(wechatOrdersFromThisWeek, unarrivedOrdersFromLastWeek, manualOrdersFromThisWeek);
             ProcessResult processResult = orderProcessor.Process(orders, distinctMerchandises, unarrivedMerchandisesForThisWeek);
             xlsxWriter.WriteDispatcher(processResult);
+            new UserWriter().WriteUsers(distinctUsers);
+            new MerchandiseWriter().WriteMerchandises(distinctMerchandises);
         }
 
         private List<Order> MergeOrders(List<Order> wechatOrders, List<Order> unarrivedOrderFromLastWeeks, List<Order> manualOrdersFromThisWeek)
@@ -126,7 +141,7 @@ namespace WpfOrderProcessor
 
         private void AddUser(User user)
         {
-            if (!distinctUsers.Any(u => u.Buyer == user.Buyer && u.Receiver == user.Receiver))
+            if (!distinctUsers.Contains(user))
             {
                 distinctUsers.Add(user);
                 distinctUsers.Sort();

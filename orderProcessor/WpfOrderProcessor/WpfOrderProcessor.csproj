@@ -101,10 +101,13 @@
     </Compile>
     <Compile Include="Merchandise.cs" />
     <Compile Include="MerchandiseOrderSheet.cs" />
+    <Compile Include="MerchandiseReader.cs" />
+    <Compile Include="MerchandiseWriter.cs" />
     <Compile Include="NumberValidator.cs" />
     <Compile Include="Order.cs" />
     <Compile Include="OrderProcessor.cs" />
     <Compile Include="OrderSheet.cs" />
+    <Compile Include="UserReader.cs" />
     <Compile Include="UnarrivedMerchandise.cs" />
     <Compile Include="UnarrivedMerchandiseWindow.xaml.cs">
       <DependentUpon>UnarrivedMerchandiseWindow.xaml</DependentUpon>
@@ -113,6 +116,7 @@
     <Compile Include="UnarrivedOrderSheet.cs" />
     <Compile Include="User.cs" />
     <Compile Include="NotWhiteSpaceValidationRule.cs" />
+    <Compile Include="UserWriter.cs" />
     <Compile Include="XlsxReader.cs" />
     <Compile Include="XlsxWriter.cs" />
     <Page Include="MainWindow.xaml">

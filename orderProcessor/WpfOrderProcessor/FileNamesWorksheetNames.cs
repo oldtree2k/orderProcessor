@@ -17,6 +17,9 @@ namespace WpfOrderProcessor
         public const string DispatcherFileNamePrefix = CommonFolderName + DispatcherFileName;
         public const string XlsxFileExt = ".xlsx";
 
+        public const string TxtUserFileName = CommonFolderName + "users.txt";
+        public const string TxtMerchandiseFileName = CommonFolderName + "merchandises.txt";
+
         public const string WechatOrdersWorksheetName = "订单数据";
         public const string UnarrivedOrdersWorksheetName = "未到商品明细";
         public const string WorksheetMerchandisesSum = "商品汇总";
