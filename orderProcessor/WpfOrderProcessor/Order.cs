@@ -5,6 +5,8 @@ namespace WpfOrderProcessor
 {
     public class Order
     {
+        public const string MemoMergeSeparator = "|";
+        public const string ProgramMerge = "程序-合并";
         private Merchandise merchandise;
         private string merchandiseName;
         private string buyer;
@@ -124,12 +126,16 @@ namespace WpfOrderProcessor
 
         public Order Merge(Order otherOrder)
         {
+            // real merge means the current order (this) is not empty order
+            bool realMerge = false;
             if (String.IsNullOrEmpty(this.OrderNumber))
                 this.OrderNumber = otherOrder.OrderNumber;
-            
+
             // new order has SequenceNumber = 0
             if (this.SequenceNumber == 0)
                 this.SequenceNumber = otherOrder.SequenceNumber;
+            else
+                realMerge = true;
             
             if (String.IsNullOrEmpty(this.Buyer))
                 this.Buyer = otherOrder.Buyer;
@@ -158,14 +164,24 @@ namespace WpfOrderProcessor
             if (String.IsNullOrEmpty(this.UserMemo))
                 this.UserMemo = otherOrder.UserMemo;
             else
-                this.UserMemo += otherOrder.UserMemo;
+                this.UserMemo += MemoMergeSeparator + otherOrder.UserMemo;
             
             // merge SellerMemo
             if (String.IsNullOrEmpty(this.SellerMemo))
                 this.SellerMemo = otherOrder.SellerMemo;
             else
-                this.SellerMemo += otherOrder.SellerMemo;
-            
+                this.SellerMemo += MemoMergeSeparator + otherOrder.SellerMemo;
+
+            // for seller memo for real merge
+            if (realMerge)
+            {
+                if (String.IsNullOrWhiteSpace(this.SellerMemo))
+                    this.SellerMemo = ProgramMerge + otherOrder.SequenceNumber;
+                else
+                    this.SellerMemo += MemoMergeSeparator + ProgramMerge + otherOrder.SequenceNumber;
+            }
+
+
             if (String.IsNullOrEmpty(this.PickupPlace)) 
                 this.PickupPlace = otherOrder.PickupPlace;
             

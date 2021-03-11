@@ -100,10 +100,11 @@ namespace WpfOrderProcessor
                     .GroupBy(o => o.SequenceNumber)
                     .OrderBy(o => o.Key);
 
-                foreach (IGrouping<long, Order> samePersonOrdersForThisSequenceNumber in samePersonOrdersGroupBySequenceNumber)
+                foreach (IGrouping<long, Order> samePersonOrdersForSameSequenceNumber in samePersonOrdersGroupBySequenceNumber)
                 {
-                    int firstRowIndexForThisSequenceNumber = sheetRowIndex;
-                    foreach (Order samePersonOrder in samePersonOrdersForThisSequenceNumber)
+                    int firstRowIndexForSameSequenceNumber = sheetRowIndex;
+                    string lastSellerMemoForSameSequenceNumber = "";
+                    foreach (Order samePersonOrder in samePersonOrdersForSameSequenceNumber)
                     {
                         // only set Buyer and Reciever for first row for same person
                         if (sheetRowIndex == firstRowIndexForThisPerson)
@@ -113,19 +114,24 @@ namespace WpfOrderProcessor
                             worksheet.Cells[firstRowIndexForThisPerson, PaymentInfoColumnIndex].Value2 = "";
                         }
 
+                        string combinedMemo = worksheet.Cells[firstRowIndexForThisPerson, PaymentInfoColumnIndex].Value2;
                         // set sequence number and user memo only when it changes
-                        if (sheetRowIndex == firstRowIndexForThisSequenceNumber)
+                        if (sheetRowIndex == firstRowIndexForSameSequenceNumber)
                         {
                             worksheet.Cells[sheetRowIndex, SequenceNumberColumnIndex].Value2 = samePersonOrder.SequenceNumber;
-                            string combinedMemo = worksheet.Cells[firstRowIndexForThisPerson, PaymentInfoColumnIndex].Value2;
                             if (!String.IsNullOrEmpty(samePersonOrder.UserMemo))
-                                combinedMemo += samePersonOrder.UserMemo + "|";
-                            if (!String.IsNullOrEmpty(samePersonOrder.SellerMemo))
-                                combinedMemo += samePersonOrder.SellerMemo + "|";
-
-                            worksheet.Cells[firstRowIndexForThisPerson, PaymentInfoColumnIndex].Value2 = combinedMemo;
+                                combinedMemo = AppendIfNotNullOtherwiseAssign(combinedMemo, samePersonOrder.UserMemo);
                             processedOrders.Add(samePersonOrder.SequenceNumber);
                         }
+                        // program might add seller memo for different user and merchandise
+                        if (!String.IsNullOrEmpty(samePersonOrder.SellerMemo))
+                            if (lastSellerMemoForSameSequenceNumber != samePersonOrder.SellerMemo)
+                            {
+                                combinedMemo = AppendIfNotNullOtherwiseAssign(combinedMemo, samePersonOrder.SellerMemo);
+                                lastSellerMemoForSameSequenceNumber = samePersonOrder.SellerMemo;
+                            }
+
+                        worksheet.Cells[firstRowIndexForThisPerson, PaymentInfoColumnIndex].Value2 = combinedMemo;
 
                         worksheet.Cells[sheetRowIndex, PredefinedPriceOrderNameColumnIndex].Value2 = samePersonOrder.Merchandise.ShortName;
                         worksheet.Cells[sheetRowIndex, PredefinedPriceOrderPriceColumnIndex].Value2 = samePersonOrder.Amount / samePersonOrder.Quantity;
@@ -141,14 +147,23 @@ namespace WpfOrderProcessor
                         }
                         sheetRowIndex++;
                     }
-                    MergeRowsInAColumn(firstRowIndexForThisSequenceNumber, sheetRowIndex - 1 , SequenceNumberColumnIndex);
+                    MergeRowsInAColumn(firstRowIndexForSameSequenceNumber, sheetRowIndex - 1 , SequenceNumberColumnIndex);
                 }
 
                 greyRow = !greyRow;
                 MergSamePersonAndSetSum(firstRowIndexForThisPerson, sheetRowIndex - 1);
             }
             return sheetRowIndex;
+        }
 
+        private string AppendIfNotNullOtherwiseAssign(string first, string second)
+        {
+            if (String.IsNullOrWhiteSpace(first))
+                first = second;
+            else
+                first += Order.MemoMergeSeparator + second;
+
+            return first;
         }
 
         private void MergSamePersonAndSetSum(int firstRowIndex, int lastRowIndex)

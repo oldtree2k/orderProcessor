@@ -12,7 +12,7 @@ namespace WpfOrderProcessor
         private const string OrderFinished = "订单完成";
         private const string BarrhavenOrderIndicator = "巴屯";
 
-        private const string SellerMemoOriginalQuantity = "|程序：原订";
+        private const string SellerMemoOriginalQuantity = "程序-原订";
 
         public ProcessResult Process(List<Order> orders, List<Merchandise> distinctMerchandises, ImmutableDictionary<string, int> unarrivedMerchandisesForThisWeek)
         {
@@ -68,7 +68,7 @@ namespace WpfOrderProcessor
                             if (String.IsNullOrEmpty(order.SellerMemo))
                                 newSellerMemo = SellerMemoOriginalQuantity + order.Quantity.ToString();
                             else
-                                newSellerMemo = order.SellerMemo + SellerMemoOriginalQuantity + order.Quantity.ToString();
+                                newSellerMemo = order.SellerMemo + Order.MemoMergeSeparator + SellerMemoOriginalQuantity + order.Quantity.ToString();
 
                             // clone this order and give remaining quantity to it
                             var arrivedOrder = Order.Clone(order);
