@@ -179,6 +179,8 @@ namespace WpfOrderProcessor
                     this.SellerMemo = ProgramMerge + otherOrder.SequenceNumber;
                 else
                     this.SellerMemo += MemoMergeSeparator + ProgramMerge + otherOrder.SequenceNumber;
+
+                Console.WriteLine(this.SellerMemo + this.merchandiseName + "->" + this.SequenceNumber.ToString());
             }
 
 

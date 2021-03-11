@@ -33,6 +33,7 @@ namespace WpfOrderProcessor
 
         private void SetButtonsToForceReadFilesAgain()
         {
+            RootGrid.IsEnabled = true;
             BtnReadFiles.IsEnabled = true;
             BtnGenerateReport.IsEnabled = false;
             BtnSelectUnarrivedMerchandise.IsEnabled = false;
@@ -158,7 +159,6 @@ namespace WpfOrderProcessor
                 MessageBox.Show(processTime.ToString());
                 this.Dispatcher.Invoke(() => 
                 { 
-                    RootGrid.IsEnabled = true;
                     SetButtonsToForceReadFilesAgain();
                 });
             }).ContinueWith(task =>
