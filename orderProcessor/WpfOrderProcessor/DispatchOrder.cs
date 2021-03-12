@@ -1,0 +1,48 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace WpfOrderProcessor
+{
+    class DispatchOrder
+    {
+        private User user;
+        private Dictionary<long, List<Order>> sequenceNumberOrders;
+
+        public DispatchOrder(User user, Dictionary<long, List<Order>> sequenceNumberOrders)
+        {
+            this.user = user;
+            this.sequenceNumberOrders = sequenceNumberOrders;
+        }
+
+        public User User 
+        {
+            get { return user; }
+        }
+
+        public Dictionary<long, List<Order>> SequenceNumberOrders
+        {
+            get { return sequenceNumberOrders; }
+        }
+
+        public long GetMinSequenceNumber()
+        {
+            return sequenceNumberOrders.Keys.Min();
+        }
+
+        public string GetMergedMemo()
+        {
+            HashSet<string> memos = new HashSet<string>();
+            sequenceNumberOrders.Values.SelectMany(orders => orders).ToList().ForEach(o =>
+                {
+                    if (!String.IsNullOrWhiteSpace(o.SellerMemo)) memos.Add(o.SellerMemo);
+                    if (!String.IsNullOrWhiteSpace(o.UserMemo)) memos.Add(o.UserMemo);
+                });
+
+            return String.Join(Order.MemoMergeSeparator, memos);
+        }
+
+    }
+}

@@ -89,54 +89,39 @@ namespace WpfOrderProcessor
             int sheetRowIndex = FirstDataRowIndex;
             HashSet<long> processedOrders = new HashSet<long>();
             bool greyRow = true;
-            foreach (Order order in orders)
+            var dispatchOrders = orders.GroupBy(
+                o => new User() { Buyer = o.Buyer, Receiver = o.Receiver },
+                (user, orders) => new DispatchOrder(user, 
+                    orders.GroupBy(o => o.SequenceNumber).ToDictionary(
+                        g => g.Key, g => g.ToList()))
+            ).OrderBy(o => o.GetMinSequenceNumber());
+
+            foreach (DispatchOrder dispatchOrder in dispatchOrders)
             {
-                if (processedOrders.Contains(order.SequenceNumber))
-                    continue;
-
                 int firstRowIndexForThisPerson = sheetRowIndex;
-                var samePersonOrdersGroupBySequenceNumber = orders
-                    .FindAll(o => (o.Buyer == order.Buyer) && (o.Receiver == order.Receiver))
-                    .GroupBy(o => o.SequenceNumber)
-                    .OrderBy(o => o.Key);
-
-                foreach (IGrouping<long, Order> samePersonOrdersForSameSequenceNumber in samePersonOrdersGroupBySequenceNumber)
+                List<long> sequnceNumbers = dispatchOrder.SequenceNumberOrders.Keys.ToList();
+                sequnceNumbers.Sort();
+                foreach (var sequenceNumber in sequnceNumbers)
                 {
                     int firstRowIndexForSameSequenceNumber = sheetRowIndex;
-                    string lastSellerMemoForSameSequenceNumber = "";
-                    foreach (Order samePersonOrder in samePersonOrdersForSameSequenceNumber)
+                    foreach (Order order in dispatchOrder.SequenceNumberOrders[sequenceNumber])
                     {
                         // only set Buyer and Reciever for first row for same person
                         if (sheetRowIndex == firstRowIndexForThisPerson)
                         {
-                            worksheet.Cells[sheetRowIndex, BuyerColumnIndex].Value2 = samePersonOrder.Buyer;
-                            worksheet.Cells[sheetRowIndex, ReceiverColumnIndex].Value2 = samePersonOrder.Receiver;
-                            worksheet.Cells[firstRowIndexForThisPerson, PaymentInfoColumnIndex].Value2 = "";
+                            worksheet.Cells[sheetRowIndex, BuyerColumnIndex].Value2 = order.Buyer;
+                            worksheet.Cells[sheetRowIndex, ReceiverColumnIndex].Value2 = order.Receiver;
+                            worksheet.Cells[firstRowIndexForThisPerson, PaymentInfoColumnIndex].Value2 = dispatchOrder.GetMergedMemo();
                         }
 
-                        string combinedMemo = worksheet.Cells[firstRowIndexForThisPerson, PaymentInfoColumnIndex].Value2;
-                        // set sequence number and user memo only when it changes
+                        // set sequence number
                         if (sheetRowIndex == firstRowIndexForSameSequenceNumber)
-                        {
-                            worksheet.Cells[sheetRowIndex, SequenceNumberColumnIndex].Value2 = samePersonOrder.SequenceNumber;
-                            if (!String.IsNullOrEmpty(samePersonOrder.UserMemo))
-                                combinedMemo = AppendIfNotNullOtherwiseAssign(combinedMemo, samePersonOrder.UserMemo);
-                            processedOrders.Add(samePersonOrder.SequenceNumber);
-                        }
-                        // program might add seller memo for different user and merchandise
-                        if (!String.IsNullOrEmpty(samePersonOrder.SellerMemo))
-                            if (lastSellerMemoForSameSequenceNumber != samePersonOrder.SellerMemo)
-                            {
-                                combinedMemo = AppendIfNotNullOtherwiseAssign(combinedMemo, samePersonOrder.SellerMemo);
-                                lastSellerMemoForSameSequenceNumber = samePersonOrder.SellerMemo;
-                            }
+                            worksheet.Cells[sheetRowIndex, SequenceNumberColumnIndex].Value2 = order.SequenceNumber;
 
-                        worksheet.Cells[firstRowIndexForThisPerson, PaymentInfoColumnIndex].Value2 = combinedMemo;
-
-                        worksheet.Cells[sheetRowIndex, PredefinedPriceOrderNameColumnIndex].Value2 = samePersonOrder.Merchandise.ShortName;
-                        worksheet.Cells[sheetRowIndex, PredefinedPriceOrderPriceColumnIndex].Value2 = samePersonOrder.Amount / samePersonOrder.Quantity;
-                        worksheet.Cells[sheetRowIndex, PredefinedPriceOrderQuantityColumnIndex].Value2 = samePersonOrder.Quantity;
-                        double amount = samePersonOrder.Merchandise.NeedWeight ? 0 : samePersonOrder.Amount;
+                        worksheet.Cells[sheetRowIndex, PredefinedPriceOrderNameColumnIndex].Value2 = order.Merchandise.ShortName;
+                        worksheet.Cells[sheetRowIndex, PredefinedPriceOrderPriceColumnIndex].Value2 = order.Amount / order.Quantity;
+                        worksheet.Cells[sheetRowIndex, PredefinedPriceOrderQuantityColumnIndex].Value2 = order.Quantity;
+                        double amount = order.Merchandise.NeedWeight ? 0 : order.Amount;
                         worksheet.Cells[sheetRowIndex, PredefinedPriceOrderAmountColumnIndex].Value2 = amount;
 
                         worksheet.Rows[sheetRowIndex].EntireRow.Borders.Color = XlRgbColor.rgbBlack;

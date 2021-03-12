@@ -92,6 +92,7 @@
     </ApplicationDefinition>
     <Compile Include="Controller.cs" />
     <Compile Include="DataGrideNumericColumn.cs" />
+    <Compile Include="DispatchOrder.cs" />
     <Compile Include="OrderSheets\DispatchOrderSheet.cs" />
     <Compile Include="ValidationRules\DoubleValidationRule.cs" />
     <Compile Include="FileNamesWorksheetNames.cs" />
