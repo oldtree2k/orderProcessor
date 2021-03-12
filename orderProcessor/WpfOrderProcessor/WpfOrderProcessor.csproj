@@ -34,6 +34,9 @@
     <ErrorReport>prompt</ErrorReport>
     <WarningLevel>4</WarningLevel>
   </PropertyGroup>
+  <PropertyGroup>
+    <StartupObject>WpfOrderProcessor.App</StartupObject>
+  </PropertyGroup>
   <ItemGroup>
     <Reference Include="LinqToExcel, Version=1.11.0.0, Culture=neutral, PublicKeyToken=9c8ea65a58f03f1f, processorArchitecture=MSIL">
       <HintPath>..\packages\LinqToExcel.1.11.0\lib\LinqToExcel.dll</HintPath>
@@ -90,36 +93,36 @@
     <Compile Include="Controller.cs" />
     <Compile Include="DataGrideNumericColumn.cs" />
     <Compile Include="OrderSheets\DispatchOrderSheet.cs" />
-    <Compile Include="DoubleValidationRule.cs" />
+    <Compile Include="ValidationRules\DoubleValidationRule.cs" />
     <Compile Include="FileNamesWorksheetNames.cs" />
-    <Compile Include="IntegerValidationRule.cs" />
-    <Compile Include="MainViewModel.cs" />
+    <Compile Include="ValidationRules\IntegerValidationRule.cs" />
+    <Compile Include="Windows\MainViewModel.cs" />
     <Compile Include="ManualOrder.cs" />
-    <Compile Include="ManualOrderViewModel.cs" />
-    <Compile Include="ManualOrderWindow.xaml.cs">
+    <Compile Include="Windows\ManualOrderViewModel.cs" />
+    <Compile Include="Windows\ManualOrderWindow.xaml.cs">
       <DependentUpon>ManualOrderWindow.xaml</DependentUpon>
     </Compile>
     <Compile Include="Merchandise.cs" />
     <Compile Include="OrderSheets\MerchandiseOrderSheet.cs" />
-    <Compile Include="MerchandiseReader.cs" />
-    <Compile Include="MerchandiseWriter.cs" />
-    <Compile Include="NumberValidator.cs" />
+    <Compile Include="IO\MerchandiseReader.cs" />
+    <Compile Include="IO\MerchandiseWriter.cs" />
+    <Compile Include="ValidationRules\NumberValidator.cs" />
     <Compile Include="Order.cs" />
     <Compile Include="OrderProcessor.cs" />
     <Compile Include="OrderSheets\OrderSheet.cs" />
     <Compile Include="IO\UserReader.cs" />
     <Compile Include="UnarrivedMerchandise.cs" />
-    <Compile Include="UnarrivedMerchandiseWindow.xaml.cs">
+    <Compile Include="Windows\UnarrivedMerchandiseWindow.xaml.cs">
       <DependentUpon>UnarrivedMerchandiseWindow.xaml</DependentUpon>
     </Compile>
-    <Compile Include="UnarrivedMerchandiseViewModel.cs" />
+    <Compile Include="Windows\UnarrivedMerchandiseViewModel.cs" />
     <Compile Include="OrderSheets\UnarrivedOrderSheet.cs" />
     <Compile Include="User.cs" />
-    <Compile Include="NotWhiteSpaceValidationRule.cs" />
+    <Compile Include="ValidationRules\NotWhiteSpaceValidationRule.cs" />
     <Compile Include="IO\UserWriter.cs" />
     <Compile Include="IO\XlsxReader.cs" />
     <Compile Include="IO\XlsxWriter.cs" />
-    <Page Include="MainWindow.xaml">
+    <Page Include="Windows\MainWindow.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
@@ -127,15 +130,15 @@
       <DependentUpon>App.xaml</DependentUpon>
       <SubType>Code</SubType>
     </Compile>
-    <Compile Include="MainWindow.xaml.cs">
+    <Compile Include="Windows\MainWindow.xaml.cs">
       <DependentUpon>MainWindow.xaml</DependentUpon>
       <SubType>Code</SubType>
     </Compile>
-    <Page Include="ManualOrderWindow.xaml">
+    <Page Include="Windows\ManualOrderWindow.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
-    <Page Include="UnarrivedMerchandiseWindow.xaml">
+    <Page Include="Windows\UnarrivedMerchandiseWindow.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
