@@ -141,16 +141,6 @@ namespace WpfOrderProcessor
             return sheetRowIndex;
         }
 
-        private string AppendIfNotNullOtherwiseAssign(string first, string second)
-        {
-            if (String.IsNullOrWhiteSpace(first))
-                first = second;
-            else
-                first += Order.MemoMergeSeparator + second;
-
-            return first;
-        }
-
         private void MergSamePersonAndSetSum(int firstRowIndex, int lastRowIndex)
         {
             if (firstRowIndex != lastRowIndex)
