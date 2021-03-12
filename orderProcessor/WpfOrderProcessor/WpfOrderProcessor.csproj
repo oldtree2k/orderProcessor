@@ -89,7 +89,7 @@
     </ApplicationDefinition>
     <Compile Include="Controller.cs" />
     <Compile Include="DataGrideNumericColumn.cs" />
-    <Compile Include="DispatchOrderSheet.cs" />
+    <Compile Include="OrderSheets\DispatchOrderSheet.cs" />
     <Compile Include="DoubleValidationRule.cs" />
     <Compile Include="FileNamesWorksheetNames.cs" />
     <Compile Include="IntegerValidationRule.cs" />
@@ -100,25 +100,25 @@
       <DependentUpon>ManualOrderWindow.xaml</DependentUpon>
     </Compile>
     <Compile Include="Merchandise.cs" />
-    <Compile Include="MerchandiseOrderSheet.cs" />
+    <Compile Include="OrderSheets\MerchandiseOrderSheet.cs" />
     <Compile Include="MerchandiseReader.cs" />
     <Compile Include="MerchandiseWriter.cs" />
     <Compile Include="NumberValidator.cs" />
     <Compile Include="Order.cs" />
     <Compile Include="OrderProcessor.cs" />
-    <Compile Include="OrderSheet.cs" />
-    <Compile Include="UserReader.cs" />
+    <Compile Include="OrderSheets\OrderSheet.cs" />
+    <Compile Include="IO\UserReader.cs" />
     <Compile Include="UnarrivedMerchandise.cs" />
     <Compile Include="UnarrivedMerchandiseWindow.xaml.cs">
       <DependentUpon>UnarrivedMerchandiseWindow.xaml</DependentUpon>
     </Compile>
     <Compile Include="UnarrivedMerchandiseViewModel.cs" />
-    <Compile Include="UnarrivedOrderSheet.cs" />
+    <Compile Include="OrderSheets\UnarrivedOrderSheet.cs" />
     <Compile Include="User.cs" />
     <Compile Include="NotWhiteSpaceValidationRule.cs" />
-    <Compile Include="UserWriter.cs" />
-    <Compile Include="XlsxReader.cs" />
-    <Compile Include="XlsxWriter.cs" />
+    <Compile Include="IO\UserWriter.cs" />
+    <Compile Include="IO\XlsxReader.cs" />
+    <Compile Include="IO\XlsxWriter.cs" />
     <Page Include="MainWindow.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>

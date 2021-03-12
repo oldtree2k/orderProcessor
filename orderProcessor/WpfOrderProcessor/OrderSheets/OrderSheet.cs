@@ -52,7 +52,7 @@ namespace WpfOrderProcessor
         private void WriteSheetNameRow(int sheetRowIndex)
         {
             // write worksheet name
-            worksheet.Cells[sheetRowIndex, 1].Value2 = worksheet.Name;
+            worksheet.Cells[sheetRowIndex, 1].Value2 = worksheet.Name + " " + DateTime.Now.ToString("yyyy-MM-dd");
             worksheet.Cells[sheetRowIndex, 1].Style.HorizontalAlignment = XlHAlign.xlHAlignCenter;
             WriteSheetNameRowExtra(sheetRowIndex);
         }
