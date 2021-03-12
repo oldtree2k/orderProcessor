@@ -23,7 +23,7 @@ namespace WpfOrderProcessor
 
         private const int FirstDataRowIndex = 3;
 
-        public DispatchOrderSheet(Application application, Workbook workbook, List<Order> sortedOrders, string worksheetName) : base(application, workbook, sortedOrders, worksheetName)
+        public DispatchOrderSheet(Application application, Workbook workbook, List<Order> orders, string worksheetName) : base(application, workbook, orders, worksheetName)
         { }
 
         protected override void WriteSheetNameRowExtra(int sheetRowIndex)
@@ -89,13 +89,13 @@ namespace WpfOrderProcessor
             int sheetRowIndex = FirstDataRowIndex;
             HashSet<long> processedOrders = new HashSet<long>();
             bool greyRow = true;
-            foreach (Order order in sortedOrders)
+            foreach (Order order in orders)
             {
                 if (processedOrders.Contains(order.SequenceNumber))
                     continue;
 
                 int firstRowIndexForThisPerson = sheetRowIndex;
-                var samePersonOrdersGroupBySequenceNumber = sortedOrders
+                var samePersonOrdersGroupBySequenceNumber = orders
                     .FindAll(o => (o.Buyer == order.Buyer) && (o.Receiver == order.Receiver))
                     .GroupBy(o => o.SequenceNumber)
                     .OrderBy(o => o.Key);

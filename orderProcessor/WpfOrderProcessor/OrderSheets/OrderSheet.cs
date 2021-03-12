@@ -24,16 +24,16 @@ namespace WpfOrderProcessor
 
         protected Application application;
         protected Workbook workbook;
-        protected List<Order> sortedOrders;
+        protected List<Order> orders;
         protected Worksheet worksheet;
 
         // always order by SequenceNumber because multiple items could have same SequenceNumber
 
-        public OrderSheet(Application application, Workbook workbook, List<Order> sortedOrders, string worksheetName)
+        public OrderSheet(Application application, Workbook workbook, List<Order> orders, string worksheetName)
         {
             this.application = application;
             this.workbook = workbook;
-            this.sortedOrders = sortedOrders;
+            this.orders = orders;
 
             worksheet = workbook.Sheets.Add();
             worksheet = workbook.ActiveSheet;

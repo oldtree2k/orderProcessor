@@ -31,7 +31,7 @@ namespace WpfOrderProcessor
 
         private const int FirstDataRowIndex = 3;
 
-        public UnarrivedOrderSheet(Application application, Workbook workbook, List<Order> sortedOrders, string worksheetName) : base(application, workbook, sortedOrders, worksheetName)
+        public UnarrivedOrderSheet(Application application, Workbook workbook, List<Order> orders, string worksheetName) : base(application, workbook, orders, worksheetName)
         { }
 
         protected override void WriteSheetNameRowExtra(int sheetRowIndex)
@@ -91,7 +91,7 @@ namespace WpfOrderProcessor
         protected override int WriteOrdersExtra()
         {
             int sheetRowIndex = FirstDataRowIndex;
-            foreach (Order order in sortedOrders)
+            foreach (Order order in orders)
             {
                 worksheet.Cells[sheetRowIndex, BuyerColumnIndex].Value2 = order.Buyer;
                 worksheet.Cells[sheetRowIndex, ReceiverColumnIndex].Value2 = order.Receiver;

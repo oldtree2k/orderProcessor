@@ -12,7 +12,7 @@ namespace WpfOrderProcessor
         private const int FirstDataRowIndex = 4;
         private readonly List<Merchandise> distinctSortedMerchandises;
 
-        public MerchandiseOrderSheet(Application application, Workbook workbook, List<Merchandise> distinctSortedMerchandises, List<Order> sortedOrders, string worksheetName) : base(application, workbook, sortedOrders, worksheetName)
+        public MerchandiseOrderSheet(Application application, Workbook workbook, List<Merchandise> distinctSortedMerchandises, List<Order> orders, string worksheetName) : base(application, workbook, orders, worksheetName)
         {
             this.distinctSortedMerchandises = distinctSortedMerchandises;
         }
@@ -71,7 +71,7 @@ namespace WpfOrderProcessor
             int sheetRowIndex = FirstDataRowIndex;
             Order lastOrder = null;
             sheetRowIndex--;
-            foreach (Order order in sortedOrders)
+            foreach (Order order in orders)
             {
                 // start new row
                 if (IsDifferentPerson(order, lastOrder))
