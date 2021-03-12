@@ -88,7 +88,7 @@ namespace WpfOrderProcessor
         {
         }
 
-        protected override int WriteOrdersExtra()
+        protected override int WriteOrders()
         {
             int sheetRowIndex = FirstDataRowIndex;
             foreach (Order order in orders)

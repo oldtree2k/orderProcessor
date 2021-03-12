@@ -47,6 +47,9 @@ namespace WpfOrderProcessor
             WriteSheetNameRow(WorksheetNameRowIndex);
             // write column names
             WriteColumnNameRow(ColumnNameRowIndex);
+
+            int sheetRowIndex = WriteOrders();
+            WriteSumRows(sheetRowIndex);
         }
 
         private void WriteSheetNameRow(int sheetRowIndex)
@@ -71,15 +74,6 @@ namespace WpfOrderProcessor
             worksheet.Columns[ReceiverColumnIndex].EntireColumn.WrapText = true;
 
             WriteColumnNameRowExtra(sheetRowIndex);
-
-            WriteOrders();
-        }
-
-
-        private void WriteOrders()
-        {
-            int sheetRowIndex = WriteOrdersExtra();
-            WriteSumRows(sheetRowIndex);
         }
 
         private void WriteSumRows(int sheetRowIndex)
@@ -149,7 +143,7 @@ namespace WpfOrderProcessor
         protected abstract void WriteSheetNameRowExtra(int sheetRowIndex);
         protected abstract void WriteColumnNameRowExtra(int sheetRowIndex);
         protected abstract void WriteSumRowsExtra(int sheetRowIndex);
-        protected abstract int WriteOrdersExtra();
+        protected abstract int WriteOrders();
         protected abstract void SetColumnStyleExtra(int sheetRowIndex);
     }
 }

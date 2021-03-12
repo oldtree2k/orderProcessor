@@ -84,7 +84,7 @@ namespace WpfOrderProcessor
             SetColumnSum(FirstDataRowIndex, sheetRowIndex - 1, PredefinedPriceOrderSumColumnIndex, sheetRowIndex);
         }
 
-        protected override int WriteOrdersExtra()
+        protected override int WriteOrders()
         {
             int sheetRowIndex = FirstDataRowIndex;
             HashSet<long> processedOrders = new HashSet<long>();

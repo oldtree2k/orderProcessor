@@ -66,7 +66,7 @@ namespace WpfOrderProcessor
             }
         }
 
-        protected override int WriteOrdersExtra()
+        protected override int WriteOrders()
         {
             int sheetRowIndex = FirstDataRowIndex;
             Order lastOrder = null;
