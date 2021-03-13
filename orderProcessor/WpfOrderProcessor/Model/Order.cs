@@ -6,7 +6,7 @@ namespace WpfOrderProcessor
     public class Order
     {
         public const string MemoMergeSeparator = "|";
-        public const string ProgramMerge = "程序-合并";
+        public const string ProgramMerge = "程序合并";
         private Merchandise merchandise;
         private string merchandiseName;
         private string buyer;

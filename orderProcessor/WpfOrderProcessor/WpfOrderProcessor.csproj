@@ -90,35 +90,35 @@
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </ApplicationDefinition>
-    <Compile Include="Controller.cs" />
-    <Compile Include="DataGrideNumericColumn.cs" />
-    <Compile Include="DispatchOrder.cs" />
+    <Compile Include="Model\Controller.cs" />
+    <Compile Include="Windows\DataGrideNumericColumn.cs" />
+    <Compile Include="Model\DispatchOrder.cs" />
     <Compile Include="OrderSheets\DispatchOrderSheet.cs" />
     <Compile Include="ValidationRules\DoubleValidationRule.cs" />
-    <Compile Include="FileNamesWorksheetNames.cs" />
+    <Compile Include="IO\FileNamesWorksheetNames.cs" />
     <Compile Include="ValidationRules\IntegerValidationRule.cs" />
     <Compile Include="Windows\MainViewModel.cs" />
-    <Compile Include="ManualOrder.cs" />
+    <Compile Include="Model\ManualOrder.cs" />
     <Compile Include="Windows\ManualOrderViewModel.cs" />
     <Compile Include="Windows\ManualOrderWindow.xaml.cs">
       <DependentUpon>ManualOrderWindow.xaml</DependentUpon>
     </Compile>
-    <Compile Include="Merchandise.cs" />
+    <Compile Include="Model\Merchandise.cs" />
     <Compile Include="OrderSheets\MerchandiseOrderSheet.cs" />
     <Compile Include="IO\MerchandiseReader.cs" />
     <Compile Include="IO\MerchandiseWriter.cs" />
     <Compile Include="ValidationRules\NumberValidator.cs" />
-    <Compile Include="Order.cs" />
-    <Compile Include="OrderProcessor.cs" />
+    <Compile Include="Model\Order.cs" />
+    <Compile Include="Model\OrderProcessor.cs" />
     <Compile Include="OrderSheets\OrderSheet.cs" />
     <Compile Include="IO\UserReader.cs" />
-    <Compile Include="UnarrivedMerchandise.cs" />
+    <Compile Include="Model\UnarrivedMerchandise.cs" />
     <Compile Include="Windows\UnarrivedMerchandiseWindow.xaml.cs">
       <DependentUpon>UnarrivedMerchandiseWindow.xaml</DependentUpon>
     </Compile>
     <Compile Include="Windows\UnarrivedMerchandiseViewModel.cs" />
     <Compile Include="OrderSheets\UnarrivedOrderSheet.cs" />
-    <Compile Include="User.cs" />
+    <Compile Include="Model\User.cs" />
     <Compile Include="ValidationRules\NotWhiteSpaceValidationRule.cs" />
     <Compile Include="IO\UserWriter.cs" />
     <Compile Include="IO\XlsxReader.cs" />
@@ -145,7 +145,7 @@
     </Page>
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="ProcessResult.cs" />
+    <Compile Include="Model\ProcessResult.cs" />
     <Compile Include="Properties\AssemblyInfo.cs">
       <SubType>Code</SubType>
     </Compile>
