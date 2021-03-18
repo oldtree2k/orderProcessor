@@ -8,8 +8,8 @@ namespace WpfOrderProcessor
 {
     class DispatchOrder
     {
-        private User user;
-        private Dictionary<long, List<Order>> sequenceNumberOrders;
+        private readonly User user;
+        private readonly Dictionary<long, List<Order>> sequenceNumberOrders;
 
         public DispatchOrder(User user, Dictionary<long, List<Order>> sequenceNumberOrders)
         {

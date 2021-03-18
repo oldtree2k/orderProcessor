@@ -14,7 +14,7 @@ namespace WpfOrderProcessor
 
         private const string SellerMemoOriginalQuantity = "程序原订";
 
-        public ProcessResult Process(List<Order> orders, List<Merchandise> distinctMerchandises, ImmutableDictionary<string, int> unarrivedMerchandisesForThisWeek)
+        public ProcessResult Process(List<Order> orders, ImmutableDictionary<string, int> unarrivedMerchandisesForThisWeek)
         {
 
             HashSet<string> sellerCancelledMerchandises = new HashSet<string>();
@@ -27,7 +27,6 @@ namespace WpfOrderProcessor
                 else
                     unarrivedMerchandisesToProcess.Add(merchandise.Key, merchandise.Value);
             }
-            var ongoingMerchandises = distinctMerchandises.FindAll(m => !sellerCancelledMerchandises.Contains(m.OriginalName));
 
             var userCancelledOrders = orders.FindAll(o => (o.OrderStatus == OrderBeingCancelled) || (o.OrderStatus == OrderCancelled));
             var finishedOrders = orders.FindAll(o => (o.OrderStatus == OrderFinished));
@@ -36,6 +35,9 @@ namespace WpfOrderProcessor
                                                     && (o.OrderStatus != OrderCancelled)
                                                     && (o.OrderStatus != OrderFinished)
                                                     && !sellerCancelledMerchandises.Contains(o.Merchandise.OriginalName));
+
+            var ongoingMerchandises = ongoingOrders.GroupBy(o => o.Merchandise).Select(g => g.Key).ToList();
+            ongoingMerchandises.Sort();
 
             // if same person buy same merchandise multiple times (in different order), we will merge them into the first order
             // for example: if person P1 bought merchandise M1 2 times, first time he bought 1, second time he bought 2

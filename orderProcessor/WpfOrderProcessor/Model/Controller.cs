@@ -120,7 +120,7 @@ namespace WpfOrderProcessor
         public void Process()
         {
             var orders = MergeOrders(wechatOrdersFromThisWeek, unarrivedOrdersFromLastWeek, manualOrdersFromThisWeek);
-            ProcessResult processResult = orderProcessor.Process(orders, distinctMerchandises, unarrivedMerchandisesForThisWeek);
+            ProcessResult processResult = orderProcessor.Process(orders, unarrivedMerchandisesForThisWeek);
             xlsxWriter.WriteDispatcher(processResult);
             new UserWriter().WriteUsers(distinctUsers);
             new MerchandiseWriter().WriteMerchandises(distinctMerchandises);
