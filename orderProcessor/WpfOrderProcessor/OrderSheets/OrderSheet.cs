@@ -57,9 +57,6 @@ namespace WpfOrderProcessor
             // write worksheet name
             worksheet.Cells[sheetRowIndex, 1].Value2 = worksheet.Name + " " + DateTime.Now.ToString("yyyy-MM-dd");
             worksheet.Cells[sheetRowIndex, 1].HorizontalAlignment = XlHAlign.xlHAlignCenter;
-            //worksheet.Cells[sheetRowIndex, 1].Style.Font.Size = 12;  // this will set whole sheet
-            //worksheet.Cells[sheetRowIndex, 1].Cells.Style.Font.Size = 12; // this will set whole sheet
-            //worksheet.Cells[sheetRowIndex, 1].Cells.Font.Size = 12; // this will only apply to the selected cells
             worksheet.Cells[sheetRowIndex, 1].Font.Size = 12;  // this will set selected cells
             WriteSheetNameRowExtra(sheetRowIndex);
         }
