@@ -142,7 +142,7 @@ namespace WpfOrderProcessor
 
         private void BtnSelectUnarrivedMerchandise_Click(object sender, RoutedEventArgs e)
         {
-            new UnarrivedMerchandiseWindow().ShowDialog();
+            new ChangedMerchandiseWindow().ShowDialog();
             mainViewModel.ReloadUnarrivedMerchandiesesForThisWeek();
         }
 

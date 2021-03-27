@@ -1,11 +1,11 @@
-﻿<Window x:Class="WpfOrderProcessor.UnarrivedMerchandiseWindow"
+﻿<Window x:Class="WpfOrderProcessor.ChangedMerchandiseWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:WpfOrderProcessor"
         mc:Ignorable="d"
-        Title="未到商品清单" Height="450" Width="800">
+        Title="商品变化清单" Height="450" Width="800">
     <Grid>
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto"/>
@@ -13,7 +13,7 @@
             <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
 
-        <Label Grid.Row="0" Content="请选择本周未到货商品（取消商品和订单请输入-1）：" Margin="10,10,10,0" HorizontalAlignment="Left" VerticalAlignment="Top"/>
+        <Label Grid.Row="0" Content="请选择本周未到货商品（取消商品和订单请在到货数量输入-1），或者选择调价商品并输入新价格：" Margin="10,10,10,0" HorizontalAlignment="Left" VerticalAlignment="Top"/>
         <DataGrid ItemsSource="{Binding ChangedMerchandises}" Name="DgdMerchandise" Grid.Row="1" HorizontalAlignment="Stretch" Margin="10,0,10,0" VerticalAlignment="Stretch" AutoGenerateColumns="False">
             <DataGrid.Columns>
                 <DataGridCheckBoxColumn Header="未到" Binding="{Binding Path=NotArrived}" Width="Auto"/>

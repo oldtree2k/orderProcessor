@@ -8,12 +8,12 @@ using System.Runtime.CompilerServices;
 
 namespace WpfOrderProcessor
 {
-    public class UnarrivedMerchandiseViewModel : INotifyPropertyChanged
+    public class ChangedMerchandiseViewModel : INotifyPropertyChanged
     {
         private readonly Controller controller = Controller.GetInstance();
         private ObservableCollection<ChangedMerchandise> changedMerchandises;
 
-        public UnarrivedMerchandiseViewModel()
+        public ChangedMerchandiseViewModel()
         {
             var selectedUnarrivedMerchandises = controller.GetUnarrivedMerchandisesForThisWeek();
             var selectedPriceAdjustedMerchandises = controller.GetPriceAdjustedMerchandisesForThisWeek();

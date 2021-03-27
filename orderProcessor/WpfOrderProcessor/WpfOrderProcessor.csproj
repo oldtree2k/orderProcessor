@@ -114,10 +114,10 @@
     <Compile Include="OrderSheets\OrderSheet.cs" />
     <Compile Include="IO\UserReader.cs" />
     <Compile Include="Model\ChangedMerchandise.cs" />
-    <Compile Include="Windows\UnarrivedMerchandiseWindow.xaml.cs">
-      <DependentUpon>UnarrivedMerchandiseWindow.xaml</DependentUpon>
+    <Compile Include="Windows\ChangedMerchandiseWindow.xaml.cs">
+      <DependentUpon>ChangedMerchandiseWindow.xaml</DependentUpon>
     </Compile>
-    <Compile Include="Windows\UnarrivedMerchandiseViewModel.cs" />
+    <Compile Include="Windows\ChangedMerchandiseViewModel.cs" />
     <Compile Include="OrderSheets\UnarrivedOrderSheet.cs" />
     <Compile Include="Model\User.cs" />
     <Compile Include="ValidationRules\NotWhiteSpaceValidationRule.cs" />
@@ -140,7 +140,7 @@
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
-    <Page Include="Windows\UnarrivedMerchandiseWindow.xaml">
+    <Page Include="Windows\ChangedMerchandiseWindow.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
