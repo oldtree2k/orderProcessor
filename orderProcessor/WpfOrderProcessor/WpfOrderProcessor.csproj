@@ -91,6 +91,7 @@
       <SubType>Designer</SubType>
     </ApplicationDefinition>
     <Compile Include="Model\Controller.cs" />
+    <Compile Include="OrderSheets\StickerDispatchOrderSheet.cs" />
     <Compile Include="Windows\DataGridDoubleColumn.cs" />
     <Compile Include="Windows\DataGridIntColumn.cs" />
     <Compile Include="Model\DispatchOrder.cs" />

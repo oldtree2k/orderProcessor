@@ -42,8 +42,13 @@ namespace WpfOrderProcessor
             worksheet.Name = worksheetName;
         }
 
+        public virtual void SetGlobalStyle()
+        { }
+
         public void Create()
         {
+            SetGlobalStyle();
+
             WriteSheetNameRow(WorksheetNameRowIndex);
             // write column names
             WriteColumnNameRow(ColumnNameRowIndex);

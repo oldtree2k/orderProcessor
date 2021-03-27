@@ -24,6 +24,7 @@ namespace WpfOrderProcessor
         public const string UnarrivedOrdersWorksheetName = "未到商品明细";
         public const string WorksheetMerchandisesSum = "商品汇总";
         public const string WorksheetDispatchBarrhaven = "巴屯派送明细";
+        public const string WorksheetStickerDispatchBarrhaven = "巴屯派送标签明细";
         public const string WorksheetDispatchKanata = "卡屯派送明细";
         public const string WorksheetDispatchUserCancelled = "用户取消订单";
         public const string WorksheetDispatchSellerCancelled = "群主取消订单";

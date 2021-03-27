@@ -68,6 +68,8 @@ namespace WpfOrderProcessor
 
                 // write barrhaven dispatch
                 GenerateDispatchOrders(application, workbook, processResult.BarrhavenGroupedOrders, FileNamesWorksheetNames.WorksheetDispatchBarrhaven);
+                if (processResult.BarrhavenGroupedOrders.Count > 0)
+                    new StickerDispatchOrderSheet(application, workbook, processResult.BarrhavenGroupedOrders, FileNamesWorksheetNames.WorksheetStickerDispatchBarrhaven).Create();
 
                 // write kanata dispatch
                 GenerateDispatchOrders(application, workbook, processResult.KanataGroupedOrders, FileNamesWorksheetNames.WorksheetDispatchKanata);

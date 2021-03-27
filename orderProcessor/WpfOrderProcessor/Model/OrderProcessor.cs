@@ -14,9 +14,8 @@ namespace WpfOrderProcessor
 
         private const string SellerMemoOriginalQuantity = "程序原订";
 
-        public ProcessResult Process(List<Order> orders, ImmutableDictionary<string, int> unarrivedMerchandisesForThisWeek)
+        public ProcessResult Process(List<Order> orders, ImmutableDictionary<string, int> unarrivedMerchandisesForThisWeek, ImmutableDictionary<string, double> priceAdjustedMerchandisesForThisWeek)
         {
-
             HashSet<string> sellerCancelledMerchandises = new HashSet<string>();
             Dictionary<string, int> unarrivedMerchandisesToProcess = new Dictionary<string, int>();
             foreach (KeyValuePair<string, int> merchandise in unarrivedMerchandisesForThisWeek)
@@ -50,6 +49,13 @@ namespace WpfOrderProcessor
                 .Select(g => g.Aggregate(new Order(), (result, next) => result.Merge(next)))
                 .Where(o => o.Quantity != 0)
                 .ToList();
+
+            // if seller adjusted price, we need to handle it here.
+            mergedOngoingOrders.ForEach(o =>
+            {
+                if (priceAdjustedMerchandisesForThisWeek.ContainsKey(o.MerchandiseName))
+                    o.Amount = o.Quantity * priceAdjustedMerchandisesForThisWeek[o.MerchandiseName];
+            });
 
             // based on unarrivedMerchandisesToProcess, we separate mergedOngoingOrders into arrivedOrders and unarriedOrdersForThisWeek
             List<Order> arrivedOrders = new List<Order>();

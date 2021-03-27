@@ -1,0 +1,20 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using Microsoft.Office.Interop.Excel;
+
+namespace WpfOrderProcessor
+{
+    public class StickerDispatchOrderSheet : DispatchOrderSheet
+    {
+        public StickerDispatchOrderSheet(Application application, Workbook workbook, List<Order> orders, string worksheetName) : base(application, workbook, orders, worksheetName)
+        {
+        }
+
+        public override void SetGlobalStyle()
+        {
+            worksheet.Rows.RowHeight = 30;
+        }
+
+    }
+}
