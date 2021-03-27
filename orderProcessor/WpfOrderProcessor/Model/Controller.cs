@@ -13,6 +13,7 @@ namespace WpfOrderProcessor
         private readonly XlsxReader xlsxReader;
         private readonly XlsxWriter xlsxWriter;
         private ImmutableDictionary<string, int> unarrivedMerchandisesForThisWeek;
+        private ImmutableDictionary<string, double> priceAdjustedMerchandisesForThisWeek;
         private List<Merchandise> distinctMerchandises = new List<Merchandise>();
         private List<User> distinctUsers = new List<User>();
         private const long ManualOrderStartSequenceNumber = 500;
@@ -29,6 +30,7 @@ namespace WpfOrderProcessor
             xlsxWriter = new XlsxWriter();
             orderProcessor = new OrderProcessor();
             unarrivedMerchandisesForThisWeek = ImmutableDictionary<string, int>.Empty;
+            priceAdjustedMerchandisesForThisWeek = ImmutableDictionary<string, double>.Empty;
         }
 
         public static Controller GetInstance()
@@ -69,6 +71,7 @@ namespace WpfOrderProcessor
             distinctUsers.Sort();
 
             unarrivedMerchandisesForThisWeek = ImmutableDictionary<string, int>.Empty;
+            priceAdjustedMerchandisesForThisWeek = ImmutableDictionary<string, double>.Empty;
             return true;
         }
 
@@ -123,6 +126,16 @@ namespace WpfOrderProcessor
         public ImmutableDictionary<string, int> GetUnarrivedMerchandisesForThisWeek()
         {
             return unarrivedMerchandisesForThisWeek;
+        }
+
+        public void SetPriceAdjustedMerchandisesForThisWeek(ImmutableDictionary<string, double> priceAdjustedMerchandisesForThisWeek)
+        {
+            this.priceAdjustedMerchandisesForThisWeek = priceAdjustedMerchandisesForThisWeek;
+        }
+
+        public ImmutableDictionary<string, double> GetPriceAdjustedMerchandisesForThisWeek()
+        {
+            return priceAdjustedMerchandisesForThisWeek;
         }
 
         public void Process()

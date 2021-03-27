@@ -19,7 +19,7 @@ namespace WpfOrderProcessor
 
         private void BtnOk_Click(object sender, RoutedEventArgs e)
         {
-            unarrivedMerchandiseViewModel.SaveUnarrivedMerchandise();
+            unarrivedMerchandiseViewModel.SaveChangedMerchandise();
             this.Close();
         }
     }

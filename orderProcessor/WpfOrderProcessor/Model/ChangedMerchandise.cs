@@ -6,10 +6,12 @@ using System.Threading.Tasks;
 
 namespace WpfOrderProcessor
 {
-    public class UnarrivedMerchandise
+    public class ChangedMerchandise
     {
         public bool NotArrived { get; set; }
         public string Name { get; set; }
         public int ArrivedQuantity { get; set; }
+        public bool PriceAdjusted { get; set; }
+        public double NewPrice { get; set; }
     }
 }

@@ -54,7 +54,7 @@
         <Separator Grid.Row="3" HorizontalAlignment="Stretch" VerticalAlignment="Top" Grid.ColumnSpan="2"/>
         <DataGrid Grid.Row="4" ItemsSource="{Binding UnarrivedMerchandises}" HorizontalAlignment="Stretch" Margin="10,5,10,5" VerticalAlignment="Stretch" IsReadOnly="true" AutoGenerateColumns="False">
             <DataGrid.Columns>
-                <local:DataGridNumericColumn Header="到货数量" Binding="{Binding Path=Value}" Width="60" MinWidth="60"/>
+                <local:DataGridIntColumn Header="到货数量" Binding="{Binding Path=Value}" Width="60" MinWidth="60"/>
                 <DataGridTextColumn Header="本周未到商品名称" Binding="{Binding Path=Key}" IsReadOnly="True" Width="*"/>
             </DataGrid.Columns>
         </DataGrid>

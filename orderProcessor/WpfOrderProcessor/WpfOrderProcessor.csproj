@@ -91,7 +91,8 @@
       <SubType>Designer</SubType>
     </ApplicationDefinition>
     <Compile Include="Model\Controller.cs" />
-    <Compile Include="Windows\DataGrideNumericColumn.cs" />
+    <Compile Include="Windows\DataGridDoubleColumn.cs" />
+    <Compile Include="Windows\DataGridIntColumn.cs" />
     <Compile Include="Model\DispatchOrder.cs" />
     <Compile Include="OrderSheets\DispatchOrderSheet.cs" />
     <Compile Include="ValidationRules\DoubleValidationRule.cs" />
@@ -112,7 +113,7 @@
     <Compile Include="Model\OrderProcessor.cs" />
     <Compile Include="OrderSheets\OrderSheet.cs" />
     <Compile Include="IO\UserReader.cs" />
-    <Compile Include="Model\UnarrivedMerchandise.cs" />
+    <Compile Include="Model\ChangedMerchandise.cs" />
     <Compile Include="Windows\UnarrivedMerchandiseWindow.xaml.cs">
       <DependentUpon>UnarrivedMerchandiseWindow.xaml</DependentUpon>
     </Compile>

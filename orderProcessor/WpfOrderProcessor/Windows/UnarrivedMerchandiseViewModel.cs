@@ -11,50 +11,66 @@ namespace WpfOrderProcessor
     public class UnarrivedMerchandiseViewModel : INotifyPropertyChanged
     {
         private readonly Controller controller = Controller.GetInstance();
-        private ObservableCollection<UnarrivedMerchandise> unarrivedMerchandises;
+        private ObservableCollection<ChangedMerchandise> changedMerchandises;
+
         public UnarrivedMerchandiseViewModel()
         {
             var selectedUnarrivedMerchandises = controller.GetUnarrivedMerchandisesForThisWeek();
+            var selectedPriceAdjustedMerchandises = controller.GetPriceAdjustedMerchandisesForThisWeek();
+
             var merchandises = controller.GetOngoingMerchandises().Select(m =>
             {
                 int arrivedQuantity = 0;
                 bool notArrived = false;
+                bool priceAdjusted = false;
+                double newPrice = 0;
                 if (selectedUnarrivedMerchandises.ContainsKey(m.OriginalName))
                 {
                     arrivedQuantity = selectedUnarrivedMerchandises[m.OriginalName];
                     notArrived = true;
                 }
-                return new UnarrivedMerchandise
+                if (selectedPriceAdjustedMerchandises.ContainsKey(m.OriginalName))
+                {
+                    priceAdjusted = true;
+                    newPrice = selectedPriceAdjustedMerchandises[m.OriginalName];
+                }
+
+                return new ChangedMerchandise
                 {
                     NotArrived = notArrived,
                     Name = m.OriginalName,
-                    ArrivedQuantity = arrivedQuantity
+                    ArrivedQuantity = arrivedQuantity,
+                    PriceAdjusted = priceAdjusted,
+                    NewPrice = newPrice
                 };
             });
-            UnarrivedMerchandises = new ObservableCollection<UnarrivedMerchandise>(merchandises);
+            ChangedMerchandises = new ObservableCollection<ChangedMerchandise>(merchandises);
         }
 
-        internal void SaveUnarrivedMerchandise()
+        internal void SaveChangedMerchandise()
         {
             Dictionary<string, int> unarrivedMerchandises = new Dictionary<string, int>();
-            UnarrivedMerchandises.ToList().ForEach(m =>
+            Dictionary<string, double> priceAdjustedMerchandises = new Dictionary<string, double>();
+            ChangedMerchandises.ToList().ForEach(m =>
             {
                 if (m.NotArrived)
                     unarrivedMerchandises.Add(m.Name, m.ArrivedQuantity);
+                if (m.PriceAdjusted)
+                    priceAdjustedMerchandises.Add(m.Name, m.NewPrice);
             });
             controller.SetUnarrivedMerchandisesForThisWeek(unarrivedMerchandises.ToImmutableDictionary());
-
+            controller.SetPriceAdjustedMerchandisesForThisWeek(priceAdjustedMerchandises.ToImmutableDictionary());
         }
 
-        public ObservableCollection<UnarrivedMerchandise> UnarrivedMerchandises
+        public ObservableCollection<ChangedMerchandise> ChangedMerchandises
         {
             get 
             {
-                return unarrivedMerchandises;
+                return changedMerchandises;
             }
             set 
             {
-                unarrivedMerchandises = value;
+                changedMerchandises = value;
                 OnPropertyChanged();
             }
         }

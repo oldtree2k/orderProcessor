@@ -1,13 +1,8 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using System.Windows.Controls;
+﻿using System.Windows.Controls;
 
 namespace WpfOrderProcessor
 {
-    public class DataGridNumericColumn : DataGridTextColumn
+    public class DataGridIntColumn : DataGridTextColumn
     {
         protected override object PrepareCellForEdit(System.Windows.FrameworkElement editingElement, System.Windows.RoutedEventArgs editingEventArgs)
         {
@@ -19,7 +14,11 @@ namespace WpfOrderProcessor
 
         void OnPreviewTextInput(object sender, System.Windows.Input.TextCompositionEventArgs e)
         {
-            if (!int.TryParse(e.Text, out _))
+            TextBox edit = (TextBox)sender;
+            string fullText = edit.Text.Insert(edit.CaretIndex, e.Text);
+            if (fullText == "-")
+                return;
+            if (!int.TryParse(fullText, out _))
                 e.Handled = true;
         }
     }
