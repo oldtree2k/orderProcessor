@@ -61,7 +61,7 @@
                 <DataGridTextColumn Header="商品名称" Binding="{Binding Path=Name}" IsReadOnly="True" Width="*"/>
             </DataGrid.Columns>
         </DataGrid>
-        <Button Name="BtnSelectUnarrivedMerchandise" Click="BtnSelectUnarrivedMerchandise_Click" Grid.Row="4" Grid.Column="1" Content="选择未到商品" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" Margin="10,10,10,10" IsEnabled="False"/>
+        <Button Name="BtnSelectChangedMerchandise" Click="BtnSelectChangedMerchandise_Click" Grid.Row="4" Grid.Column="1" Content="选择商品变化" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" Margin="10,10,10,10" IsEnabled="False"/>
         <Separator Grid.Row="5" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" Grid.ColumnSpan="2"/>
         <Button Name="BtnGenerateReport" Click="BtnGenerateReport_Click"  Grid.Row="6" Grid.Column="0" Grid.ColumnSpan="2" Content="生成报表" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" Margin="10,5,10,10" IsEnabled="False"/>
     </Grid>

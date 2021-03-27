@@ -36,7 +36,7 @@ namespace WpfOrderProcessor
             RootGrid.IsEnabled = true;
             BtnReadFiles.IsEnabled = true;
             BtnGenerateReport.IsEnabled = false;
-            BtnSelectUnarrivedMerchandise.IsEnabled = false;
+            BtnSelectChangedMerchandise.IsEnabled = false;
             BtnAddManualOrder.IsEnabled = false;
         }
 
@@ -58,7 +58,7 @@ namespace WpfOrderProcessor
 
             BtnReadFiles.IsEnabled = true;
             BtnGenerateReport.IsEnabled = true;
-            BtnSelectUnarrivedMerchandise.IsEnabled = true;
+            BtnSelectChangedMerchandise.IsEnabled = true;
             BtnAddManualOrder.IsEnabled = true;
 
             RootGrid.IsEnabled = true;
@@ -140,10 +140,10 @@ namespace WpfOrderProcessor
             new ManualOrderWindow().ShowDialog();
         }
 
-        private void BtnSelectUnarrivedMerchandise_Click(object sender, RoutedEventArgs e)
+        private void BtnSelectChangedMerchandise_Click(object sender, RoutedEventArgs e)
         {
             new ChangedMerchandiseWindow().ShowDialog();
-            mainViewModel.ReloadUnarrivedMerchandiesesForThisWeek();
+            mainViewModel.ReloadChangedMerchandiesesForThisWeek();
         }
 
         private void BtnGenerateReport_Click(object sender, RoutedEventArgs e)

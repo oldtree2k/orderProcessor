@@ -47,7 +47,7 @@ namespace WpfOrderProcessor
             controller.Process();
         }
 
-        internal void ReloadUnarrivedMerchandiesesForThisWeek()
+        internal void ReloadChangedMerchandiesesForThisWeek()
         {
             ChangedMerchandises = new ObservableCollection<ChangedMerchandise>(controller.GetChangedMerchandisesForThisWeek(false));
         }
