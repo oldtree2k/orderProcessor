@@ -15,7 +15,7 @@ namespace WpfOrderProcessor
         public UnarrivedMerchandiseViewModel()
         {
             var selectedUnarrivedMerchandises = controller.GetUnarrivedMerchandisesForThisWeek();
-            var merchandises = controller.GetAllMerchandises().Select(m =>
+            var merchandises = controller.GetOngoingMerchandises().Select(m =>
             {
                 int arrivedQuantity = 0;
                 bool notArrived = false;
