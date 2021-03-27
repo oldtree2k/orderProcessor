@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -19,9 +20,10 @@ namespace WpfOrderProcessor
                 return 1;
             else
             {
-                int result = this.Buyer.CompareTo(other.Buyer);
+                CultureInfo cultureInfo = new CultureInfo("zh-Hans");
+                int result = SortKey.Compare(cultureInfo.CompareInfo.GetSortKey(this.Buyer), cultureInfo.CompareInfo.GetSortKey(other.Buyer));
                 if (result == 0)
-                    return this.Receiver.CompareTo(other.Receiver);
+                    return SortKey.Compare(cultureInfo.CompareInfo.GetSortKey(this.Receiver), cultureInfo.CompareInfo.GetSortKey(other.Receiver));
                 else 
                     return result;
             }

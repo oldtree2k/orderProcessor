@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Globalization;
 
 namespace WpfOrderProcessor
 {
@@ -34,7 +35,12 @@ namespace WpfOrderProcessor
             if (other == null)
                 return 1;
             else
-                return this.OriginalName.CompareTo(other.OriginalName);
+            {
+                CultureInfo cultureInfo = new CultureInfo("zh-Hans");
+                //Thread.CurrentThread.CurrentCulture = cultureInfo;
+                return SortKey.Compare(cultureInfo.CompareInfo.GetSortKey(this.OriginalName), cultureInfo.CompareInfo.GetSortKey(other.OriginalName));
+            }
+            //return this.OriginalName.CompareTo(other.OriginalName);
         }
 
         public bool Equals(Merchandise other)

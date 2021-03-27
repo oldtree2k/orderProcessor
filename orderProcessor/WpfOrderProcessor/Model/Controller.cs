@@ -54,7 +54,7 @@ namespace WpfOrderProcessor
 
             nextManualOrderSequnceNumber = Math.Max(ManualOrderStartSequenceNumber, manualOrdersFromThisWeek.Count > 0 ? manualOrdersFromThisWeek.Max(o => o.SequenceNumber) : 0);
             // merge orders 
-            List<Order> orders = MergeOrders(wechatOrdersFromThisWeek, unarrivedOrdersFromLastWeek, manualOrdersFromThisWeek).OrderBy(o => o.SequenceNumber).ToList();
+            List<Order> orders = MergeOrders(wechatOrdersFromThisWeek, unarrivedOrdersFromLastWeek, manualOrdersFromThisWeek);
             // merge merchandises
             var merchandisesFromOrders = orders.GroupBy(order => order.Merchandise.OriginalName).Select(grp => grp.First().Merchandise).OrderBy(m => m.OriginalName).ToList();
             var merchandisesFromTextFile = new MerchandiseReader().ReadMerchandises();
@@ -105,6 +105,14 @@ namespace WpfOrderProcessor
         public List<Merchandise> GetAllMerchandises()
         {
             return distinctMerchandises;
+        }
+
+        public List<Merchandise> GetOngoingMerchandises()
+        {
+            var orders = MergeOrders(wechatOrdersFromThisWeek, unarrivedOrdersFromLastWeek, manualOrdersFromThisWeek);
+            var ongoingMerchandises = orders.GroupBy(o=>o.Merchandise).Select(g => g.Key).ToList();
+            ongoingMerchandises.Sort();
+            return ongoingMerchandises;
         }
 
         public void SetUnarrivedMerchandisesForThisWeek(ImmutableDictionary<string, int> unarrivedMerchandisesForThisWeek)
