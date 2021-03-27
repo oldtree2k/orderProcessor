@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Collections.Immutable;
+using System.Collections.ObjectModel;
 using System.ComponentModel;
 using System.Linq;
 using System.Runtime.CompilerServices;
@@ -12,19 +13,19 @@ namespace WpfOrderProcessor
     public class MainViewModel : INotifyPropertyChanged
     {
         private readonly Controller controller = Controller.GetInstance();
-        private ImmutableDictionary<string, int> unarrivedMerchandises;
+        private ObservableCollection<ChangedMerchandise> changedMerchandises;
         public MainViewModel()
         {
         }
 
-        public ImmutableDictionary<string, int> UnarrivedMerchandises
+        public ObservableCollection<ChangedMerchandise> ChangedMerchandises
         {
             set 
             { 
-                this.unarrivedMerchandises = value;
+                this.changedMerchandises = value;
                 OnPropertyChanged();
             }
-            get { return unarrivedMerchandises; }
+            get { return changedMerchandises; }
         }
 
         public event PropertyChangedEventHandler PropertyChanged;
@@ -48,7 +49,7 @@ namespace WpfOrderProcessor
 
         internal void ReloadUnarrivedMerchandiesesForThisWeek()
         {
-            UnarrivedMerchandises = controller.GetUnarrivedMerchandisesForThisWeek();
+            ChangedMerchandises = new ObservableCollection<ChangedMerchandise>(controller.GetChangedMerchandisesForThisWeek(false));
         }
     }
 }

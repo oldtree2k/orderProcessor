@@ -52,10 +52,13 @@
         <Separator Grid.Row="1" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" Grid.ColumnSpan="2"/>
         <Button Name="BtnAddManualOrder" Click="BtnAddManualOrder_Click"  Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="2" Content="添加手工订单" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" Margin="10,5,10,5" IsEnabled="False"/>
         <Separator Grid.Row="3" HorizontalAlignment="Stretch" VerticalAlignment="Top" Grid.ColumnSpan="2"/>
-        <DataGrid Grid.Row="4" ItemsSource="{Binding UnarrivedMerchandises}" HorizontalAlignment="Stretch" Margin="10,5,10,5" VerticalAlignment="Stretch" IsReadOnly="true" AutoGenerateColumns="False">
+        <DataGrid Grid.Row="4" ItemsSource="{Binding ChangedMerchandises}" HorizontalAlignment="Stretch" Margin="10,5,10,5" VerticalAlignment="Stretch" IsReadOnly="true" AutoGenerateColumns="False">
             <DataGrid.Columns>
-                <local:DataGridIntColumn Header="到货数量" Binding="{Binding Path=Value}" Width="60" MinWidth="60"/>
-                <DataGridTextColumn Header="本周未到商品名称" Binding="{Binding Path=Key}" IsReadOnly="True" Width="*"/>
+                <DataGridCheckBoxColumn Header="未到" Binding="{Binding Path=NotArrived}" Width="Auto"/>
+                <local:DataGridIntColumn Header="到货数量" Binding="{Binding Path=ArrivedQuantity}" Width="Auto"/>
+                <DataGridCheckBoxColumn Header="调价" Binding="{Binding Path=PriceAdjusted}" Width="Auto"/>
+                <local:DataGridDoubleColumn Header="新价格" Binding="{Binding Path=NewPrice}" Width="Auto"/>
+                <DataGridTextColumn Header="商品名称" Binding="{Binding Path=Name}" IsReadOnly="True" Width="*"/>
             </DataGrid.Columns>
         </DataGrid>
         <Button Name="BtnSelectUnarrivedMerchandise" Click="BtnSelectUnarrivedMerchandise_Click" Grid.Row="4" Grid.Column="1" Content="选择未到商品" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" Margin="10,10,10,10" IsEnabled="False"/>

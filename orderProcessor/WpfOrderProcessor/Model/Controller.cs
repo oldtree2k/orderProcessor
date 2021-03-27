@@ -123,7 +123,7 @@ namespace WpfOrderProcessor
             this.unarrivedMerchandisesForThisWeek = unarrivedMerchandisesForThisWeek;
         }
 
-        public ImmutableDictionary<string, int> GetUnarrivedMerchandisesForThisWeek()
+        private ImmutableDictionary<string, int> GetUnarrivedMerchandisesForThisWeek()
         {
             return unarrivedMerchandisesForThisWeek;
         }
@@ -133,9 +133,48 @@ namespace WpfOrderProcessor
             this.priceAdjustedMerchandisesForThisWeek = priceAdjustedMerchandisesForThisWeek;
         }
 
-        public ImmutableDictionary<string, double> GetPriceAdjustedMerchandisesForThisWeek()
+        private ImmutableDictionary<string, double> GetPriceAdjustedMerchandisesForThisWeek()
         {
             return priceAdjustedMerchandisesForThisWeek;
+        }
+
+        public IEnumerable<ChangedMerchandise> GetChangedMerchandisesForThisWeek(bool includeAllMerchandises)
+        {
+            var selectedUnarrivedMerchandises = GetUnarrivedMerchandisesForThisWeek();
+            var selectedPriceAdjustedMerchandises = GetPriceAdjustedMerchandisesForThisWeek();
+
+            var merchandises = GetOngoingMerchandises()
+                .Where(m => includeAllMerchandises || 
+                            selectedPriceAdjustedMerchandises.ContainsKey(m.OriginalName) ||
+                            selectedUnarrivedMerchandises.ContainsKey(m.OriginalName))
+                .Select(m =>
+                {
+                    int arrivedQuantity = 0;
+                    bool notArrived = false;
+                    bool priceAdjusted = false;
+                    double newPrice = 0;
+                    if (selectedUnarrivedMerchandises.ContainsKey(m.OriginalName))
+                    {
+                        arrivedQuantity = selectedUnarrivedMerchandises[m.OriginalName];
+                        notArrived = true;
+                    }
+                    if (selectedPriceAdjustedMerchandises.ContainsKey(m.OriginalName))
+                    {
+                        priceAdjusted = true;
+                        newPrice = selectedPriceAdjustedMerchandises[m.OriginalName];
+                    }
+
+                    return new ChangedMerchandise
+                    {
+                        NotArrived = notArrived,
+                        Name = m.OriginalName,
+                        ArrivedQuantity = arrivedQuantity,
+                        PriceAdjusted = priceAdjusted,
+                        NewPrice = newPrice
+                    };
+                });
+
+            return merchandises;
         }
 
         public void Process()

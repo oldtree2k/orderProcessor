@@ -47,7 +47,7 @@ namespace WpfOrderProcessor
             string wechatFileName = TbWechatFileName.Text;
             string unarrivedOrdersFromLastWeekFileName = TbUnarrivedOrdersFromLastWeekFileName.Text;
             string manualOrdersFromThisWeekFileName = TbManualOrdersFromThisWeekFileName.Text;
-            mainViewModel.UnarrivedMerchandises = ImmutableDictionary<string, int>.Empty;
+            mainViewModel.ChangedMerchandises = null;
 
             if (!mainViewModel.LoadFiles(wechatFileName, unarrivedOrdersFromLastWeekFileName, manualOrdersFromThisWeekFileName))
             {

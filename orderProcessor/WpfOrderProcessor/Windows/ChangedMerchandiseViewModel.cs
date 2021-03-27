@@ -15,36 +15,7 @@ namespace WpfOrderProcessor
 
         public ChangedMerchandiseViewModel()
         {
-            var selectedUnarrivedMerchandises = controller.GetUnarrivedMerchandisesForThisWeek();
-            var selectedPriceAdjustedMerchandises = controller.GetPriceAdjustedMerchandisesForThisWeek();
-
-            var merchandises = controller.GetOngoingMerchandises().Select(m =>
-            {
-                int arrivedQuantity = 0;
-                bool notArrived = false;
-                bool priceAdjusted = false;
-                double newPrice = 0;
-                if (selectedUnarrivedMerchandises.ContainsKey(m.OriginalName))
-                {
-                    arrivedQuantity = selectedUnarrivedMerchandises[m.OriginalName];
-                    notArrived = true;
-                }
-                if (selectedPriceAdjustedMerchandises.ContainsKey(m.OriginalName))
-                {
-                    priceAdjusted = true;
-                    newPrice = selectedPriceAdjustedMerchandises[m.OriginalName];
-                }
-
-                return new ChangedMerchandise
-                {
-                    NotArrived = notArrived,
-                    Name = m.OriginalName,
-                    ArrivedQuantity = arrivedQuantity,
-                    PriceAdjusted = priceAdjusted,
-                    NewPrice = newPrice
-                };
-            });
-            ChangedMerchandises = new ObservableCollection<ChangedMerchandise>(merchandises);
+            ChangedMerchandises = new ObservableCollection<ChangedMerchandise>(controller.GetChangedMerchandisesForThisWeek(true));
         }
 
         internal void SaveChangedMerchandise()
