@@ -123,45 +123,32 @@ namespace WpfOrderProcessor
             this.unarrivedMerchandisesForThisWeek = unarrivedMerchandisesForThisWeek;
         }
 
-        private ImmutableDictionary<string, int> GetUnarrivedMerchandisesForThisWeek()
-        {
-            return unarrivedMerchandisesForThisWeek;
-        }
-
         public void SetPriceAdjustedMerchandisesForThisWeek(ImmutableDictionary<string, double> priceAdjustedMerchandisesForThisWeek)
         {
             this.priceAdjustedMerchandisesForThisWeek = priceAdjustedMerchandisesForThisWeek;
         }
 
-        private ImmutableDictionary<string, double> GetPriceAdjustedMerchandisesForThisWeek()
-        {
-            return priceAdjustedMerchandisesForThisWeek;
-        }
-
         public IEnumerable<ChangedMerchandise> GetChangedMerchandisesForThisWeek(bool includeAllMerchandises)
         {
-            var selectedUnarrivedMerchandises = GetUnarrivedMerchandisesForThisWeek();
-            var selectedPriceAdjustedMerchandises = GetPriceAdjustedMerchandisesForThisWeek();
-
             var merchandises = GetOngoingMerchandises()
                 .Where(m => includeAllMerchandises || 
-                            selectedPriceAdjustedMerchandises.ContainsKey(m.OriginalName) ||
-                            selectedUnarrivedMerchandises.ContainsKey(m.OriginalName))
+                            priceAdjustedMerchandisesForThisWeek.ContainsKey(m.OriginalName) ||
+                            unarrivedMerchandisesForThisWeek.ContainsKey(m.OriginalName))
                 .Select(m =>
                 {
                     int arrivedQuantity = 0;
                     bool notArrived = false;
                     bool priceAdjusted = false;
                     double newPrice = 0;
-                    if (selectedUnarrivedMerchandises.ContainsKey(m.OriginalName))
+                    if (unarrivedMerchandisesForThisWeek.ContainsKey(m.OriginalName))
                     {
-                        arrivedQuantity = selectedUnarrivedMerchandises[m.OriginalName];
+                        arrivedQuantity = unarrivedMerchandisesForThisWeek[m.OriginalName];
                         notArrived = true;
                     }
-                    if (selectedPriceAdjustedMerchandises.ContainsKey(m.OriginalName))
+                    if (priceAdjustedMerchandisesForThisWeek.ContainsKey(m.OriginalName))
                     {
                         priceAdjusted = true;
-                        newPrice = selectedPriceAdjustedMerchandises[m.OriginalName];
+                        newPrice = priceAdjustedMerchandisesForThisWeek[m.OriginalName];
                     }
 
                     return new ChangedMerchandise
