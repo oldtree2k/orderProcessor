@@ -131,7 +131,6 @@ namespace WpfOrderProcessor
             if (String.IsNullOrEmpty(this.OrderNumber))
                 this.OrderNumber = otherOrder.OrderNumber;
 
-            // new order has SequenceNumber = 0
             if (IsNewEmptyOrder)
                 this.SequenceNumber = otherOrder.SequenceNumber;
             else
@@ -205,6 +204,7 @@ namespace WpfOrderProcessor
 
         private bool IsNewEmptyOrder
         {
+            // new order has SequenceNumber = 0
             get { return this.SequenceNumber == 0; }
         }
     }

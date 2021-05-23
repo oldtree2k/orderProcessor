@@ -54,9 +54,10 @@ namespace WpfOrderProcessor
             foreach (DispatchOrder dispatchOrder in dispatchOrders)
             {
                 int firstRowIndexForThisPerson = sheetRowIndex;
-                string notification  = "";
+                string orderDetails  = "";
                 string sequenceNumbers = "订单号:";
                 double total = 0;
+                bool hasWeightMerchandise = false;
                 List<long> sequnceNumbers = dispatchOrder.SequenceNumberOrders.Keys.ToList();
                 sequnceNumbers.Sort();
                 foreach (var sequenceNumber in sequnceNumbers)
@@ -70,8 +71,11 @@ namespace WpfOrderProcessor
                             worksheet.Cells[sheetRowIndex, BuyerColumnIndex].Value2 = order.Buyer;
                             worksheet.Cells[sheetRowIndex, ReceiverColumnIndex].Value2 = order.Receiver;
                         }
-                        notification += order.Merchandise.ShortName + order.Quantity.ToString();
-                        total += order.Amount;
+                        orderDetails += order.Merchandise.ShortName + order.Quantity.ToString();
+                        if (!order.Merchandise.NeedWeight)
+                            total += order.Amount;
+                        else
+                            hasWeightMerchandise = true;
 
                         if (greyRow)
                         {
@@ -83,7 +87,10 @@ namespace WpfOrderProcessor
 
                 greyRow = !greyRow;
                 worksheet.Rows[sheetRowIndex].EntireRow.Borders.Color = XlRgbColor.rgbBlack;
-                worksheet.Cells[firstRowIndexForThisPerson, PredefinedPriceOrderNotificationColumnIndex].Value2 = sequenceNumbers + "合计:" + total + "," + notification;
+                string message = sequenceNumbers + orderDetails + "," + "合计:" + total;
+                if (hasWeightMerchandise)
+                    message += " + 称重";
+                worksheet.Cells[firstRowIndexForThisPerson, PredefinedPriceOrderNotificationColumnIndex].Value2 = message;
                 sheetRowIndex++;
 
             }

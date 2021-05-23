@@ -74,7 +74,7 @@ namespace WpfOrderProcessor
                 if (processResult.BarrhavenGroupedOrders.Count > 0)
                 {
                     new StickerDispatchOrderSheet(application, workbook, processResult.BarrhavenGroupedOrders, FileNamesWorksheetNames.WorksheetStickerDispatchBarrhaven).Create();
-                    //new NotificationDispatchOrderSheet(application, workbook, processResult.BarrhavenGroupedOrders, FileNamesWorksheetNames.WorksheetNotificationDispatchBarrhaven).Create();
+                    new NotificationDispatchOrderSheet(application, workbook, processResult.BarrhavenGroupedOrders, FileNamesWorksheetNames.WorksheetNotificationDispatchBarrhaven).Create();
                 }
 
                 // write kanata dispatch
