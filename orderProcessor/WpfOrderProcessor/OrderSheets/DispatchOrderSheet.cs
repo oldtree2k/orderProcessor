@@ -94,7 +94,7 @@ namespace WpfOrderProcessor
                 (user, orders) => new DispatchOrder(user, 
                     orders.GroupBy(o => o.SequenceNumber).ToDictionary(
                         g => g.Key, g => g.ToList()))
-            ).OrderBy(o => o.GetMinSequenceNumber());
+            ).OrderBy(o => o.GetMinPositiveSequenceNumber());
 
             foreach (DispatchOrder dispatchOrder in dispatchOrders)
             {
@@ -127,8 +127,8 @@ namespace WpfOrderProcessor
                         worksheet.Rows[sheetRowIndex].EntireRow.Borders.Color = XlRgbColor.rgbBlack;
                         if (greyRow)
                         {
-                            //worksheet.Rows[sheetRowIndex].EntireRow.Interior.Pattern = XlPattern.xlPatternGray8;
-                            worksheet.Rows[sheetRowIndex].EntireRow.Interior.Color = XlRgbColor.rgbLightGray;
+                            worksheet.Rows[sheetRowIndex].EntireRow.Interior.Pattern = XlPattern.xlPatternGray16;
+                            //worksheet.Rows[sheetRowIndex].EntireRow.Interior.Color = XlRgbColor.rgbLightGray;
                         }
                         sheetRowIndex++;
                     }

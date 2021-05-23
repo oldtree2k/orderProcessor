@@ -66,6 +66,9 @@ namespace WpfOrderProcessor
                 // write merchandise total
                 new MerchandiseOrderSheet(application, workbook, processResult.OngoingMerchandises, processResult.MergedOngoingOrders, FileNamesWorksheetNames.WorksheetMerchandisesSum).Create();
 
+                // write merchandise total for barrhaven
+                new MerchandiseOrderSheet(application, workbook, processResult.OngoingMerchandises, processResult.BarrhavenGroupedOrders, FileNamesWorksheetNames.WorksheetBarrhavenMerchandisesSum).Create();
+
                 // write barrhaven dispatch
                 GenerateDispatchOrders(application, workbook, processResult.BarrhavenGroupedOrders, FileNamesWorksheetNames.WorksheetDispatchBarrhaven);
                 if (processResult.BarrhavenGroupedOrders.Count > 0)

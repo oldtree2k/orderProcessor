@@ -132,7 +132,7 @@ namespace WpfOrderProcessor
                 this.OrderNumber = otherOrder.OrderNumber;
 
             // new order has SequenceNumber = 0
-            if (this.SequenceNumber == 0)
+            if (IsNewEmptyOrder)
                 this.SequenceNumber = otherOrder.SequenceNumber;
             else
                 realMerge = true;
@@ -203,5 +203,9 @@ namespace WpfOrderProcessor
             return temp.ToLower().Trim();
         }
 
+        private bool IsNewEmptyOrder
+        {
+            get { return this.SequenceNumber == 0; }
+        }
     }
 }

@@ -53,6 +53,7 @@ namespace WpfOrderProcessor
                 if (order.Quantity == 0)
                     return;
 
+                // wechat will make SequenceNumber equal 0 when it has same SequenceNumber as lastOrder.
                 if (order.SequenceNumber == 0)
                     Order.CopyWithoutMerchandiseQuantityAmount(order, lastOrder);
                 else

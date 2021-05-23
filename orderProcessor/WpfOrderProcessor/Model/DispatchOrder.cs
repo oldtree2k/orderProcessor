@@ -27,9 +27,14 @@ namespace WpfOrderProcessor
             get { return sequenceNumberOrders; }
         }
 
-        public long GetMinSequenceNumber()
+        public long GetMinPositiveSequenceNumber()
         {
-            return sequenceNumberOrders.Keys.Min();
+            if (sequenceNumberOrders.Keys.Any(n => n > 0))
+                return sequenceNumberOrders.Keys.Where(n => n > 0).Min();
+            else
+                return SequenceNumberOrders.Keys.Min();
+
+
         }
 
         public string GetMergedMemo()
