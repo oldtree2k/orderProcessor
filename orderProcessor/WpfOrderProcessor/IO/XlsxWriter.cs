@@ -64,10 +64,12 @@ namespace WpfOrderProcessor
                 Workbook workbook = application.Workbooks.Add(Type.Missing);
 
                 // write merchandise total
+                if (processResult.MergedOngoingOrders.Count > 0)
                 new MerchandiseOrderSheet(application, workbook, processResult.OngoingMerchandises, processResult.MergedOngoingOrders, FileNamesWorksheetNames.WorksheetMerchandisesSum).Create();
 
                 // write merchandise total for barrhaven
-                new MerchandiseOrderSheet(application, workbook, processResult.OngoingMerchandises, processResult.BarrhavenGroupedOrders, FileNamesWorksheetNames.WorksheetBarrhavenMerchandisesSum).Create();
+                if (processResult.BarrhavenGroupedOrders.Count > 0)
+                    new MerchandiseOrderSheet(application, workbook, processResult.OngoingMerchandises, processResult.BarrhavenGroupedOrders, FileNamesWorksheetNames.WorksheetBarrhavenMerchandisesSum).Create();
 
                 // write barrhaven dispatch
                 GenerateDispatchOrders(application, workbook, processResult.BarrhavenGroupedOrders, FileNamesWorksheetNames.WorksheetDispatchBarrhaven);
@@ -79,6 +81,10 @@ namespace WpfOrderProcessor
 
                 // write kanata dispatch
                 GenerateDispatchOrders(application, workbook, processResult.KanataGroupedOrders, FileNamesWorksheetNames.WorksheetDispatchKanata);
+                if (processResult.KanataGroupedOrders.Count > 0)
+                {
+                    new NotificationDispatchOrderSheet(application, workbook, processResult.KanataGroupedOrders, FileNamesWorksheetNames.WorksheetNotificationDispatchKanata).Create();
+                }
 
                 // write user cancelled orders
                 GenerateDispatchOrders(application, workbook, processResult.UserCancelledOrders, FileNamesWorksheetNames.WorksheetDispatchUserCancelled);

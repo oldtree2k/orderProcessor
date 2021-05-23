@@ -89,7 +89,7 @@ namespace WpfOrderProcessor
                 worksheet.Rows[sheetRowIndex].EntireRow.Borders.Color = XlRgbColor.rgbBlack;
                 string message = sequenceNumbers + orderDetails + "," + "合计:" + total;
                 if (hasWeightMerchandise)
-                    message += " + 称重";
+                    message += "(此金额不包括称重商品)";
                 worksheet.Cells[firstRowIndexForThisPerson, PredefinedPriceOrderNotificationColumnIndex].Value2 = message;
                 sheetRowIndex++;
 
