@@ -8,13 +8,14 @@ namespace WpfOrderProcessor
     public class NotificationDispatchOrderSheet : OrderSheet
     {
         private const string PredefinedPriceOrderNotificationDescription = "商品明细";
-
         private const int PredefinedPriceOrderNotificationColumnIndex = MaxOrderSheetColumnIndex + 1;
-
         private const int FirstDataRowIndex = 3;
+        private DispatchPlan dispatchPlan;
 
-        public NotificationDispatchOrderSheet(Application application, Workbook workbook, List<Order> orders, string worksheetName) : base(application, workbook, orders, worksheetName)
-        { }
+        public NotificationDispatchOrderSheet(Application application, Workbook workbook, List<Order> orders, string worksheetName, DispatchPlan dispatchPlan) : base(application, workbook, orders, worksheetName)
+        {
+            this.dispatchPlan = dispatchPlan;
+        }
 
         protected override void WriteSheetNameRowExtra(int sheetRowIndex)
         {
@@ -51,10 +52,13 @@ namespace WpfOrderProcessor
                         g => g.Key, g => g.ToList()))
             ).OrderBy(o => o.GetMinPositiveSequenceNumber());
 
+            DateTime dispatchTime = dispatchPlan.Time;
+            int groupCounter = 0;
+
             foreach (DispatchOrder dispatchOrder in dispatchOrders)
             {
                 int firstRowIndexForThisPerson = sheetRowIndex;
-                string orderDetails  = "";
+                string orderDetails  = "订单详情:";
                 string sequenceNumbers = "订单号:";
                 double total = 0;
                 bool hasWeightMerchandise = false;
@@ -71,7 +75,7 @@ namespace WpfOrderProcessor
                             worksheet.Cells[sheetRowIndex, BuyerColumnIndex].Value2 = order.Buyer;
                             worksheet.Cells[sheetRowIndex, ReceiverColumnIndex].Value2 = order.Receiver;
                         }
-                        orderDetails += order.Merchandise.ShortName + order.Quantity.ToString();
+                        orderDetails += order.Merchandise.ShortName + order.Quantity.ToString() + ",";
                         if (!order.Merchandise.NeedWeight)
                             total += order.Amount;
                         else
@@ -87,12 +91,19 @@ namespace WpfOrderProcessor
 
                 greyRow = !greyRow;
                 worksheet.Rows[sheetRowIndex].EntireRow.Borders.Color = XlRgbColor.rgbBlack;
-                string message = sequenceNumbers + orderDetails + "," + "合计:" + total;
+                string message = sequenceNumbers + orderDetails + "合计:" + total;
                 if (hasWeightMerchandise)
                     message += "(此金额不包括称重商品)";
+
+                message += ",发货时间:" + this.dispatchPlan.Day + "" + dispatchTime.ToString("HH:mm");
                 worksheet.Cells[firstRowIndexForThisPerson, PredefinedPriceOrderNotificationColumnIndex].Value2 = message;
                 sheetRowIndex++;
-
+                groupCounter++;
+                if (groupCounter >= dispatchPlan.GroupNumber)
+                {
+                    dispatchTime = dispatchTime.AddMinutes(dispatchPlan.Gap);
+                    groupCounter = 0;
+                }
             }
             return sheetRowIndex;
         }

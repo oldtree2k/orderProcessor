@@ -14,6 +14,7 @@ namespace WpfOrderProcessor
     {
         private readonly Controller controller = Controller.GetInstance();
         private ObservableCollection<ChangedMerchandise> changedMerchandises;
+
         public MainViewModel()
         {
         }
@@ -42,9 +43,12 @@ namespace WpfOrderProcessor
             return controller.LoadFiles(wechatFileName, unarrivedOrdersFromLastWeekFileName, manualOrdersFromThisWeekFileName);
         }
 
-        public void Process()
+        public void Process(string kanataDispatchDay, DateTime kanataDispatchTime, uint kanataPickGap, uint kanataGroupNumber,
+                    string barrhavenDispatchDay, DateTime barrhavenDispatchTime, uint barrhavenPickGap, uint barrhavenGroupNumber)
         {
-            controller.Process();
+            DispatchPlan kanataDispatchPlan = new DispatchPlan { Day = kanataDispatchDay, Time = kanataDispatchTime, Gap = kanataPickGap, GroupNumber = kanataGroupNumber };
+            DispatchPlan barrhavenDispatchPlan = new DispatchPlan { Day = barrhavenDispatchDay, Time = barrhavenDispatchTime, Gap = barrhavenPickGap, GroupNumber = barrhavenGroupNumber };
+            controller.Process(kanataDispatchPlan, barrhavenDispatchPlan);
         }
 
         internal void ReloadChangedMerchandiesesForThisWeek()

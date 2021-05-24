@@ -164,11 +164,11 @@ namespace WpfOrderProcessor
             return merchandises;
         }
 
-        public void Process()
+        public void Process(DispatchPlan kanataDispatchPlan, DispatchPlan barrhavenDispatchPlan)
         {
             var orders = MergeOrders(wechatOrdersFromThisWeek, unarrivedOrdersFromLastWeek, manualOrdersFromThisWeek);
             ProcessResult processResult = orderProcessor.Process(orders, unarrivedMerchandisesForThisWeek, priceAdjustedMerchandisesForThisWeek);
-            xlsxWriter.WriteDispatcher(processResult);
+            xlsxWriter.WriteDispatcher(processResult, kanataDispatchPlan, barrhavenDispatchPlan);
             new UserWriter().WriteUsers(distinctUsers);
             new MerchandiseWriter().WriteMerchandises(distinctMerchandises);
         }

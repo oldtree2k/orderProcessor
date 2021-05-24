@@ -1,19 +1,8 @@
 ﻿using Microsoft.Win32;
 using System;
-using System.Collections.Generic;
-using System.Collections.Immutable;
-using System.Linq;
-using System.Text;
 using System.Threading.Tasks;
 using System.Windows;
-using System.Windows.Controls;
-using System.Windows.Data;
-using System.Windows.Documents;
 using System.Windows.Input;
-using System.Windows.Media;
-using System.Windows.Media.Imaging;
-using System.Windows.Navigation;
-using System.Windows.Shapes;
 
 namespace WpfOrderProcessor
 {
@@ -23,6 +12,9 @@ namespace WpfOrderProcessor
     public partial class MainWindow : Window
     {
         private readonly MainViewModel mainViewModel;
+        private readonly DateTime defaultDispatchPlanTime = new DateTime(1, 1, 1, 13, 0, 0);
+        private const uint DefaultDispatchPlanGap = 30;
+        private const uint DefaultDispatchPlanGroupNumber = 30;
 
         public MainWindow()
         {
@@ -151,10 +143,21 @@ namespace WpfOrderProcessor
             RootGrid.IsEnabled = false;
             Mouse.OverrideCursor = Cursors.Wait; // set the cursor to loading spinner
 
+            string kanataDispatchDay = CbKanataDispatchDay.Text;
+            DateTime kanataDispatchTime = TpKanataDispatchTime.Value.GetValueOrDefault(defaultDispatchPlanTime);
+            uint kanataPickGap = IudKanataPickGap.Value.GetValueOrDefault(DefaultDispatchPlanGap);
+            uint kanataGroupNumber = IudKanataGroupNumber.Value.GetValueOrDefault(DefaultDispatchPlanGroupNumber);
+            string barrhavenDispatchDay = CbBarrhavenDispatchDay.Text;
+            DateTime barrhavenDispatchTime = TpBarrhavenDispatchTime.Value.GetValueOrDefault(defaultDispatchPlanTime);
+            uint barrhavenPickGap = IudBarrhavenPickGap.Value.GetValueOrDefault(DefaultDispatchPlanGroupNumber);
+            uint barrhavenGroupNumber = IudBarrhavenGroupNumber.Value.GetValueOrDefault(DefaultDispatchPlanGroupNumber);
+
             Task.Factory.StartNew(() =>
             {
                 DateTime start = DateTime.Now;
-                mainViewModel.Process();
+                
+                mainViewModel.Process(kanataDispatchDay, kanataDispatchTime, kanataPickGap, kanataGroupNumber,
+                    barrhavenDispatchDay, barrhavenDispatchTime, barrhavenPickGap, barrhavenGroupNumber);
                 long processTime = (long)((DateTime.Now - start).TotalSeconds);
                 MessageBox.Show(processTime.ToString());
                 this.Dispatcher.Invoke(() => 

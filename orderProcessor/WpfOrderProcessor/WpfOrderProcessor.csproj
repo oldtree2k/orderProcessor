@@ -105,6 +105,7 @@
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </ApplicationDefinition>
+    <Compile Include="Model\DispatchPlan.cs" />
     <Compile Include="Model\Controller.cs" />
     <Compile Include="OrderSheets\NotificationDispatchOrderSheet.cs" />
     <Compile Include="OrderSheets\StickerDispatchOrderSheet.cs" />
