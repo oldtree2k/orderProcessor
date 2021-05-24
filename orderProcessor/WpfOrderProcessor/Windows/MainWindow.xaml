@@ -81,7 +81,7 @@
                 <RowDefinition />
             </Grid.RowDefinitions>
             <Label Grid.Row="0" Grid.Column="0" Content="卡屯日期：" HorizontalAlignment="Stretch" VerticalAlignment="Bottom"/>
-            <ComboBox Name="cbKanataDispatchingDay" Grid.Row="1" Grid.Column="0" VerticalAlignment="Stretch" >
+            <ComboBox Name="CbKanataDispatchingDay" Grid.Row="1" Grid.Column="0" VerticalAlignment="Stretch" >
                 <ComboBoxItem Content="Friday" IsSelected="true"/>
                 <ComboBoxItem Content="Saturday"/>
                 <ComboBoxItem Content="Sunday"/>
@@ -91,13 +91,13 @@
                 <ComboBoxItem Content="Thursday"/>
             </ComboBox>
             <Label Grid.Row="0" Grid.Column="1" Content="卡屯开始时间：" HorizontalAlignment="Stretch" VerticalAlignment="Bottom"/>
-            <xctk:TimePicker Name="tpKanataDispatchTime" Grid.Row="1" Grid.Column="1" Value="1:00pm"></xctk:TimePicker>
+            <xctk:TimePicker Name="TpKanataDispatchTime" Grid.Row="1" Grid.Column="1" Value="1:00pm"></xctk:TimePicker>
             <Label Grid.Row="0" Grid.Column="2" Content="卡屯间隔分钟：" HorizontalAlignment="Stretch" VerticalAlignment="Bottom"/>
-            <TextBox Name="TbKanataPickGap" Grid.Row="1" Grid.Column="2" HorizontalAlignment="Stretch" VerticalAlignment="Stretch">30</TextBox>
+            <xctk:UIntegerUpDown Name="IudKanataPickGap" Grid.Row="1" Grid.Column="2" Value="30"></xctk:UIntegerUpDown>
             <Label Grid.Row="0" Grid.Column="3" Content="卡屯分组人数：" HorizontalAlignment="Stretch" VerticalAlignment="Bottom"/>
-            <TextBox Name="tbKanataGroupNumber"  Grid.Row="1" Grid.Column="3" >30</TextBox>
+            <xctk:UIntegerUpDown Name="IudKanataGroupNumber" Grid.Row="1" Grid.Column="3" Value="30"></xctk:UIntegerUpDown>
             <Label Grid.Row="0" Grid.Column="4" Content="巴屯日期：" HorizontalAlignment="Stretch" VerticalAlignment="Bottom"/>
-            <ComboBox Name="cbBarrhavenDispatchDay" Grid.Row="1" Grid.Column="4" >
+            <ComboBox Name="CbBarrhavenDispatchDay" Grid.Row="1" Grid.Column="4" >
                 <ComboBoxItem Content="Friday"/>
                 <ComboBoxItem Content="Saturday"  IsSelected="true"/>
                 <ComboBoxItem Content="Sunday"/>
@@ -107,11 +107,11 @@
                 <ComboBoxItem Content="Thursday"/>
             </ComboBox>
             <Label Grid.Row="0" Grid.Column="5" Content="巴屯开始时间：" HorizontalAlignment="Stretch" VerticalAlignment="Bottom"/>
-            <xctk:TimePicker Name="tpBarrhavenDispatchTime" Grid.Row="1" Grid.Column="5" Value="5:00pm"></xctk:TimePicker>
+            <xctk:TimePicker Name="TpBarrhavenDispatchTime" Grid.Row="1" Grid.Column="5" Value="5:00pm"></xctk:TimePicker>
             <Label Grid.Row="0" Grid.Column="6" Content="巴屯间隔分钟：" HorizontalAlignment="Stretch" VerticalAlignment="Bottom"/>
-            <TextBox Name="TbBarrhavenPickGap" Grid.Row="1" Grid.Column="6" HorizontalAlignment="Stretch" VerticalAlignment="Stretch">30</TextBox>
+            <xctk:UIntegerUpDown Name="IudBarrhavenPickGap" Grid.Row="1" Grid.Column="6" Value="30"></xctk:UIntegerUpDown>
             <Label Grid.Row="0" Grid.Column="7" Content="巴屯分组人数：" HorizontalAlignment="Stretch" VerticalAlignment="Bottom"/>
-            <TextBox Name="tbBarrhavenGroupNumber" Grid.Row="1" Grid.Column="7">30</TextBox>
+            <xctk:UIntegerUpDown Name="IudBarrhavenGroupNumber" Grid.Row="1" Grid.Column="7" Value="30"></xctk:UIntegerUpDown>
         </Grid>
         <Button Name="BtnGenerateReport" Grid.Row="7" Grid.Column="0" Grid.ColumnSpan="2"  Margin="10,5,10,10" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" Click="BtnGenerateReport_Click"  Content="生成报表" IsEnabled="False"/>
 
