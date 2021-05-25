@@ -73,7 +73,15 @@ namespace WpfOrderProcessor
                 sequnceNumbers.Sort();
                 foreach (var sequenceNumber in sequnceNumbers)
                 {
-                    sequenceNumbers += sequenceNumber.ToString() + ",";
+                    long positiveSequenceNumber = sequenceNumber;
+                    if (positiveSequenceNumber < 0)
+                    {
+                        while (positiveSequenceNumber < 0L)
+                            positiveSequenceNumber += Controller.UnarrivedSubstractStep;
+                        sequenceNumbers += "旧";
+                    }
+                    sequenceNumbers += positiveSequenceNumber.ToString() + ",";
+
                     foreach (Order order in dispatchOrder.SequenceNumberOrders[sequenceNumber])
                     {
                         // only set Buyer and Reciever for first row for same person

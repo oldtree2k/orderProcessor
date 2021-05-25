@@ -21,7 +21,7 @@ namespace WpfOrderProcessor
         private List<Order> wechatOrdersFromThisWeek;
         private List<Order> unarrivedOrdersFromLastWeek;
         private List<Order> manualOrdersFromThisWeek;
-        private const long UnarrivedSubstractStep = 1000;
+        public const long UnarrivedSubstractStep = 1000;
 
 
         private Controller()
