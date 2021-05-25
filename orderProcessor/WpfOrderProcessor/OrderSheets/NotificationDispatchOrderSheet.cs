@@ -10,7 +10,7 @@ namespace WpfOrderProcessor
         private const string PredefinedPriceOrderNotificationDescription = "商品明细";
         private const int PredefinedPriceOrderNotificationColumnIndex = MaxOrderSheetColumnIndex + 1;
         private const int FirstDataRowIndex = 3;
-        private DispatchPlan dispatchPlan;
+        private readonly DispatchPlan dispatchPlan;
         private const string NotificationHeader = "您好!您在娜娜团订购的商品已经到货了,提货细节如下:";
         private const string OrderDetailsHeader = "订单详情:";
         private const string SequenceNumbersHeader = "订单号(提货时请报订单号):";
