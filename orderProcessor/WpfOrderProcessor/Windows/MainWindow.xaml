@@ -82,13 +82,13 @@
             </Grid.RowDefinitions>
             <Label Grid.Row="0" Grid.Column="0" Content="卡屯日期：" HorizontalAlignment="Stretch" VerticalAlignment="Bottom"/>
             <ComboBox Name="CbKanataDispatchDay" Grid.Row="1" Grid.Column="0" VerticalAlignment="Stretch" >
-                <ComboBoxItem Content="周五" IsSelected="true"/>
-                <ComboBoxItem Content="周六"/>
-                <ComboBoxItem Content="周日"/>
-                <ComboBoxItem Content="周一"/>
-                <ComboBoxItem Content="周二"/>
-                <ComboBoxItem Content="周三"/>
-                <ComboBoxItem Content="周四"/>
+                <ComboBoxItem Content="Sunday"/>
+                <ComboBoxItem Content="Monday"/>
+                <ComboBoxItem Content="Tuesday"/>
+                <ComboBoxItem Content="Wednesday"/>
+                <ComboBoxItem Content="Thursday"/>
+                <ComboBoxItem Content="Friday" IsSelected="true"/>
+                <ComboBoxItem Content="Saturday"/>
             </ComboBox>
             <Label Grid.Row="0" Grid.Column="1" Content="卡屯开始时间：" HorizontalAlignment="Stretch" VerticalAlignment="Bottom"/>
             <xctk:TimePicker Name="TpKanataDispatchTime" Grid.Row="1" Grid.Column="1" Value="1:00pm"></xctk:TimePicker>
@@ -98,13 +98,13 @@
             <xctk:UIntegerUpDown Name="IudKanataGroupNumber" Grid.Row="1" Grid.Column="3" Value="30"></xctk:UIntegerUpDown>
             <Label Grid.Row="0" Grid.Column="4" Content="巴屯日期：" HorizontalAlignment="Stretch" VerticalAlignment="Bottom"/>
             <ComboBox Name="CbBarrhavenDispatchDay" Grid.Row="1" Grid.Column="4" >
-                <ComboBoxItem Content="周五"/>
-                <ComboBoxItem Content="周六"  IsSelected="true"/>
-                <ComboBoxItem Content="周日"/>
-                <ComboBoxItem Content="周一"/>
-                <ComboBoxItem Content="周二"/>
-                <ComboBoxItem Content="周三"/>
-                <ComboBoxItem Content="周四"/>
+                <ComboBoxItem Content="Sunday"/>
+                <ComboBoxItem Content="Monday"/>
+                <ComboBoxItem Content="Tuesday"/>
+                <ComboBoxItem Content="Wednesday"/>
+                <ComboBoxItem Content="Thursday"/>
+                <ComboBoxItem Content="Friday"/>
+                <ComboBoxItem Content="Saturday" IsSelected="true"/>
             </ComboBox>
             <Label Grid.Row="0" Grid.Column="5" Content="巴屯开始时间：" HorizontalAlignment="Stretch" VerticalAlignment="Bottom"/>
             <xctk:TimePicker Name="TpBarrhavenDispatchTime" Grid.Row="1" Grid.Column="5" Value="5:00pm"></xctk:TimePicker>

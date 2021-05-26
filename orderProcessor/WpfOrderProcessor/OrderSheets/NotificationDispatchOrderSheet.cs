@@ -11,12 +11,13 @@ namespace WpfOrderProcessor
         private const int PredefinedPriceOrderNotificationColumnIndex = MaxOrderSheetColumnIndex + 1;
         private const int FirstDataRowIndex = 3;
         private readonly DispatchPlan dispatchPlan;
-        private const string NotificationHeader = "您好!您在娜娜团订购的商品已经到货了,提货细节如下:";
+        private const string NotificationHeader = "您好!您本周在娜娜生鲜团订购的商品已经到货了,提货细节如下:\r\n";
+        private const string NotificationFooter = "请自备现金及时前来取货,若有延误请私信群主。取货需要自报订单号,现金可以找零,谢谢惠顾。";
         private const string OrderDetailsHeader = "订单详情:";
-        private const string SequenceNumbersHeader = "订单号(提货时请报订单号):";
-        private const string DispatchTimeHeader = "发货时间:";
+        private const string SequenceNumbersHeader = "订单号:";
+        private const string DispatchTimeHeader = "取货时间:";
         private const string TotalIncludesNoWeight = "(此金额不包括称重商品)";
-        private const string TotalHeader = "合计:";
+        private const string TotalHeader = "合计金额:";
 
         public NotificationDispatchOrderSheet(Application application, Workbook workbook, List<Order> orders, string worksheetName, DispatchPlan dispatchPlan) : base(application, workbook, orders, worksheetName)
         {
@@ -73,14 +74,7 @@ namespace WpfOrderProcessor
                 sequnceNumbers.Sort();
                 foreach (var sequenceNumber in sequnceNumbers)
                 {
-                    long positiveSequenceNumber = sequenceNumber;
-                    if (positiveSequenceNumber < 0)
-                    {
-                        while (positiveSequenceNumber < 0L)
-                            positiveSequenceNumber += Controller.UnarrivedSubstractStep;
-                        sequenceNumbers += "旧";
-                    }
-                    sequenceNumbers += positiveSequenceNumber.ToString() + ",";
+                    sequenceNumbers += GetPositiveSequenceNumber(sequenceNumber) + ",";
 
                     foreach (Order order in dispatchOrder.SequenceNumberOrders[sequenceNumber])
                     {
@@ -106,12 +100,21 @@ namespace WpfOrderProcessor
 
                 greyRow = !greyRow;
                 worksheet.Rows[sheetRowIndex].EntireRow.Borders.Color = XlRgbColor.rgbBlack;
-                string message = sequenceNumbers + orderDetails + TotalHeader + total;
+                string message = NotificationHeader;
+
+                if (sequenceNumbers.EndsWith(","))
+                    sequenceNumbers = sequenceNumbers.TrimEnd(',');
+                message += sequenceNumbers + "\r\n";
+                if (orderDetails.EndsWith(","))
+                    orderDetails = orderDetails.TrimEnd(',');
+                message += orderDetails + "\r\n";
+                message += TotalHeader + total;
                 if (hasWeightMerchandise)
                     message += TotalIncludesNoWeight;
+                message += "\r\n";
 
-                message += "," + DispatchTimeHeader + this.dispatchPlan.Day + "" + dispatchTime.ToString("HH:mm");
-                message = NotificationHeader + message;
+                message += DispatchTimeHeader + CombineDayAndTime(dispatchPlan.Day, dispatchPlan.Time) + "\r\n";
+                message += NotificationFooter;
                 worksheet.Cells[firstRowIndexForThisPerson, PredefinedPriceOrderNotificationColumnIndex].Value2 = message;
                 sheetRowIndex++;
                 groupCounter++;
@@ -122,6 +125,15 @@ namespace WpfOrderProcessor
                 }
             }
             return sheetRowIndex;
+        }
+
+        private string CombineDayAndTime(DayOfWeek dayofWeek, DateTime dateTime)
+        {
+            DateTime today = DateTime.Today;
+            // The (... + 7) % 7 ensures we end up with a value in the range [0, 6]
+            int daysUntilDayOfWeek = ((int)dayofWeek - (int)today.DayOfWeek + 7) % 7;
+            DateTime nextDayOfWeek = today.AddDays(daysUntilDayOfWeek);
+            return nextDayOfWeek.ToString("MM-dd dddd ") + dateTime.ToString("HH:mm");
         }
     }
 }

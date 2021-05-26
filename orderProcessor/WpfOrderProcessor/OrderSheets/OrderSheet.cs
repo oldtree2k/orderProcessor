@@ -151,5 +151,19 @@ namespace WpfOrderProcessor
         protected abstract void WriteSumRowsExtra(int sheetRowIndex);
         protected abstract int WriteOrders();
         protected abstract void SetColumnStyleExtra(int sheetRowIndex);
+
+        protected string GetPositiveSequenceNumber(long sequenceNumber)
+        {
+            string result = "";
+            long positiveSequenceNumber = sequenceNumber;
+            if (positiveSequenceNumber < 0)
+            {
+                while (positiveSequenceNumber < 0L)
+                    positiveSequenceNumber += Controller.UnarrivedSubstractStep;
+                result = "J";
+            }
+
+            return result + positiveSequenceNumber.ToString();
+        }
     }
 }

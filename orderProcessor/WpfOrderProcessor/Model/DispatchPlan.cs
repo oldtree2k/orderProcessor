@@ -4,7 +4,7 @@ namespace WpfOrderProcessor
 {
     public class DispatchPlan
     {
-        public string Day
+        public DayOfWeek Day
         {
             get;
             set;

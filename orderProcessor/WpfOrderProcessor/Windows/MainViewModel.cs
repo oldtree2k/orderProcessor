@@ -43,11 +43,11 @@ namespace WpfOrderProcessor
             return controller.LoadFiles(wechatFileName, unarrivedOrdersFromLastWeekFileName, manualOrdersFromThisWeekFileName);
         }
 
-        public void Process(string kanataDispatchDay, DateTime kanataDispatchTime, uint kanataPickGap, uint kanataGroupNumber,
-                    string barrhavenDispatchDay, DateTime barrhavenDispatchTime, uint barrhavenPickGap, uint barrhavenGroupNumber)
+        public void Process(int kanataDispatchDayOfWeek, DateTime kanataDispatchTime, uint kanataPickGap, uint kanataGroupNumber,
+                    int barrhavenDispatchDayOfWeek, DateTime barrhavenDispatchTime, uint barrhavenPickGap, uint barrhavenGroupNumber)
         {
-            DispatchPlan kanataDispatchPlan = new DispatchPlan { Day = kanataDispatchDay, Time = kanataDispatchTime, Gap = kanataPickGap, GroupNumber = kanataGroupNumber };
-            DispatchPlan barrhavenDispatchPlan = new DispatchPlan { Day = barrhavenDispatchDay, Time = barrhavenDispatchTime, Gap = barrhavenPickGap, GroupNumber = barrhavenGroupNumber };
+            DispatchPlan kanataDispatchPlan = new DispatchPlan { Day = (DayOfWeek)kanataDispatchDayOfWeek, Time = kanataDispatchTime, Gap = kanataPickGap, GroupNumber = kanataGroupNumber };
+            DispatchPlan barrhavenDispatchPlan = new DispatchPlan { Day = (DayOfWeek)barrhavenDispatchDayOfWeek, Time = barrhavenDispatchTime, Gap = barrhavenPickGap, GroupNumber = barrhavenGroupNumber };
             controller.Process(kanataDispatchPlan, barrhavenDispatchPlan);
         }
 

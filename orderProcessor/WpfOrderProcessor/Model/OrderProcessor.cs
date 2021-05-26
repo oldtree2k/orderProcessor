@@ -10,7 +10,8 @@ namespace WpfOrderProcessor
         private const string OrderBeingCancelled = "申请取消中";
         private const string OrderCancelled = "订单取消";
         private const string OrderFinished = "订单完成";
-        private const string BarrhavenOrderIndicator = "巴屯";
+        private readonly string[] BarrhavenOrderIndicators = new string[] { "巴屯", "巴囤", "barrhaven", "八屯", "八囤", "把屯" };
+        private const string BarrhavenOrderIndicatorInMerchandise = "巴屯";
 
         private const string SellerMemoOriginalQuantity = "程序原订";
 
@@ -113,7 +114,7 @@ namespace WpfOrderProcessor
             var barrhavenGroupedOrders = groupedOrders.Where(ordersInAGroup => ordersInAGroup.Any(o => IsBarrhavenOrder(o)))
                                                         .SelectMany(gOrder => gOrder)
                                                         // don't show the barrhaven indicator orders
-                                                        .Where(o => !o.Merchandise.OriginalName.Contains(BarrhavenOrderIndicator))
+                                                        .Where(o => !o.Merchandise.OriginalName.Contains(BarrhavenOrderIndicatorInMerchandise))
                                                         .ToList();
             var kanataGroupedOrders = groupedOrders.Where(ordersInAGroup => !ordersInAGroup.Any(o => IsBarrhavenOrder(o)))
                                                         .SelectMany(gOrder => gOrder).ToList();
@@ -124,10 +125,20 @@ namespace WpfOrderProcessor
 
         private bool IsBarrhavenOrder(Order order)
         {
-            return order.Merchandise.OriginalName.Contains(BarrhavenOrderIndicator) 
-                || (order.UserMemo != null) && order.UserMemo.Contains(BarrhavenOrderIndicator)
-                || (order.SellerMemo != null) && order.SellerMemo.Contains(BarrhavenOrderIndicator)
-                || order.Receiver.Contains(BarrhavenOrderIndicator);
+            bool isBarrhavenOrder = false;
+            foreach (string indicator in BarrhavenOrderIndicators)
+            {
+                isBarrhavenOrder = order.Merchandise.OriginalName.ToLower().Contains(indicator)
+                    || (order.UserMemo != null) && order.UserMemo.ToLower().Contains(indicator)
+                    || (order.SellerMemo != null) && order.SellerMemo.ToLower().Contains(indicator)
+                    || order.Receiver.ToLower().Contains(indicator);
+
+                if (isBarrhavenOrder)
+                    return isBarrhavenOrder;
+            }
+
+            return isBarrhavenOrder;
+
         }
     }
 }

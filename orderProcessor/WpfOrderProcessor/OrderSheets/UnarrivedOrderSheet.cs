@@ -95,7 +95,7 @@ namespace WpfOrderProcessor
             {
                 worksheet.Cells[sheetRowIndex, BuyerColumnIndex].Value2 = order.Buyer;
                 worksheet.Cells[sheetRowIndex, ReceiverColumnIndex].Value2 = order.Receiver;
-                worksheet.Cells[sheetRowIndex, SequenceNumberColumnIndex].Value2 = order.SequenceNumber;
+                worksheet.Cells[sheetRowIndex, SequenceNumberColumnIndex].Value2 = GetPositiveSequenceNumber(order.SequenceNumber);
 
                 worksheet.Cells[sheetRowIndex, ColumnIndexOrderNumber].Value2 = order.OrderNumber;
 

@@ -78,7 +78,7 @@ namespace WpfOrderProcessor
                 {
                     sheetRowIndex++;
                     worksheet.Cells[sheetRowIndex, BuyerColumnIndex].Value2 = order.Buyer;
-                    worksheet.Cells[sheetRowIndex, SequenceNumberColumnIndex].Value2 = order.SequenceNumber;
+                    worksheet.Cells[sheetRowIndex, SequenceNumberColumnIndex].Value2 = GetPositiveSequenceNumber(order.SequenceNumber);
                     worksheet.Cells[sheetRowIndex, ReceiverColumnIndex].Value2 = order.Receiver;
 
                     lastOrder = Order.CloneWithoutMerchandiseQuantityAmount(order);
