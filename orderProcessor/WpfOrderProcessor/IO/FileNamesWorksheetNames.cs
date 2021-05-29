@@ -24,11 +24,11 @@ namespace WpfOrderProcessor
         public const string UnarrivedOrdersWorksheetName = "未到商品明细";
         public const string WorksheetMerchandisesSum = "商品汇总";
         public const string WorksheetBarrhavenMerchandisesSum = "巴屯商品汇总";
-        public const string WorksheetDispatchBarrhaven = "巴屯派送明细";
-        public const string WorksheetStickerDispatchBarrhaven = "巴屯派送标签明细";
-        public const string WorksheetNotificationDispatchBarrhaven = "巴屯派送通知明细";
-        public const string WorksheetNotificationDispatchKanata = "卡屯派送通知明细";
-        public const string WorksheetDispatchKanata = "卡屯派送明细";
+        public const string WorksheetDispatchBarrhaven = "巴屯派送";
+        public const string WorksheetStickerDispatchBarrhaven = "巴屯标签";
+        public const string WorksheetNotificationDispatchBarrhaven = "巴屯通知";
+        public const string WorksheetNotificationDispatchKanata = "卡屯通知";
+        public const string WorksheetDispatchKanata = "卡屯派送";
         public const string WorksheetDispatchUserCancelled = "用户取消订单";
         public const string WorksheetDispatchSellerCancelled = "群主取消订单";
         public const string WorksheetDispatchFinished = "完成订单";

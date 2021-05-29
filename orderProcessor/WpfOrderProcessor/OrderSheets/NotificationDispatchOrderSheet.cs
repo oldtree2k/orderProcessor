@@ -12,12 +12,12 @@ namespace WpfOrderProcessor
         private const int FirstDataRowIndex = 3;
         private readonly DispatchPlan dispatchPlan;
         private const string NotificationHeader = "您好!您本周在娜娜生鲜团订购的商品已经到货了,提货细节如下:\r\n";
-        private const string NotificationFooter = "请自备现金及时前来取货,若有延误请私信群主。取货需要自报订单号,现金可以找零,谢谢惠顾。";
+        private const string NotificationFooter = "请自备现金及时前来取货,若不能按时取货请私信群主。取货需要自报订单号,现金可以找零,谢谢惠顾。";
         private const string OrderDetailsHeader = "订单详情:";
         private const string SequenceNumbersHeader = "订单号:";
         private const string DispatchTimeHeader = "取货时间:";
         private const string TotalIncludesNoWeight = "(此金额不包括称重商品)";
-        private const string TotalHeader = "合计金额:";
+        private const string TotalHeader = "合计金额:$";
 
         public NotificationDispatchOrderSheet(Application application, Workbook workbook, List<Order> orders, string worksheetName, DispatchPlan dispatchPlan) : base(application, workbook, orders, worksheetName)
         {
@@ -70,9 +70,9 @@ namespace WpfOrderProcessor
                 string sequenceNumbers = SequenceNumbersHeader;
                 double total = 0;
                 bool hasWeightMerchandise = false;
-                List<long> sequnceNumbers = dispatchOrder.SequenceNumberOrders.Keys.ToList();
-                sequnceNumbers.Sort();
-                foreach (var sequenceNumber in sequnceNumbers)
+                List<long> sequnceNumbersForSamePerson = dispatchOrder.SequenceNumberOrders.Keys.ToList();
+                sequnceNumbersForSamePerson.Sort();
+                foreach (var sequenceNumber in sequnceNumbersForSamePerson)
                 {
                     sequenceNumbers += GetPositiveSequenceNumber(sequenceNumber) + ",";
 
@@ -113,7 +113,7 @@ namespace WpfOrderProcessor
                     message += TotalIncludesNoWeight;
                 message += "\r\n";
 
-                message += DispatchTimeHeader + CombineDayAndTime(dispatchPlan.Day, dispatchPlan.Time) + "\r\n";
+                message += DispatchTimeHeader + CombineDayAndTime(dispatchPlan.Day, dispatchTime) + "\r\n";
                 message += NotificationFooter;
                 worksheet.Cells[firstRowIndexForThisPerson, PredefinedPriceOrderNotificationColumnIndex].Value2 = message;
                 sheetRowIndex++;
