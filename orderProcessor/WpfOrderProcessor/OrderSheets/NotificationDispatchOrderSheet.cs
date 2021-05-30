@@ -133,7 +133,7 @@ namespace WpfOrderProcessor
             // The (... + 7) % 7 ensures we end up with a value in the range [0, 6]
             int daysUntilDayOfWeek = ((int)dayofWeek - (int)today.DayOfWeek + 7) % 7;
             DateTime nextDayOfWeek = today.AddDays(daysUntilDayOfWeek);
-            return nextDayOfWeek.ToString("MM-dd dddd ") + dateTime.ToString("HH:mm");
+            return nextDayOfWeek.ToString("MM-dd dddd ") + dateTime.ToString("hh:mm tt");
         }
     }
 }
