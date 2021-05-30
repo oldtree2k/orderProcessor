@@ -90,7 +90,7 @@ namespace WpfOrderProcessor
             HashSet<long> processedOrders = new HashSet<long>();
             bool greyRow = true;
             var dispatchOrders = orders.GroupBy(
-                o => new User() { Buyer = o.Buyer, Receiver = o.Receiver },
+                o => o.User,
                 (user, orders) => new DispatchOrder(user, 
                     orders.GroupBy(o => o.SequenceNumber).ToDictionary(
                         g => g.Key, g => g.ToList()))

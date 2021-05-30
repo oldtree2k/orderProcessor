@@ -76,14 +76,14 @@ namespace WpfOrderProcessor
                 if (processResult.BarrhavenGroupedOrders.Count > 0)
                 {
                     new StickerDispatchOrderSheet(application, workbook, processResult.BarrhavenGroupedOrders, FileNamesWorksheetNames.WorksheetStickerDispatchBarrhaven).Create();
-                    new NotificationDispatchOrderSheet(application, workbook, processResult.BarrhavenGroupedOrders, FileNamesWorksheetNames.WorksheetNotificationDispatchBarrhaven, barrhavenDispatchPlan).Create();
+                    new NotificationDispatchOrderSheet(application, workbook, processResult.BarrhavenGroupedOrders, processResult.UnarrivedOrdersForThisWeek, FileNamesWorksheetNames.WorksheetNotificationDispatchBarrhaven, barrhavenDispatchPlan).Create();
                 }
 
                 // write kanata dispatch
                 GenerateDispatchOrders(application, workbook, processResult.KanataGroupedOrders, FileNamesWorksheetNames.WorksheetDispatchKanata);
                 if (processResult.KanataGroupedOrders.Count > 0)
                 {
-                    new NotificationDispatchOrderSheet(application, workbook, processResult.KanataGroupedOrders, FileNamesWorksheetNames.WorksheetNotificationDispatchKanata, kanataDispatchPlan).Create();
+                    new NotificationDispatchOrderSheet(application, workbook, processResult.KanataGroupedOrders, processResult.UnarrivedOrdersForThisWeek, FileNamesWorksheetNames.WorksheetNotificationDispatchKanata, kanataDispatchPlan).Create();
                 }
 
                 // write user cancelled orders

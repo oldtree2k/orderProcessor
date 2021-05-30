@@ -110,7 +110,7 @@ namespace WpfOrderProcessor
             }
 
             // split arrived orders to barrhaven and kanata orders
-            var groupedOrders = arrivedOrders.GroupBy(o => new { o.Buyer, o.Receiver });
+            var groupedOrders = arrivedOrders.GroupBy(o => o.User);
             var barrhavenGroupedOrders = groupedOrders.Where(ordersInAGroup => ordersInAGroup.Any(o => IsBarrhavenOrder(o)))
                                                         .SelectMany(gOrder => gOrder)
                                                         // don't show the barrhaven indicator orders

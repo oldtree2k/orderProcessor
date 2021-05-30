@@ -18,10 +18,13 @@ namespace WpfOrderProcessor
         private const string DispatchTimeHeader = "取货时间:";
         private const string TotalIncludesNoWeight = "(此金额不包括称重商品)";
         private const string TotalHeader = "合计金额:$";
+        private List<Order> unarrivedOrdersForThisWeek;
 
-        public NotificationDispatchOrderSheet(Application application, Workbook workbook, List<Order> orders, string worksheetName, DispatchPlan dispatchPlan) : base(application, workbook, orders, worksheetName)
+
+        public NotificationDispatchOrderSheet(Application application, Workbook workbook, List<Order> orders, List<Order> unarrivedOrdersForThisWeek, string worksheetName, DispatchPlan dispatchPlan) : base(application, workbook, orders, worksheetName)
         {
             this.dispatchPlan = dispatchPlan;
+            this.unarrivedOrdersForThisWeek = unarrivedOrdersForThisWeek;
         }
 
         protected override void WriteSheetNameRowExtra(int sheetRowIndex)
@@ -53,7 +56,7 @@ namespace WpfOrderProcessor
             HashSet<long> processedOrders = new HashSet<long>();
             bool greyRow = true;
             var dispatchOrders = orders.GroupBy(
-                o => new User() { Buyer = o.Buyer, Receiver = o.Receiver },
+                o => o.User,
                 (user, orders) => new DispatchOrder(user, 
                     orders.GroupBy(o => o.SequenceNumber).ToDictionary(
                         g => g.Key, g => g.ToList()))

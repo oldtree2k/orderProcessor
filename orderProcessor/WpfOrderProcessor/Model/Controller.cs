@@ -64,7 +64,7 @@ namespace WpfOrderProcessor
             distinctMerchandises = merchandisesFromOrders.Distinct().ToList();
             distinctMerchandises.Sort();
             // merge users
-            var usersFromOrders = orders.GroupBy(o => new User { Buyer = o.Buyer, Receiver = o.Receiver }).Select(g => g.Key).OrderBy(u => u.Buyer).ToList();
+            var usersFromOrders = orders.GroupBy(o => o.User).Select(g => g.Key).OrderBy(u => u.Buyer).ToList();
             var usersFromTextFile = new UserReader().ReadUsers();
             usersFromOrders.AddRange(usersFromTextFile);
             distinctUsers = usersFromOrders.Distinct().ToList();
@@ -83,7 +83,7 @@ namespace WpfOrderProcessor
         public void AddManualOrder(Order order)
         {
             manualOrdersFromThisWeek.Add(order);
-            User user = new User { Buyer = order.Buyer, Receiver = order.Receiver };
+            User user = order.User;
             AddUser(user);
             AddMerchandise(order.MerchandiseName);
         }

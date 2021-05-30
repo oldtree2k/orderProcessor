@@ -85,6 +85,11 @@ namespace WpfOrderProcessor
                     this.receiver = LowerAndTrim(value); } 
         }
 
+        public User User
+        {
+            get { return new User { Buyer = this.Buyer, Receiver = this.Receiver }; }
+        }
+
         [ExcelColumn("联系电话")]
         public string Telephone { get; set; }
 
