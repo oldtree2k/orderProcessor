@@ -18,6 +18,7 @@ namespace WpfOrderProcessor
         private const string DispatchTimeHeader = "取货时间:";
         private const string TotalIncludesNoWeight = "(此金额不包括称重商品)";
         private const string TotalHeader = "合计金额:$";
+        private const string UnarrivedOrdersHeader = "本周未到商品(自动延期到下周):";
         private List<Order> unarrivedOrdersForThisWeek;
 
 
@@ -100,17 +101,27 @@ namespace WpfOrderProcessor
                         }
                     }
                 }
+                sequenceNumbers = RemoveEndComma(sequenceNumbers);
+                orderDetails = RemoveEndComma(orderDetails);
+
+                string unarrivedOrders = UnarrivedOrdersHeader;
+                var unarrivedOrdersForThisPerson = this.unarrivedOrdersForThisWeek.Where(o => o.User == dispatchOrder.User);
+                foreach (var unarrivedOrder in unarrivedOrdersForThisPerson)
+                {
+                    unarrivedOrders += unarrivedOrder.Merchandise.ShortName + ",";
+                }
+                unarrivedOrders = RemoveEndComma(unarrivedOrders);
 
                 greyRow = !greyRow;
                 worksheet.Rows[sheetRowIndex].EntireRow.Borders.Color = XlRgbColor.rgbBlack;
                 string message = NotificationHeader;
 
-                if (sequenceNumbers.EndsWith(","))
-                    sequenceNumbers = sequenceNumbers.TrimEnd(',');
                 message += sequenceNumbers + "\r\n";
-                if (orderDetails.EndsWith(","))
-                    orderDetails = orderDetails.TrimEnd(',');
                 message += orderDetails + "\r\n";
+                if (unarrivedOrders != UnarrivedOrdersHeader)
+                {
+                    message += unarrivedOrders + "\r\n";
+                }
                 message += TotalHeader + total;
                 if (hasWeightMerchandise)
                     message += TotalIncludesNoWeight;
@@ -128,6 +139,14 @@ namespace WpfOrderProcessor
                 }
             }
             return sheetRowIndex;
+        }
+
+        private string RemoveEndComma(string input)
+        {
+            if (input.EndsWith(","))
+                input = input.TrimEnd(',');
+
+            return input;
         }
 
         private string CombineDayAndTime(DayOfWeek dayofWeek, DateTime dateTime)
