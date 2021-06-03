@@ -63,7 +63,7 @@ namespace WpfOrderProcessor
                         g => g.Key, g => g.ToList()))
             ).OrderBy(o => o.GetMinPositiveSequenceNumber());
 
-            DateTime dispatchTime = dispatchPlan.Time;
+            DateTime dispatchTime = dispatchPlan.EarlyTime;
             int groupCounter = 0;
 
             foreach (DispatchOrder dispatchOrder in dispatchOrders)

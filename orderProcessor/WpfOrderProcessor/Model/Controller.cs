@@ -14,6 +14,7 @@ namespace WpfOrderProcessor
         private readonly XlsxWriter xlsxWriter;
         private ImmutableDictionary<string, int> unarrivedMerchandisesForThisWeek;
         private ImmutableDictionary<string, double> priceAdjustedMerchandisesForThisWeek;
+        private ImmutableHashSet<string> lateArrivingMerchandisesForThisWeek;
         private List<Merchandise> distinctMerchandises = new List<Merchandise>();
         private List<User> distinctUsers = new List<User>();
         private const long ManualOrderStartSequenceNumber = 500;
@@ -31,6 +32,7 @@ namespace WpfOrderProcessor
             orderProcessor = new OrderProcessor();
             unarrivedMerchandisesForThisWeek = ImmutableDictionary<string, int>.Empty;
             priceAdjustedMerchandisesForThisWeek = ImmutableDictionary<string, double>.Empty;
+            lateArrivingMerchandisesForThisWeek = ImmutableHashSet<string>.Empty;
         }
 
         public static Controller GetInstance()
@@ -72,6 +74,7 @@ namespace WpfOrderProcessor
 
             unarrivedMerchandisesForThisWeek = ImmutableDictionary<string, int>.Empty;
             priceAdjustedMerchandisesForThisWeek = ImmutableDictionary<string, double>.Empty;
+            lateArrivingMerchandisesForThisWeek = ImmutableHashSet<string>.Empty;
             return true;
         }
 
@@ -128,12 +131,18 @@ namespace WpfOrderProcessor
             this.priceAdjustedMerchandisesForThisWeek = priceAdjustedMerchandisesForThisWeek;
         }
 
+        public void SetLateArrivingMerchandisesForThisWeek(ImmutableHashSet<string> lateArrivingMerchandisesForThisWeek)
+        {
+            this.lateArrivingMerchandisesForThisWeek = lateArrivingMerchandisesForThisWeek;
+        }
+
         public IEnumerable<ChangedMerchandise> GetChangedMerchandisesForThisWeek(bool includeAllMerchandises)
         {
             var merchandises = GetOngoingMerchandises()
                 .Where(m => includeAllMerchandises || 
                             priceAdjustedMerchandisesForThisWeek.ContainsKey(m.OriginalName) ||
-                            unarrivedMerchandisesForThisWeek.ContainsKey(m.OriginalName))
+                            unarrivedMerchandisesForThisWeek.ContainsKey(m.OriginalName) ||
+                            lateArrivingMerchandisesForThisWeek.Contains(m.OriginalName))
                 .Select(m =>
                 {
                     int arrivedQuantity = 0;
@@ -150,6 +159,7 @@ namespace WpfOrderProcessor
                         priceAdjusted = true;
                         newPrice = priceAdjustedMerchandisesForThisWeek[m.OriginalName];
                     }
+                    bool lateArriving = lateArrivingMerchandisesForThisWeek.Contains(m.OriginalName);
 
                     return new ChangedMerchandise
                     {
@@ -157,7 +167,8 @@ namespace WpfOrderProcessor
                         Name = m.OriginalName,
                         ArrivedQuantity = arrivedQuantity,
                         PriceAdjusted = priceAdjusted,
-                        NewPrice = newPrice
+                        NewPrice = newPrice,
+                        LateArriving = lateArriving
                     };
                 });
 

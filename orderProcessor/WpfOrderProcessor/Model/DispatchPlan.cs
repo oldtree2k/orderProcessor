@@ -9,7 +9,12 @@ namespace WpfOrderProcessor
             get;
             set;
         }
-        public DateTime Time
+        public DateTime EarlyTime
+        {
+            get;
+            set;
+        }
+        public DateTime LateTime
         {
             get;
             set;

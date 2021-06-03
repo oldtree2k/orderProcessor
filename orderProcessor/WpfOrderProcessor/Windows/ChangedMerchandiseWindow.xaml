@@ -20,6 +20,7 @@
                 <local:DataGridIntColumn Header="到货数量" Binding="{Binding Path=ArrivedQuantity}" Width="Auto"/>
                 <DataGridCheckBoxColumn Header="调价" Binding="{Binding Path=PriceAdjusted}" Width="Auto"/>
                 <local:DataGridDoubleColumn Header="新价格" Binding="{Binding Path=NewPrice}" Width="Auto"/>
+                <DataGridCheckBoxColumn Header="晚到" Binding="{Binding Path=LateArriving}" Width="Auto"/>
                 <DataGridTextColumn Header="商品名称" Binding="{Binding Path=Name}" IsReadOnly="True" Width="*"/>
             </DataGrid.Columns>
         </DataGrid>

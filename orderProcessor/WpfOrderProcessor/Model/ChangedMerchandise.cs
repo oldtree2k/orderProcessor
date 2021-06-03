@@ -13,5 +13,7 @@ namespace WpfOrderProcessor
         public int ArrivedQuantity { get; set; }
         public bool PriceAdjusted { get; set; }
         public double NewPrice { get; set; }
+
+        public bool LateArriving { get; set; }
     }
 }

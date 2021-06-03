@@ -22,15 +22,20 @@ namespace WpfOrderProcessor
         {
             Dictionary<string, int> unarrivedMerchandises = new Dictionary<string, int>();
             Dictionary<string, double> priceAdjustedMerchandises = new Dictionary<string, double>();
+            HashSet<string> lateArrivingMerchandises = new HashSet<string>();
+
             ChangedMerchandises.ToList().ForEach(m =>
             {
                 if (m.NotArrived)
                     unarrivedMerchandises.Add(m.Name, m.ArrivedQuantity);
                 if (m.PriceAdjusted)
                     priceAdjustedMerchandises.Add(m.Name, m.NewPrice);
+                if (m.LateArriving)
+                    lateArrivingMerchandises.Add(m.Name);
             });
             controller.SetUnarrivedMerchandisesForThisWeek(unarrivedMerchandises.ToImmutableDictionary());
             controller.SetPriceAdjustedMerchandisesForThisWeek(priceAdjustedMerchandises.ToImmutableDictionary());
+            controller.SetLateArrivingMerchandisesForThisWeek(lateArrivingMerchandises.ToImmutableHashSet());
         }
 
         public ObservableCollection<ChangedMerchandise> ChangedMerchandises
