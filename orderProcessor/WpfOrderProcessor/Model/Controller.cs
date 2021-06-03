@@ -179,7 +179,7 @@ namespace WpfOrderProcessor
         {
             var orders = MergeOrders(wechatOrdersFromThisWeek, unarrivedOrdersFromLastWeek, manualOrdersFromThisWeek);
             ProcessResult processResult = orderProcessor.Process(orders, unarrivedMerchandisesForThisWeek, priceAdjustedMerchandisesForThisWeek);
-            xlsxWriter.WriteDispatcher(processResult, kanataDispatchPlan, barrhavenDispatchPlan);
+            xlsxWriter.WriteDispatcher(processResult, kanataDispatchPlan, barrhavenDispatchPlan, lateArrivingMerchandisesForThisWeek);
             new UserWriter().WriteUsers(distinctUsers);
             new MerchandiseWriter().WriteMerchandises(distinctMerchandises);
         }

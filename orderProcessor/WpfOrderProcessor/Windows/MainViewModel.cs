@@ -46,8 +46,8 @@ namespace WpfOrderProcessor
         public void Process(int kanataDispatchDayOfWeek, DateTime kanataDispatchEarlyTime, DateTime kanataDispatchLateTime, uint kanataPickGap, uint kanataGroupNumber,
                     int barrhavenDispatchDayOfWeek, DateTime barrhavenDispatchTime, uint barrhavenPickGap, uint barrhavenGroupNumber)
         {
-            DispatchPlan kanataDispatchPlan = new DispatchPlan { Day = (DayOfWeek)kanataDispatchDayOfWeek, EarlyTime = kanataDispatchEarlyTime, LateTime = kanataDispatchLateTime, Gap = kanataPickGap, GroupNumber = kanataGroupNumber };
-            DispatchPlan barrhavenDispatchPlan = new DispatchPlan { Day = (DayOfWeek)barrhavenDispatchDayOfWeek, EarlyTime = barrhavenDispatchTime, Gap = barrhavenPickGap, GroupNumber = barrhavenGroupNumber };
+            DispatchPlan kanataDispatchPlan = new DispatchPlan { Day = (DayOfWeek)kanataDispatchDayOfWeek, EarlyTime = kanataDispatchEarlyTime, LateTime = kanataDispatchLateTime, Gap = kanataPickGap, GroupNumber = kanataGroupNumber, OnlyEarlyTime = false };
+            DispatchPlan barrhavenDispatchPlan = new DispatchPlan { Day = (DayOfWeek)barrhavenDispatchDayOfWeek, EarlyTime = barrhavenDispatchTime, Gap = barrhavenPickGap, GroupNumber = barrhavenGroupNumber, OnlyEarlyTime = true };
             controller.Process(kanataDispatchPlan, barrhavenDispatchPlan);
         }
 

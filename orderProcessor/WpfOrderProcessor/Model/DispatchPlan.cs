@@ -29,5 +29,8 @@ namespace WpfOrderProcessor
             get;
             set;
         }
+
+        public bool OnlyEarlyTime
+        { get; set; }
     }
 }

@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Collections.Immutable;
 using System.Linq;
 using Microsoft.Office.Interop.Excel;
 
@@ -20,12 +21,14 @@ namespace WpfOrderProcessor
         private const string TotalHeader = "合计金额:$";
         private const string UnarrivedOrdersHeader = "本周未到商品(自动延期到下周):";
         private List<Order> unarrivedOrdersForThisWeek;
+        private ImmutableHashSet<string> lateArrivingMerchandisesForThisWeek;
 
 
-        public NotificationDispatchOrderSheet(Application application, Workbook workbook, List<Order> orders, List<Order> unarrivedOrdersForThisWeek, string worksheetName, DispatchPlan dispatchPlan) : base(application, workbook, orders, worksheetName)
+        public NotificationDispatchOrderSheet(Application application, Workbook workbook, List<Order> orders, List<Order> unarrivedOrdersForThisWeek, string worksheetName, DispatchPlan dispatchPlan, ImmutableHashSet<string> lateArrivingMerchandisesForThisWeek) : base(application, workbook, orders, worksheetName)
         {
             this.dispatchPlan = dispatchPlan;
             this.unarrivedOrdersForThisWeek = unarrivedOrdersForThisWeek;
+            this.lateArrivingMerchandisesForThisWeek = lateArrivingMerchandisesForThisWeek;
         }
 
         protected override void WriteSheetNameRowExtra(int sheetRowIndex)
@@ -63,11 +66,14 @@ namespace WpfOrderProcessor
                         g => g.Key, g => g.ToList()))
             ).OrderBy(o => o.GetMinPositiveSequenceNumber());
 
-            DateTime dispatchTime = dispatchPlan.EarlyTime;
-            int groupCounter = 0;
+            DateTime dispatchEarlyTime = dispatchPlan.EarlyTime;
+            DateTime dispatchLateTime = dispatchPlan.LateTime;
+            int groupCounterForEarlyTime = 0;
+            int groupCounterForLateTime = 0;
 
             foreach (DispatchOrder dispatchOrder in dispatchOrders)
             {
+                bool hasLateArrivingMerchandise = !dispatchPlan.OnlyEarlyTime && dispatchOrder.SequenceNumberOrders.Values.SelectMany(x => x).Any(o => lateArrivingMerchandisesForThisWeek.Contains(o.MerchandiseName));
                 int firstRowIndexForThisPerson = sheetRowIndex;
 
                 string orderDetails  = OrderDetailsHeader;
@@ -123,20 +129,35 @@ namespace WpfOrderProcessor
                     message += unarrivedOrders + "\r\n";
                 }
                 message += TotalHeader + total;
+
                 if (hasWeightMerchandise)
                     message += TotalIncludesNoWeight;
                 message += "\r\n";
 
-                message += DispatchTimeHeader + CombineDayAndTime(dispatchPlan.Day, dispatchTime) + "\r\n";
+                if (hasLateArrivingMerchandise)
+                {
+                    message += DispatchTimeHeader + CombineDayAndTime(dispatchPlan.Day, dispatchLateTime) + "\r\n";
+                    groupCounterForLateTime++;
+                    if (groupCounterForLateTime >= dispatchPlan.GroupNumber)
+                    {
+                        dispatchLateTime = dispatchLateTime.AddMinutes(dispatchPlan.Gap);
+                        groupCounterForLateTime = 0;
+                    }
+                }
+                else
+                {
+                    message += DispatchTimeHeader + CombineDayAndTime(dispatchPlan.Day, dispatchEarlyTime) + "\r\n";
+                    groupCounterForEarlyTime++;
+                    if (groupCounterForEarlyTime >= dispatchPlan.GroupNumber)
+                    {
+                        dispatchEarlyTime = dispatchEarlyTime.AddMinutes(dispatchPlan.Gap);
+                        groupCounterForEarlyTime = 0;
+                    }
+                }
+
                 message += NotificationFooter;
                 worksheet.Cells[firstRowIndexForThisPerson, PredefinedPriceOrderNotificationColumnIndex].Value2 = message;
                 sheetRowIndex++;
-                groupCounter++;
-                if (groupCounter >= dispatchPlan.GroupNumber)
-                {
-                    dispatchTime = dispatchTime.AddMinutes(dispatchPlan.Gap);
-                    groupCounter = 0;
-                }
             }
             return sheetRowIndex;
         }

@@ -12,7 +12,7 @@ namespace WpfOrderProcessor
     public partial class MainWindow : Window
     {
         private readonly MainViewModel mainViewModel;
-        private readonly DateTime defaultDispatchPlanTime = new DateTime(1, 1, 1, 13, 0, 0);
+        private readonly DateTime defaultDispatchPlanTime = new DateTime(1, 1, 1, 23, 0, 0);
         private const uint DefaultDispatchPlanGap = 30;
         private const uint DefaultDispatchPlanGroupNumber = 30;
 
