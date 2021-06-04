@@ -13,7 +13,7 @@
             <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
 
-        <Label Grid.Row="0" Content="请选择本周未到货商品（取消商品和订单请在到货数量输入-1），或者选择调价商品并输入新价格：" Margin="10,10,10,0" HorizontalAlignment="Left" VerticalAlignment="Top"/>
+        <Label Grid.Row="0" Content="请选择本周未到货商品（取消商品和订单请在到货数量输入-1），或选择调价商品并输入新价格，或选择晚到（所选商品就会被分配在下午派送）：" Margin="10,10,10,0" HorizontalAlignment="Left" VerticalAlignment="Top"/>
         <DataGrid ItemsSource="{Binding ChangedMerchandises}" Name="DgdMerchandise" Grid.Row="1" HorizontalAlignment="Stretch" Margin="10,0,10,0" VerticalAlignment="Stretch" AutoGenerateColumns="False">
             <DataGrid.Columns>
                 <DataGridCheckBoxColumn Header="未到" Binding="{Binding Path=NotArrived}" Width="Auto"/>
