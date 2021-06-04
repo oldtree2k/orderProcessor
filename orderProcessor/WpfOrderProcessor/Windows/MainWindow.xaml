@@ -5,7 +5,7 @@
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:WpfOrderProcessor"
-        Title="订单处理" Height="580" Width="700" MinHeight="500" MinWidth="600">
+        Title="订单处理" Height="580" Width="700" MinHeight="500" MinWidth="650">
     <Window.DataContext>
         <local:MainViewModel/>
     </Window.DataContext>
@@ -96,9 +96,9 @@
                 <ComboBoxItem Content="周五" IsSelected="true"/>
                 <ComboBoxItem Content="周六"/>
             </ComboBox>
-            <Label Grid.Row="1" Grid.Column="1" Content="早派送开始时间" HorizontalAlignment="Stretch" VerticalAlignment="Bottom"/>
+            <Label Grid.Row="1" Grid.Column="1" Content="早派送开始" HorizontalAlignment="Stretch" VerticalAlignment="Bottom"/>
             <xctk:TimePicker Name="TpKanataDispatchEarlyTime" Grid.Row="2" Grid.Column="1" Value="11:00am"></xctk:TimePicker>
-            <Label Grid.Row="1" Grid.Column="2" Content="晚派送开始时间" HorizontalAlignment="Stretch" VerticalAlignment="Bottom"/>
+            <Label Grid.Row="1" Grid.Column="2" Content="晚派送开始" HorizontalAlignment="Stretch" VerticalAlignment="Bottom"/>
             <xctk:TimePicker Name="TpKanataDispatchLateTime" Grid.Row="2" Grid.Column="2" Value="4:00pm"></xctk:TimePicker>
             <Label Grid.Row="1" Grid.Column="3" Content="分组人数" HorizontalAlignment="Stretch" VerticalAlignment="Bottom"/>
             <xctk:UIntegerUpDown Name="IudKanataGroupNumber" Grid.Row="2" Grid.Column="3" Value="30"></xctk:UIntegerUpDown>
@@ -116,7 +116,7 @@
                 <ComboBoxItem Content="周五"/>
                 <ComboBoxItem Content="周六" IsSelected="true"/>
             </ComboBox>
-            <Label Grid.Row="1" Grid.Column="7" Content="派送开始时间" HorizontalAlignment="Stretch" VerticalAlignment="Bottom"/>
+            <Label Grid.Row="1" Grid.Column="7" Content="派送开始" HorizontalAlignment="Stretch" VerticalAlignment="Bottom"/>
             <xctk:TimePicker Name="TpBarrhavenDispatchTime" Grid.Row="2" Grid.Column="7" Value="5:00pm"></xctk:TimePicker>
             <Label Grid.Row="1" Grid.Column="8" Content="分组人数" HorizontalAlignment="Stretch" VerticalAlignment="Bottom"/>
             <xctk:UIntegerUpDown Name="IudBarrhavenGroupNumber" Grid.Row="2" Grid.Column="8" Value="30"></xctk:UIntegerUpDown>
