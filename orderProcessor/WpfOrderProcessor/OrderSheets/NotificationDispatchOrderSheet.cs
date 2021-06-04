@@ -137,25 +137,9 @@ namespace WpfOrderProcessor
                 message += Environment.NewLine;
 
                 if (hasLateArrivingMerchandise)
-                {
-                    message += DispatchTimeHeader + CombineDayAndTime(dispatchPlan.Day, dispatchLateTime) + Environment.NewLine;
-                    groupCounterForLateTime++;
-                    if (groupCounterForLateTime >= dispatchPlan.GroupNumber)
-                    {
-                        dispatchLateTime = dispatchLateTime.AddMinutes(dispatchPlan.Gap);
-                        groupCounterForLateTime = 0;
-                    }
-                }
+                    message += GetMessageDateTime(ref groupCounterForLateTime, ref dispatchLateTime);
                 else
-                {
-                    message += DispatchTimeHeader + CombineDayAndTime(dispatchPlan.Day, dispatchEarlyTime) + Environment.NewLine;
-                    groupCounterForEarlyTime++;
-                    if (groupCounterForEarlyTime >= dispatchPlan.GroupNumber)
-                    {
-                        dispatchEarlyTime = dispatchEarlyTime.AddMinutes(dispatchPlan.Gap);
-                        groupCounterForEarlyTime = 0;
-                    }
-                }
+                    message += GetMessageDateTime(ref groupCounterForEarlyTime, ref dispatchEarlyTime);
 
                 message += NotificationFooter;
                 worksheet.Cells[firstRowIndexForThisPerson, PredefinedPriceOrderNotificationColumnIndex].Value2 = message;
@@ -179,6 +163,18 @@ namespace WpfOrderProcessor
             int daysUntilDayOfWeek = ((int)dayofWeek - (int)today.DayOfWeek + 7) % 7;
             DateTime nextDayOfWeek = today.AddDays(daysUntilDayOfWeek);
             return nextDayOfWeek.ToString("yyyy-MM-dd dddd ") + dateTime.ToString("hh:mm tt");
+        }
+
+        private string GetMessageDateTime(ref int counter, ref DateTime dispatchTime)
+        {
+            string result = DispatchTimeHeader + CombineDayAndTime(dispatchPlan.Day, dispatchTime) + Environment.NewLine;
+            counter++;
+            if (counter >= dispatchPlan.GroupNumber)
+            {
+                dispatchTime = dispatchTime.AddMinutes(dispatchPlan.Gap);
+                counter = 0;
+            }
+            return result;
         }
     }
 }

@@ -17,12 +17,13 @@
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="5"/>
-            <RowDefinition Height="1*"/>
+            <RowDefinition Height="1*" MinHeight="40"/>
             <RowDefinition Height="5"/>
             <RowDefinition Height="6*"/>
             <RowDefinition Height="5"/>
-            <RowDefinition Height="60"/>
-            <RowDefinition Height="1*"/>
+            <RowDefinition Height="83"/>
+            <RowDefinition Height="5"/>
+            <RowDefinition Height="1*" MinHeight="40"/>
         </Grid.RowDefinitions>
         <Grid Grid.Row="0" Grid.Column="0" Margin="10,10,10,5">
             <Grid.ColumnDefinitions>
@@ -68,22 +69,25 @@
         <Separator Grid.Row="5" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" Grid.ColumnSpan="2"/>
         <Grid Grid.Row="6" Grid.Column="0" Grid.ColumnSpan="2" Margin="10,5,10,5">
             <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="1*"/>
-                <ColumnDefinition Width="2*"/>
-                <ColumnDefinition Width="2*"/>
-                <ColumnDefinition Width="1*"/>
-                <ColumnDefinition Width="1*"/>
-                <ColumnDefinition Width="1*"/>
-                <ColumnDefinition Width="2*"/>
-                <ColumnDefinition Width="1*"/>
-                <ColumnDefinition Width="1*"/>
+                <ColumnDefinition Width="8*"/>
+                <ColumnDefinition Width="14*"/>
+                <ColumnDefinition Width="14*"/>
+                <ColumnDefinition Width="10*"/>
+                <ColumnDefinition Width="10*"/>
+                <ColumnDefinition Width="10"/>
+                <ColumnDefinition Width="9*"/>
+                <ColumnDefinition Width="14*"/>
+                <ColumnDefinition Width="10*"/>
+                <ColumnDefinition Width="10*"/>
             </Grid.ColumnDefinitions>
             <Grid.RowDefinitions>
-                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="25"/>
+                <RowDefinition Height="25"/>
                 <RowDefinition />
             </Grid.RowDefinitions>
-            <Label Grid.Row="0" Grid.Column="0" Content="卡日期：" HorizontalAlignment="Stretch" VerticalAlignment="Bottom"/>
-            <ComboBox Name="CbKanataDispatchDay" Grid.Row="1" Grid.Column="0" VerticalAlignment="Stretch" >
+            <Label Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="5" Content="卡屯派送计划：" HorizontalAlignment="Stretch" VerticalAlignment="Bottom"/>
+            <Label Grid.Row="1" Grid.Column="0" Content="日期" HorizontalAlignment="Stretch" VerticalAlignment="Bottom"/>
+            <ComboBox Name="CbKanataDispatchDay" Grid.Row="2" Grid.Column="0" VerticalAlignment="Stretch" >
                 <ComboBoxItem Content="周日"/>
                 <ComboBoxItem Content="周一"/>
                 <ComboBoxItem Content="周二"/>
@@ -92,16 +96,18 @@
                 <ComboBoxItem Content="周五" IsSelected="true"/>
                 <ComboBoxItem Content="周六"/>
             </ComboBox>
-            <Label Grid.Row="0" Grid.Column="1" Content="卡屯早派开始：" HorizontalAlignment="Stretch" VerticalAlignment="Bottom"/>
-            <xctk:TimePicker Name="TpKanataDispatchEarlyTime" Grid.Row="1" Grid.Column="1" Value="11:00am"></xctk:TimePicker>
-            <Label Grid.Row="0" Grid.Column="2" Content="卡屯晚派开始：" HorizontalAlignment="Stretch" VerticalAlignment="Bottom"/>
-            <xctk:TimePicker Name="TpKanataDispatchLateTime" Grid.Row="1" Grid.Column="2" Value="4:00pm"></xctk:TimePicker>
-            <Label Grid.Row="0" Grid.Column="3" Content="卡间隔：" HorizontalAlignment="Stretch" VerticalAlignment="Bottom"/>
-            <xctk:UIntegerUpDown Name="IudKanataPickGap" Grid.Row="1" Grid.Column="3" Value="30"></xctk:UIntegerUpDown>
-            <Label Grid.Row="0" Grid.Column="4" Content="卡分组：" HorizontalAlignment="Stretch" VerticalAlignment="Bottom"/>
-            <xctk:UIntegerUpDown Name="IudKanataGroupNumber" Grid.Row="1" Grid.Column="4" Value="30"></xctk:UIntegerUpDown>
-            <Label Grid.Row="0" Grid.Column="5" Content="巴日期：" HorizontalAlignment="Stretch" VerticalAlignment="Bottom"/>
-            <ComboBox Name="CbBarrhavenDispatchDay" Grid.Row="1" Grid.Column="5" >
+            <Label Grid.Row="1" Grid.Column="1" Content="早派送开始时间" HorizontalAlignment="Stretch" VerticalAlignment="Bottom"/>
+            <xctk:TimePicker Name="TpKanataDispatchEarlyTime" Grid.Row="2" Grid.Column="1" Value="11:00am"></xctk:TimePicker>
+            <Label Grid.Row="1" Grid.Column="2" Content="晚派送开始时间" HorizontalAlignment="Stretch" VerticalAlignment="Bottom"/>
+            <xctk:TimePicker Name="TpKanataDispatchLateTime" Grid.Row="2" Grid.Column="2" Value="4:00pm"></xctk:TimePicker>
+            <Label Grid.Row="1" Grid.Column="3" Content="分组人数" HorizontalAlignment="Stretch" VerticalAlignment="Bottom"/>
+            <xctk:UIntegerUpDown Name="IudKanataGroupNumber" Grid.Row="2" Grid.Column="3" Value="30"></xctk:UIntegerUpDown>
+            <Label Grid.Row="1" Grid.Column="4" Content="间隔分钟" HorizontalAlignment="Stretch" VerticalAlignment="Bottom"/>
+            <xctk:UIntegerUpDown Name="IudKanataPickGap" Grid.Row="2" Grid.Column="4" Value="30"></xctk:UIntegerUpDown>
+
+            <Label Grid.Row="0" Grid.Column="6" Grid.ColumnSpan="4" Content="巴屯派送计划：" HorizontalAlignment="Stretch" VerticalAlignment="Bottom"/>
+            <Label Grid.Row="1" Grid.Column="6" Content="日期" HorizontalAlignment="Stretch" VerticalAlignment="Bottom"/>
+            <ComboBox Name="CbBarrhavenDispatchDay" Grid.Row="2" Grid.Column="6" >
                 <ComboBoxItem Content="周日"/>
                 <ComboBoxItem Content="周一"/>
                 <ComboBoxItem Content="周二"/>
@@ -110,14 +116,15 @@
                 <ComboBoxItem Content="周五"/>
                 <ComboBoxItem Content="周六" IsSelected="true"/>
             </ComboBox>
-            <Label Grid.Row="0" Grid.Column="6" Content="巴屯开始时间：" HorizontalAlignment="Stretch" VerticalAlignment="Bottom"/>
-            <xctk:TimePicker Name="TpBarrhavenDispatchTime" Grid.Row="1" Grid.Column="6" Value="5:00pm"></xctk:TimePicker>
-            <Label Grid.Row="0" Grid.Column="7" Content="巴间隔：" HorizontalAlignment="Stretch" VerticalAlignment="Bottom"/>
-            <xctk:UIntegerUpDown Name="IudBarrhavenPickGap" Grid.Row="1" Grid.Column="7" Value="30"></xctk:UIntegerUpDown>
-            <Label Grid.Row="0" Grid.Column="8" Content="巴分组：" HorizontalAlignment="Stretch" VerticalAlignment="Bottom"/>
-            <xctk:UIntegerUpDown Name="IudBarrhavenGroupNumber" Grid.Row="1" Grid.Column="8" Value="30"></xctk:UIntegerUpDown>
+            <Label Grid.Row="1" Grid.Column="7" Content="派送开始时间" HorizontalAlignment="Stretch" VerticalAlignment="Bottom"/>
+            <xctk:TimePicker Name="TpBarrhavenDispatchTime" Grid.Row="2" Grid.Column="7" Value="5:00pm"></xctk:TimePicker>
+            <Label Grid.Row="1" Grid.Column="8" Content="分组人数" HorizontalAlignment="Stretch" VerticalAlignment="Bottom"/>
+            <xctk:UIntegerUpDown Name="IudBarrhavenGroupNumber" Grid.Row="2" Grid.Column="8" Value="30"></xctk:UIntegerUpDown>
+            <Label Grid.Row="1" Grid.Column="9" Content="间隔分钟" HorizontalAlignment="Stretch" VerticalAlignment="Bottom"/>
+            <xctk:UIntegerUpDown Name="IudBarrhavenPickGap" Grid.Row="2" Grid.Column="9" Value="30"></xctk:UIntegerUpDown>
         </Grid>
-        <Button Name="BtnGenerateReport" Grid.Row="7" Grid.Column="0" Grid.ColumnSpan="2"  Margin="10,5,10,10" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" Click="BtnGenerateReport_Click"  Content="生成报表" IsEnabled="False"/>
+        <Separator Grid.Row="7" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" Grid.ColumnSpan="2"/>
+        <Button Name="BtnGenerateReport" Grid.Row="8" Grid.Column="0" Grid.ColumnSpan="2"  Margin="10,5,10,10" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" Click="BtnGenerateReport_Click"  Content="生成报表" IsEnabled="False"/>
 
     </Grid>
 </Window>
