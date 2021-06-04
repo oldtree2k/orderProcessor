@@ -12,16 +12,18 @@ namespace WpfOrderProcessor
         private const int PredefinedPriceOrderNotificationColumnIndex = MaxOrderSheetColumnIndex + 1;
         private const int FirstDataRowIndex = 3;
         private readonly DispatchPlan dispatchPlan;
-        private const string NotificationHeader = "您好!您本周在娜娜生鲜团订购的商品已经到货了,提货细节如下:\r\n";
-        private const string NotificationFooter = "请自备现金及时前来取货,若不能按时取货请私信群主。取货需要自报订单号,现金可以找零,谢谢惠顾。";
-        private const string OrderDetailsHeader = "订单详情:";
-        private const string SequenceNumbersHeader = "订单号:";
-        private const string DispatchTimeHeader = "取货时间:";
-        private const string TotalIncludesNoWeight = "(此金额不包括称重商品)";
-        private const string TotalHeader = "合计金额:$";
-        private const string UnarrivedOrdersHeader = "本周未到商品(自动延期到下周):";
-        private List<Order> unarrivedOrdersForThisWeek;
-        private ImmutableHashSet<string> lateArrivingMerchandisesForThisWeek;
+        private const string NotificationHeader = "您好!您本周在娜娜生鲜团订购的商品已经到货了，提货细节如下：\r\n";
+        private const string NotificationFooter = "请自备现金及时前来取货，若不能按时取货请私信群主。取货需要自报订单号，现金可以找零，谢谢惠顾。";
+        private const string OrderDetailsHeader = "订单详情：";
+        private const string SequenceNumbersHeader = "订单号：";
+        private const string DispatchTimeHeader = "取货时间：";
+        private const string TotalIncludesNoWeight = "（此金额不包括称重商品）";
+        private const string TotalHeader = "合计金额：$";
+        private const string UnarrivedOrdersHeader = "本周未到商品（自动延期到下周）：";
+        private readonly List<Order> unarrivedOrdersForThisWeek;
+        private readonly ImmutableHashSet<string> lateArrivingMerchandisesForThisWeek;
+        private const string ChineseComma = "，";
+        private const char ChineseCommaChar = '，';
 
 
         public NotificationDispatchOrderSheet(Application application, Workbook workbook, List<Order> orders, List<Order> unarrivedOrdersForThisWeek, string worksheetName, DispatchPlan dispatchPlan, ImmutableHashSet<string> lateArrivingMerchandisesForThisWeek) : base(application, workbook, orders, worksheetName)
@@ -84,7 +86,7 @@ namespace WpfOrderProcessor
                 sequnceNumbersForSamePerson.Sort();
                 foreach (var sequenceNumber in sequnceNumbersForSamePerson)
                 {
-                    sequenceNumbers += GetPositiveSequenceNumber(sequenceNumber) + ",";
+                    sequenceNumbers += GetPositiveSequenceNumber(sequenceNumber) + ChineseComma;
 
                     foreach (Order order in dispatchOrder.SequenceNumberOrders[sequenceNumber])
                     {
@@ -94,7 +96,7 @@ namespace WpfOrderProcessor
                             worksheet.Cells[sheetRowIndex, BuyerColumnIndex].Value2 = order.Buyer;
                             worksheet.Cells[sheetRowIndex, ReceiverColumnIndex].Value2 = order.Receiver;
                         }
-                        orderDetails += order.Merchandise.ShortName + order.Quantity.ToString() + ",";
+                        orderDetails += order.Merchandise.ShortName + " " + order.Quantity.ToString() + ChineseComma;
                         if (!order.Merchandise.NeedWeight)
                             total += order.Amount;
                         else
@@ -114,7 +116,7 @@ namespace WpfOrderProcessor
                 var unarrivedOrdersForThisPerson = this.unarrivedOrdersForThisWeek.Where(o => o.User == dispatchOrder.User);
                 foreach (var unarrivedOrder in unarrivedOrdersForThisPerson)
                 {
-                    unarrivedOrders += unarrivedOrder.Merchandise.ShortName + ",";
+                    unarrivedOrders += unarrivedOrder.Merchandise.ShortName + ChineseComma;
                 }
                 unarrivedOrders = RemoveEndComma(unarrivedOrders);
 
@@ -122,21 +124,21 @@ namespace WpfOrderProcessor
                 worksheet.Rows[sheetRowIndex].EntireRow.Borders.Color = XlRgbColor.rgbBlack;
                 string message = NotificationHeader;
 
-                message += sequenceNumbers + "\r\n";
-                message += orderDetails + "\r\n";
+                message += sequenceNumbers + Environment.NewLine;
+                message += orderDetails + Environment.NewLine;
                 if (unarrivedOrders != UnarrivedOrdersHeader)
                 {
-                    message += unarrivedOrders + "\r\n";
+                    message += unarrivedOrders + Environment.NewLine;
                 }
                 message += TotalHeader + total;
 
                 if (hasWeightMerchandise)
                     message += TotalIncludesNoWeight;
-                message += "\r\n";
+                message += Environment.NewLine;
 
                 if (hasLateArrivingMerchandise)
                 {
-                    message += DispatchTimeHeader + CombineDayAndTime(dispatchPlan.Day, dispatchLateTime) + "\r\n";
+                    message += DispatchTimeHeader + CombineDayAndTime(dispatchPlan.Day, dispatchLateTime) + Environment.NewLine;
                     groupCounterForLateTime++;
                     if (groupCounterForLateTime >= dispatchPlan.GroupNumber)
                     {
@@ -146,7 +148,7 @@ namespace WpfOrderProcessor
                 }
                 else
                 {
-                    message += DispatchTimeHeader + CombineDayAndTime(dispatchPlan.Day, dispatchEarlyTime) + "\r\n";
+                    message += DispatchTimeHeader + CombineDayAndTime(dispatchPlan.Day, dispatchEarlyTime) + Environment.NewLine;
                     groupCounterForEarlyTime++;
                     if (groupCounterForEarlyTime >= dispatchPlan.GroupNumber)
                     {
@@ -164,8 +166,8 @@ namespace WpfOrderProcessor
 
         private string RemoveEndComma(string input)
         {
-            if (input.EndsWith(","))
-                input = input.TrimEnd(',');
+            if (input.EndsWith(ChineseComma))
+                input = input.TrimEnd(ChineseCommaChar);
 
             return input;
         }
@@ -176,7 +178,7 @@ namespace WpfOrderProcessor
             // The (... + 7) % 7 ensures we end up with a value in the range [0, 6]
             int daysUntilDayOfWeek = ((int)dayofWeek - (int)today.DayOfWeek + 7) % 7;
             DateTime nextDayOfWeek = today.AddDays(daysUntilDayOfWeek);
-            return nextDayOfWeek.ToString("MM-dd dddd ") + dateTime.ToString("hh:mm tt");
+            return nextDayOfWeek.ToString("yyyy-MM-dd dddd ") + dateTime.ToString("hh:mm tt");
         }
     }
 }
