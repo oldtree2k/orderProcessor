@@ -30,9 +30,12 @@ namespace WpfOrderProcessor
         private const int ColumnIndexTelephone = MaxOrderSheetColumnIndex + 10;
 
         private const int FirstDataRowIndex = 3;
+        private readonly List<Order> orders;
 
-        public UnarrivedOrderSheet(Application application, Workbook workbook, List<Order> orders, string worksheetName) : base(application, workbook, orders, worksheetName)
-        { }
+        public UnarrivedOrderSheet(Application application, Workbook workbook, List<Order> orders, string worksheetName) : base(application, workbook, worksheetName)
+        {
+            this.orders = orders;
+        }
 
         protected override void WriteSheetNameRowExtra(int sheetRowIndex)
         {

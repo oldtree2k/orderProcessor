@@ -27,7 +27,8 @@ namespace WpfOrderProcessor
         public const string WorksheetDispatchBarrhaven = "巴屯派送";
         public const string WorksheetStickerDispatchBarrhaven = "巴屯标签";
         public const string WorksheetNotificationDispatchBarrhaven = "巴屯通知";
-        public const string WorksheetNotificationDispatchKanata = "卡屯通知";
+        public const string WorksheetNotificationDispatchKanataEarly = "卡屯早通知";
+        public const string WorksheetNotificationDispatchKanataLate = "卡屯晚通知";
         public const string WorksheetDispatchKanata = "卡屯派送";
         public const string WorksheetDispatchUserCancelled = "用户取消订单";
         public const string WorksheetDispatchSellerCancelled = "群主取消订单";

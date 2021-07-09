@@ -9,12 +9,7 @@ namespace WpfOrderProcessor
             get;
             set;
         }
-        public DateTime EarlyTime
-        {
-            get;
-            set;
-        }
-        public DateTime LateTime
+        public DateTime Time
         {
             get;
             set;
@@ -29,8 +24,5 @@ namespace WpfOrderProcessor
             get;
             set;
         }
-
-        public bool OnlyEarlyTime
-        { get; set; }
     }
 }

@@ -143,9 +143,10 @@ namespace WpfOrderProcessor
             RootGrid.IsEnabled = false;
             Mouse.OverrideCursor = Cursors.Wait; // set the cursor to loading spinner
 
-            int kanataDispatchDayOfWeek = CbKanataDispatchDay.SelectedIndex;
-            DateTime kanataDispatchEarlyTime = TpKanataDispatchEarlyTime.Value.GetValueOrDefault(defaultDispatchPlanTime);
-            DateTime kanataDispatchLateTime = TpKanataDispatchLateTime.Value.GetValueOrDefault(defaultDispatchPlanTime);
+            int kanataEarlyDispatchDayOfWeek = CbKanataEarlyDispatchDay.SelectedIndex;
+            int kanataLateDispatchDayOfWeek = CbKanataLateDispatchDay.SelectedIndex;
+            DateTime kanataEarlyDispatchTime = TpKanataEarlyDispatchTime.Value.GetValueOrDefault(defaultDispatchPlanTime);
+            DateTime kanataLateDispatchTime = TpKanataLateDispatchTime.Value.GetValueOrDefault(defaultDispatchPlanTime);
             uint kanataPickGap = IudKanataPickGap.Value.GetValueOrDefault(DefaultDispatchPlanGap);
             uint kanataGroupNumber = IudKanataGroupNumber.Value.GetValueOrDefault(DefaultDispatchPlanGroupNumber);
             int barrhavenDispatchDayOfWeek = CbBarrhavenDispatchDay.SelectedIndex;
@@ -157,7 +158,7 @@ namespace WpfOrderProcessor
             {
                 DateTime start = DateTime.Now;
                 
-                mainViewModel.Process(kanataDispatchDayOfWeek, kanataDispatchEarlyTime, kanataDispatchLateTime, kanataPickGap, kanataGroupNumber,
+                mainViewModel.Process(kanataEarlyDispatchDayOfWeek, kanataEarlyDispatchTime, kanataLateDispatchDayOfWeek, kanataLateDispatchTime, kanataPickGap, kanataGroupNumber,
                     barrhavenDispatchDayOfWeek, barrhavenDispatchTime, barrhavenPickGap, barrhavenGroupNumber);
                 long processTime = (long)((DateTime.Now - start).TotalSeconds);
                 MessageBox.Show(processTime.ToString());

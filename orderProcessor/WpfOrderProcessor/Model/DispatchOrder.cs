@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace WpfOrderProcessor
 {
-    class DispatchOrder
+    public class DispatchOrder
     {
         private readonly User user;
         private readonly Dictionary<long, List<Order>> sequenceNumberOrders;

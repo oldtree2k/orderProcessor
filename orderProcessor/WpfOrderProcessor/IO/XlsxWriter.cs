@@ -2,6 +2,7 @@
 using System;
 using System.Collections.Generic;
 using System.Collections.Immutable;
+using System.Linq;
 
 namespace WpfOrderProcessor
 {
@@ -49,7 +50,7 @@ namespace WpfOrderProcessor
             return result;
         }
 
-        public bool WriteDispatcher(ProcessResult processResult, DispatchPlan kanataDispatchPlan, DispatchPlan barrhavenDispatchPlan, ImmutableHashSet<string> lateArrivingMerchandisesForThisWeek)
+        public bool WriteDispatcher(ProcessResult processResult, DispatchPlan kanataEarlyDispatchPlan, DispatchPlan kanataLateDispatchPlan, DispatchPlan barrhavenDispatchPlan, ImmutableHashSet<string> lateArrivingMerchandisesForThisWeek)
         {
             Microsoft.Office.Interop.Excel.Application application = null;
             try
@@ -76,15 +77,38 @@ namespace WpfOrderProcessor
                 GenerateDispatchOrders(application, workbook, processResult.BarrhavenGroupedOrders, FileNamesWorksheetNames.WorksheetDispatchBarrhaven);
                 if (processResult.BarrhavenGroupedOrders.Count > 0)
                 {
+                    var barrhavenDispatchOrders = processResult.BarrhavenGroupedOrders.GroupBy(
+                        o => o.User,
+                        (user, orders) => new DispatchOrder(user,
+                            orders.GroupBy(o => o.SequenceNumber).ToDictionary(
+                                g => g.Key, g => g.ToList()))
+                    ).OrderBy(o => o.GetMinPositiveSequenceNumber());
                     new StickerDispatchOrderSheet(application, workbook, processResult.BarrhavenGroupedOrders, FileNamesWorksheetNames.WorksheetStickerDispatchBarrhaven).Create();
-                    new NotificationDispatchOrderSheet(application, workbook, processResult.BarrhavenGroupedOrders, processResult.UnarrivedOrdersForThisWeek, FileNamesWorksheetNames.WorksheetNotificationDispatchBarrhaven, barrhavenDispatchPlan, lateArrivingMerchandisesForThisWeek).Create();
+                    new NotificationDispatchOrderSheet(application, workbook, barrhavenDispatchOrders, processResult.UnarrivedOrdersForThisWeek, FileNamesWorksheetNames.WorksheetNotificationDispatchBarrhaven, barrhavenDispatchPlan).Create();
                 }
 
                 // write kanata dispatch
                 GenerateDispatchOrders(application, workbook, processResult.KanataGroupedOrders, FileNamesWorksheetNames.WorksheetDispatchKanata);
                 if (processResult.KanataGroupedOrders.Count > 0)
                 {
-                    new NotificationDispatchOrderSheet(application, workbook, processResult.KanataGroupedOrders, processResult.UnarrivedOrdersForThisWeek, FileNamesWorksheetNames.WorksheetNotificationDispatchKanata, kanataDispatchPlan, lateArrivingMerchandisesForThisWeek).Create();
+                    var kanataDispatchOrders = processResult.KanataGroupedOrders.GroupBy(
+                        o => o.User,
+                        (user, orders) => new DispatchOrder(user,
+                            orders.GroupBy(o => o.SequenceNumber).ToDictionary(
+                                g => g.Key, g => g.ToList()))
+                    ).OrderBy(o => o.GetMinPositiveSequenceNumber());
+
+                    var kanataEarlyDispatchOrders =
+                        kanataDispatchOrders.Where(dispatchOrder => !dispatchOrder.SequenceNumberOrders.Values.SelectMany(x => x).Any(
+                            o => lateArrivingMerchandisesForThisWeek.Contains(o.MerchandiseName))).OrderBy(o => o.GetMinPositiveSequenceNumber());
+
+                    var kanataLateDispatchOrders =
+                        kanataDispatchOrders.Where(dispatchOrder => dispatchOrder.SequenceNumberOrders.Values.SelectMany(x => x).Any(
+                            o => lateArrivingMerchandisesForThisWeek.Contains(o.MerchandiseName))).OrderBy(o=>o.GetMinPositiveSequenceNumber());
+
+
+                    new NotificationDispatchOrderSheet(application, workbook, kanataEarlyDispatchOrders, processResult.UnarrivedOrdersForThisWeek, FileNamesWorksheetNames.WorksheetNotificationDispatchKanataEarly, kanataEarlyDispatchPlan).Create();
+                    new NotificationDispatchOrderSheet(application, workbook, kanataLateDispatchOrders, processResult.UnarrivedOrdersForThisWeek, FileNamesWorksheetNames.WorksheetNotificationDispatchKanataLate, kanataLateDispatchPlan).Create();
                 }
 
                 // write user cancelled orders

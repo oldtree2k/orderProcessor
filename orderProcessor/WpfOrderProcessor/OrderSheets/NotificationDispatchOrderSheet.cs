@@ -21,16 +21,16 @@ namespace WpfOrderProcessor
         private const string TotalHeader = "合计金额：$";
         private const string UnarrivedOrdersHeader = "本周未到商品（自动延期到下周）：";
         private readonly List<Order> unarrivedOrdersForThisWeek;
-        private readonly ImmutableHashSet<string> lateArrivingMerchandisesForThisWeek;
         private const string ChineseComma = "，";
         private const char ChineseCommaChar = '，';
+        private readonly IOrderedEnumerable<DispatchOrder> dispatchOrders;
 
 
-        public NotificationDispatchOrderSheet(Application application, Workbook workbook, List<Order> orders, List<Order> unarrivedOrdersForThisWeek, string worksheetName, DispatchPlan dispatchPlan, ImmutableHashSet<string> lateArrivingMerchandisesForThisWeek) : base(application, workbook, orders, worksheetName)
+        public NotificationDispatchOrderSheet(Application application, Workbook workbook, IOrderedEnumerable<DispatchOrder> dispatchOrders, List<Order> unarrivedOrdersForThisWeek, string worksheetName, DispatchPlan dispatchPlan) : base(application, workbook, worksheetName)
         {
+            this.dispatchOrders = dispatchOrders;
             this.dispatchPlan = dispatchPlan;
             this.unarrivedOrdersForThisWeek = unarrivedOrdersForThisWeek;
-            this.lateArrivingMerchandisesForThisWeek = lateArrivingMerchandisesForThisWeek;
         }
 
         protected override void WriteSheetNameRowExtra(int sheetRowIndex)
@@ -59,23 +59,12 @@ namespace WpfOrderProcessor
         protected override int WriteOrders()
         {
             int sheetRowIndex = FirstDataRowIndex;
-            HashSet<long> processedOrders = new HashSet<long>();
             bool greyRow = true;
-            var dispatchOrders = orders.GroupBy(
-                o => o.User,
-                (user, orders) => new DispatchOrder(user, 
-                    orders.GroupBy(o => o.SequenceNumber).ToDictionary(
-                        g => g.Key, g => g.ToList()))
-            ).OrderBy(o => o.GetMinPositiveSequenceNumber());
-
-            DateTime dispatchEarlyTime = dispatchPlan.EarlyTime;
-            DateTime dispatchLateTime = dispatchPlan.LateTime;
-            int groupCounterForEarlyTime = 0;
-            int groupCounterForLateTime = 0;
+            DateTime dispatchTime = dispatchPlan.Time;
+            int groupCounter = 0;
 
             foreach (DispatchOrder dispatchOrder in dispatchOrders)
             {
-                bool hasLateArrivingMerchandise = !dispatchPlan.OnlyEarlyTime && dispatchOrder.SequenceNumberOrders.Values.SelectMany(x => x).Any(o => lateArrivingMerchandisesForThisWeek.Contains(o.MerchandiseName));
                 int firstRowIndexForThisPerson = sheetRowIndex;
 
                 string orderDetails  = OrderDetailsHeader;
@@ -136,10 +125,7 @@ namespace WpfOrderProcessor
                     message += TotalIncludesNoWeight;
                 message += Environment.NewLine;
 
-                if (hasLateArrivingMerchandise)
-                    message += GetMessageDateTime(ref groupCounterForLateTime, ref dispatchLateTime);
-                else
-                    message += GetMessageDateTime(ref groupCounterForEarlyTime, ref dispatchEarlyTime);
+                message += GetMessageDateTime(ref groupCounter, ref dispatchTime);
 
                 message += NotificationFooter;
                 worksheet.Cells[firstRowIndexForThisPerson, PredefinedPriceOrderNotificationColumnIndex].Value2 = message;

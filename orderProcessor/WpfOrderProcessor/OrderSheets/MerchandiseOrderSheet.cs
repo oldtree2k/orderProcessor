@@ -11,10 +11,12 @@ namespace WpfOrderProcessor
         private const int ExtraRowIndexForTotal = 3;
         private const int FirstDataRowIndex = 4;
         private readonly List<Merchandise> distinctSortedMerchandises;
+        private readonly List<Order> orders;
 
-        public MerchandiseOrderSheet(Application application, Workbook workbook, List<Merchandise> distinctSortedMerchandises, List<Order> orders, string worksheetName) : base(application, workbook, orders, worksheetName)
+        public MerchandiseOrderSheet(Application application, Workbook workbook, List<Merchandise> distinctSortedMerchandises, List<Order> orders, string worksheetName) : base(application, workbook, worksheetName)
         {
             this.distinctSortedMerchandises = distinctSortedMerchandises;
+            this.orders = orders;
         }
 
         protected override void WriteSheetNameRowExtra(int sheetRowIndex)
