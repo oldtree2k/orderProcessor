@@ -22,11 +22,11 @@ namespace WpfOrderProcessor
         private const int PaymentInfoColumnIndex = MaxOrderSheetColumnIndex + 6;
 
         private const int FirstDataRowIndex = 3;
-        private readonly List<Order> orders;
+        private readonly IOrderedEnumerable<DispatchOrder> dispatchOrders;
 
-        public DispatchOrderSheet(Application application, Workbook workbook, List<Order> orders, string worksheetName) : base(application, workbook, worksheetName)
+        public DispatchOrderSheet(Application application, Workbook workbook, IOrderedEnumerable<DispatchOrder> dispatchOrders, string worksheetName) : base(application, workbook, worksheetName)
         {
-            this.orders = orders;
+            this.dispatchOrders = dispatchOrders;
         }
 
         protected override void WriteSheetNameRowExtra(int sheetRowIndex)
@@ -91,12 +91,6 @@ namespace WpfOrderProcessor
         {
             int sheetRowIndex = FirstDataRowIndex;
             bool greyRow = true;
-            var dispatchOrders = orders.GroupBy(
-                o => o.User,
-                (user, orders) => new DispatchOrder(user, 
-                    orders.GroupBy(o => o.SequenceNumber).ToDictionary(
-                        g => g.Key, g => g.ToList()))
-            ).OrderBy(o => o.GetMinPositiveSequenceNumber());
 
             foreach (DispatchOrder dispatchOrder in dispatchOrders)
             {

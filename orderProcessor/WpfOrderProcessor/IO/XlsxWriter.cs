@@ -77,13 +77,9 @@ namespace WpfOrderProcessor
                 GenerateDispatchOrders(application, workbook, processResult.BarrhavenGroupedOrders, FileNamesWorksheetNames.WorksheetDispatchBarrhaven);
                 if (processResult.BarrhavenGroupedOrders.Count > 0)
                 {
-                    var barrhavenDispatchOrders = processResult.BarrhavenGroupedOrders.GroupBy(
-                        o => o.User,
-                        (user, orders) => new DispatchOrder(user,
-                            orders.GroupBy(o => o.SequenceNumber).ToDictionary(
-                                g => g.Key, g => g.ToList()))
-                    ).OrderBy(o => o.GetMinPositiveSequenceNumber());
-                    new StickerDispatchOrderSheet(application, workbook, processResult.BarrhavenGroupedOrders, FileNamesWorksheetNames.WorksheetStickerDispatchBarrhaven).Create();
+                    var barrhavenDispatchOrders = GetDispatchOrders(processResult.BarrhavenGroupedOrders);
+
+                    new StickerDispatchOrderSheet(application, workbook, barrhavenDispatchOrders, FileNamesWorksheetNames.WorksheetStickerDispatchBarrhaven).Create();
                     new NotificationDispatchOrderSheet(application, workbook, barrhavenDispatchOrders, processResult.UnarrivedOrdersForThisWeek, FileNamesWorksheetNames.WorksheetNotificationDispatchBarrhaven, barrhavenDispatchPlan).Create();
                 }
 
@@ -91,12 +87,7 @@ namespace WpfOrderProcessor
                 GenerateDispatchOrders(application, workbook, processResult.KanataGroupedOrders, FileNamesWorksheetNames.WorksheetDispatchKanata);
                 if (processResult.KanataGroupedOrders.Count > 0)
                 {
-                    var kanataDispatchOrders = processResult.KanataGroupedOrders.GroupBy(
-                        o => o.User,
-                        (user, orders) => new DispatchOrder(user,
-                            orders.GroupBy(o => o.SequenceNumber).ToDictionary(
-                                g => g.Key, g => g.ToList()))
-                    ).OrderBy(o => o.GetMinPositiveSequenceNumber());
+                    var kanataDispatchOrders = GetDispatchOrders(processResult.KanataGroupedOrders);
 
                     var kanataEarlyDispatchOrders =
                         kanataDispatchOrders.Where(dispatchOrder => !dispatchOrder.SequenceNumberOrders.Values.SelectMany(x => x).Any(
@@ -150,12 +141,23 @@ namespace WpfOrderProcessor
         private void GenerateDispatchOrders(Microsoft.Office.Interop.Excel.Application application, Workbook workbook, List<Order> orders, string sheetName)
         {
             if (orders.Count > 0)
-                new DispatchOrderSheet(application, workbook, orders, sheetName).Create();
+                new DispatchOrderSheet(application, workbook, GetDispatchOrders(orders), sheetName).Create();
         }
 
         private string GenerateFileName(string fileName)
         {
             return fileName + DateTime.Now.ToString("yyMMdd") + FileNamesWorksheetNames.XlsxFileExt;
         }
+
+        private IOrderedEnumerable<DispatchOrder> GetDispatchOrders(List<Order> groupOrders)
+        {
+            return groupOrders.GroupBy(
+                o => o.User,
+                (user, orders) => new DispatchOrder(user,
+                    orders.GroupBy(o => o.SequenceNumber).ToDictionary(
+                        g => g.Key, g => g.ToList()))
+            ).OrderBy(o => o.GetMinPositiveSequenceNumber());
+        }
+
     }
 }
