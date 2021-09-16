@@ -49,12 +49,12 @@
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
-        <DataGrid Name="DgdManualOrders" Grid.Row="0" ItemsSource="{Binding ManualOrders}" Margin="10,10,10,10" AutoGenerateColumns="False" IsReadOnly="True">
+        <DataGrid Name="DgdManualOrders" Grid.Row="0" ItemsSource="{Binding ManualOrders}" Margin="10,10,10,10" AutoGenerateColumns="False" CanUserAddRows="False">
             <DataGrid.Columns>
-                <DataGridTextColumn Header="接龙号" Binding="{Binding Path=SequenceNumber}" Width="auto"/>
-                <DataGridTextColumn Header="购买人" Binding="{Binding Path=Buyer}" Width="auto"/>
-                <DataGridTextColumn Header="收货人" Binding="{Binding Path=Receiver}" Width="auto"/>
-                <DataGridTextColumn Header="商品名称" Binding="{Binding Path=MerchandiseName}" Width="*"/>
+                <DataGridTextColumn Header="接龙号" Binding="{Binding Path=SequenceNumber}" Width="auto" IsReadOnly="True"/>
+                <DataGridTextColumn Header="购买人" Binding="{Binding Path=Buyer}" Width="auto" IsReadOnly="True"/>
+                <DataGridTextColumn Header="收货人" Binding="{Binding Path=Receiver}" Width="auto" IsReadOnly="True"/>
+                <DataGridTextColumn Header="商品名称" Binding="{Binding Path=MerchandiseName}" Width="*" IsReadOnly="True"/>
                 <DataGridTextColumn Header="数量" Binding="{Binding Path=Quantity}" Width="auto"/>
                 <DataGridTextColumn Header="金额" Binding="{Binding Path=Amount}" Width="auto"/>
                 <DataGridTextColumn Header="群主备注" Binding="{Binding Path=SellerMemo}" Width="auto"/>

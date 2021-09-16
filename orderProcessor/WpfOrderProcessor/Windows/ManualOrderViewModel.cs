@@ -9,7 +9,7 @@ namespace WpfOrderProcessor
     public class ManualOrderViewModel : INotifyPropertyChanged
     {
         private readonly Controller controller = Controller.GetInstance();
-        private List<ManualOrder> manualOrders;
+        private List<Order> manualOrders;
         private List<User> users;
         private List<Merchandise> merchandises;
         private string buyer;
@@ -22,7 +22,7 @@ namespace WpfOrderProcessor
 
         public ManualOrderViewModel()
         {
-            ManualOrders = controller.GetManualOrders().Select(o=> new ManualOrder(o)).ToList();
+            ManualOrders = controller.GetManualOrders();
             Users = controller.GetDistinctUsers();
             merchandises = controller.GetAllMerchandises();
             sequenceNumber = controller.GetNextManualOrderSequnceNumber();
@@ -36,7 +36,7 @@ namespace WpfOrderProcessor
             PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(name));
         }
 
-        public List<ManualOrder> ManualOrders
+        public List<Order> ManualOrders
         {
             get { return manualOrders; }
             set 
@@ -211,7 +211,7 @@ namespace WpfOrderProcessor
 
         public void ReloadManualOrders()
         {
-            ManualOrders = controller.GetManualOrders().Select(o => new ManualOrder(o)).ToList();
+            ManualOrders = controller.GetManualOrders();
         }
 
         public void ResetValuesForNextOrder()
