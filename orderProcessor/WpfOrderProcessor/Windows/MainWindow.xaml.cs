@@ -145,12 +145,15 @@ namespace WpfOrderProcessor
 
             int kanataEarlyDispatchDayOfWeek = CbKanataEarlyDispatchDay.SelectedIndex;
             int kanataLateDispatchDayOfWeek = CbKanataLateDispatchDay.SelectedIndex;
-            DateTime kanataEarlyDispatchTime = TpKanataEarlyDispatchTime.Value.GetValueOrDefault(defaultDispatchPlanTime);
-            DateTime kanataLateDispatchTime = TpKanataLateDispatchTime.Value.GetValueOrDefault(defaultDispatchPlanTime);
+            DateTime kanataEarlyDispatchStartTime = TpKanataEarlyDispatchStartTime.Value.GetValueOrDefault(defaultDispatchPlanTime);
+            DateTime kanataEarlyDispatchEndTime = TpKanataEarlyDispatchEndTime.Value.GetValueOrDefault(defaultDispatchPlanTime);
+            DateTime kanataLateDispatchStartTime = TpKanataLateDispatchStartTime.Value.GetValueOrDefault(defaultDispatchPlanTime);
+            DateTime kanataLateDispatchEndTime = TpKanataLateDispatchEndTime.Value.GetValueOrDefault(defaultDispatchPlanTime);
             uint kanataPickGap = IudKanataPickGap.Value.GetValueOrDefault(DefaultDispatchPlanGap);
             uint kanataGroupNumber = IudKanataGroupNumber.Value.GetValueOrDefault(DefaultDispatchPlanGroupNumber);
             int barrhavenDispatchDayOfWeek = CbBarrhavenDispatchDay.SelectedIndex;
-            DateTime barrhavenDispatchTime = TpBarrhavenDispatchTime.Value.GetValueOrDefault(defaultDispatchPlanTime);
+            DateTime barrhavenDispatchStartTime = TpBarrhavenDispatchStartTime.Value.GetValueOrDefault(defaultDispatchPlanTime);
+            DateTime barrhavenDispatchEndTime = TpBarrhavenDispatchEndTime.Value.GetValueOrDefault(defaultDispatchPlanTime);
             uint barrhavenPickGap = IudBarrhavenPickGap.Value.GetValueOrDefault(DefaultDispatchPlanGroupNumber);
             uint barrhavenGroupNumber = IudBarrhavenGroupNumber.Value.GetValueOrDefault(DefaultDispatchPlanGroupNumber);
 
@@ -158,8 +161,8 @@ namespace WpfOrderProcessor
             {
                 DateTime start = DateTime.Now;
                 
-                mainViewModel.Process(kanataEarlyDispatchDayOfWeek, kanataEarlyDispatchTime, kanataLateDispatchDayOfWeek, kanataLateDispatchTime, kanataPickGap, kanataGroupNumber,
-                    barrhavenDispatchDayOfWeek, barrhavenDispatchTime, barrhavenPickGap, barrhavenGroupNumber);
+                mainViewModel.Process(kanataEarlyDispatchDayOfWeek, kanataEarlyDispatchStartTime, kanataEarlyDispatchEndTime, kanataLateDispatchDayOfWeek, kanataLateDispatchStartTime, kanataLateDispatchEndTime, kanataPickGap, kanataGroupNumber,
+                    barrhavenDispatchDayOfWeek, barrhavenDispatchStartTime, barrhavenDispatchEndTime, barrhavenPickGap, barrhavenGroupNumber);
                 long processTime = (long)((DateTime.Now - start).TotalSeconds);
                 MessageBox.Show(processTime.ToString());
                 this.Dispatcher.Invoke(() => 

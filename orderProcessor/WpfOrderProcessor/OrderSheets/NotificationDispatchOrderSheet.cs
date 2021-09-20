@@ -16,7 +16,8 @@ namespace WpfOrderProcessor
         private const string NotificationFooter = "请自备现金及时前来取货，若不能按时取货请私信群主。取货需要自报订单号，现金可以找零，谢谢惠顾。";
         private const string OrderDetailsHeader = "订单详情：";
         private const string SequenceNumbersHeader = "订单号：";
-        private const string DispatchTimeHeader = "取货时间：";
+        private const string DispatchStartTimeHeader = "取货开始时间：";
+        private const string DispatchEndTimeHeader = "取货截止时间：";
         private const string TotalIncludesNoWeight = "（此金额不包括称重商品）";
         private const string TotalHeader = "合计金额：$";
         private const string UnarrivedOrdersHeader = "本周未到商品（自动延期到下周）：";
@@ -60,7 +61,7 @@ namespace WpfOrderProcessor
         {
             int sheetRowIndex = FirstDataRowIndex;
             bool greyRow = true;
-            DateTime dispatchTime = dispatchPlan.Time;
+            DateTime dispatchStartTime = dispatchPlan.StartTime;
             int groupCounter = 0;
 
             foreach (DispatchOrder dispatchOrder in dispatchOrders)
@@ -125,7 +126,7 @@ namespace WpfOrderProcessor
                     message += TotalIncludesNoWeight;
                 message += Environment.NewLine;
 
-                message += GetMessageDateTime(ref groupCounter, ref dispatchTime);
+                message += GetMessageDateTime(ref groupCounter, ref dispatchStartTime, dispatchPlan.EndTime);
 
                 message += NotificationFooter;
                 worksheet.Cells[firstRowIndexForThisPerson, PredefinedPriceOrderNotificationColumnIndex].Value2 = message;
@@ -151,13 +152,14 @@ namespace WpfOrderProcessor
             return nextDayOfWeek.ToString("yyyy-MM-dd dddd ") + dateTime.ToString("hh:mm tt");
         }
 
-        private string GetMessageDateTime(ref int counter, ref DateTime dispatchTime)
+        private string GetMessageDateTime(ref int counter, ref DateTime dispatchStartTime, DateTime dispatchEndTime)
         {
-            string result = DispatchTimeHeader + CombineDayAndTime(dispatchPlan.Day, dispatchTime) + Environment.NewLine;
+            string result = DispatchStartTimeHeader + CombineDayAndTime(dispatchPlan.Day, dispatchStartTime) + Environment.NewLine;
+            result += DispatchEndTimeHeader + CombineDayAndTime(dispatchPlan.Day, dispatchEndTime) + Environment.NewLine;
             counter++;
             if (counter >= dispatchPlan.GroupNumber)
             {
-                dispatchTime = dispatchTime.AddMinutes(dispatchPlan.Gap);
+                dispatchStartTime = dispatchStartTime.AddMinutes(dispatchPlan.Gap);
                 counter = 0;
             }
             return result;

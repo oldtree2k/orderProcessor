@@ -9,11 +9,17 @@ namespace WpfOrderProcessor
             get;
             set;
         }
-        public DateTime Time
+        public DateTime StartTime
         {
             get;
             set;
         }
+        public DateTime EndTime
+        {
+            get;
+            set;
+        }
+
         public uint Gap
         {
             get;
