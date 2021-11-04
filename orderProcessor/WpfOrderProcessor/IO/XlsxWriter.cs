@@ -8,6 +8,8 @@ namespace WpfOrderProcessor
 {
     public class XlsxWriter
     {
+        private const string barrhavenAdditionalFooter = "冬季巴屯取货地址：121 Markland Crescent";
+
         public bool WriteManualOrders(List<Order> orders)
         {
             return WriteList(orders, FileNamesWorksheetNames.ManualOrdersFileNamePrefix, FileNamesWorksheetNames.ManualOrdersWorksheetName);
@@ -80,7 +82,7 @@ namespace WpfOrderProcessor
                     var barrhavenDispatchOrders = GetDispatchOrders(processResult.BarrhavenGroupedOrders);
 
                     new StickerDispatchOrderSheet(application, workbook, barrhavenDispatchOrders, FileNamesWorksheetNames.WorksheetStickerDispatchBarrhaven).Create();
-                    new NotificationDispatchOrderSheet(application, workbook, barrhavenDispatchOrders, processResult.UnarrivedOrdersForThisWeek, FileNamesWorksheetNames.WorksheetNotificationDispatchBarrhaven, barrhavenDispatchPlan).Create();
+                    new NotificationDispatchOrderSheet(application, workbook, barrhavenDispatchOrders, processResult.UnarrivedOrdersForThisWeek, FileNamesWorksheetNames.WorksheetNotificationDispatchBarrhaven, barrhavenDispatchPlan, barrhavenAdditionalFooter).Create();
                 }
 
                 // write kanata dispatch
@@ -98,8 +100,8 @@ namespace WpfOrderProcessor
                             o => lateArrivingMerchandisesForThisWeek.Contains(o.MerchandiseName))).OrderBy(o=>o.GetMinPositiveSequenceNumber());
 
 
-                    new NotificationDispatchOrderSheet(application, workbook, kanataEarlyDispatchOrders, processResult.UnarrivedOrdersForThisWeek, FileNamesWorksheetNames.WorksheetNotificationDispatchKanataEarly, kanataEarlyDispatchPlan).Create();
-                    new NotificationDispatchOrderSheet(application, workbook, kanataLateDispatchOrders, processResult.UnarrivedOrdersForThisWeek, FileNamesWorksheetNames.WorksheetNotificationDispatchKanataLate, kanataLateDispatchPlan).Create();
+                    new NotificationDispatchOrderSheet(application, workbook, kanataEarlyDispatchOrders, processResult.UnarrivedOrdersForThisWeek, FileNamesWorksheetNames.WorksheetNotificationDispatchKanataEarly, kanataEarlyDispatchPlan, "").Create();
+                    new NotificationDispatchOrderSheet(application, workbook, kanataLateDispatchOrders, processResult.UnarrivedOrdersForThisWeek, FileNamesWorksheetNames.WorksheetNotificationDispatchKanataLate, kanataLateDispatchPlan, "").Create();
                 }
 
                 // write user cancelled orders

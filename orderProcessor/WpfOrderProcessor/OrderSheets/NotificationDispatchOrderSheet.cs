@@ -25,12 +25,14 @@ namespace WpfOrderProcessor
         private const string ChineseComma = "，";
         private const char ChineseCommaChar = '，';
         private readonly IOrderedEnumerable<DispatchOrder> dispatchOrders;
+        private readonly string additionalFooter;
 
 
-        public NotificationDispatchOrderSheet(Application application, Workbook workbook, IOrderedEnumerable<DispatchOrder> dispatchOrders, List<Order> unarrivedOrdersForThisWeek, string worksheetName, DispatchPlan dispatchPlan) : base(application, workbook, worksheetName)
+        public NotificationDispatchOrderSheet(Application application, Workbook workbook, IOrderedEnumerable<DispatchOrder> dispatchOrders, List<Order> unarrivedOrdersForThisWeek, string worksheetName, DispatchPlan dispatchPlan, string additionalFooter) : base(application, workbook, worksheetName)
         {
             this.dispatchOrders = dispatchOrders;
             this.dispatchPlan = dispatchPlan;
+            this.additionalFooter = additionalFooter;
             this.unarrivedOrdersForThisWeek = unarrivedOrdersForThisWeek;
         }
 
@@ -129,6 +131,8 @@ namespace WpfOrderProcessor
                 message += GetMessageDateTime(ref groupCounter, ref dispatchStartTime, dispatchPlan.EndTime);
 
                 message += NotificationFooter;
+                message += Environment.NewLine;
+                message += additionalFooter;
                 worksheet.Cells[firstRowIndexForThisPerson, PredefinedPriceOrderNotificationColumnIndex].Value2 = message;
                 sheetRowIndex++;
             }
