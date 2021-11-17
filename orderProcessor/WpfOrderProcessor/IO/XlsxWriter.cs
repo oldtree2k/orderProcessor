@@ -8,7 +8,7 @@ namespace WpfOrderProcessor
 {
     public class XlsxWriter
     {
-        private const string barrhavenAdditionalFooter = "冬季巴屯取货地址：121 Markland Crescent";
+        private const string barrhavenAdditionalFooter = "巴屯取货地址：129 Riocan Ave, Nepean, ON K2J 5G3, 千岛寿司店正门停车场，高墙聚光灯下。";
 
         public bool WriteManualOrders(List<Order> orders)
         {
