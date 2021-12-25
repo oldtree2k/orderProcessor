@@ -9,6 +9,7 @@ namespace WpfOrderProcessor
     public class XlsxWriter
     {
         private const string barrhavenAdditionalFooter = "巴屯取货地址：129 Riocan Ave, Nepean, ON K2J 5G3, 千岛寿司店正门停车场，高墙聚光灯下。";
+        private const string kanataAdditionalFooter = "卡北取货地址：Unit 134, 150 Katimavik Road, Kanata, ON K2L 2N2, 请按照通知时间准时前来取货，过期不侯。";
 
         public bool WriteManualOrders(List<Order> orders)
         {
@@ -100,8 +101,8 @@ namespace WpfOrderProcessor
                             o => lateArrivingMerchandisesForThisWeek.Contains(o.MerchandiseName))).OrderBy(o=>o.GetMinPositiveSequenceNumber());
 
 
-                    new NotificationDispatchOrderSheet(application, workbook, kanataEarlyDispatchOrders, processResult.UnarrivedOrdersForThisWeek, FileNamesWorksheetNames.WorksheetNotificationDispatchKanataEarly, kanataEarlyDispatchPlan, "").Create();
-                    new NotificationDispatchOrderSheet(application, workbook, kanataLateDispatchOrders, processResult.UnarrivedOrdersForThisWeek, FileNamesWorksheetNames.WorksheetNotificationDispatchKanataLate, kanataLateDispatchPlan, "").Create();
+                    new NotificationDispatchOrderSheet(application, workbook, kanataEarlyDispatchOrders, processResult.UnarrivedOrdersForThisWeek, FileNamesWorksheetNames.WorksheetNotificationDispatchKanataEarly, kanataEarlyDispatchPlan, kanataAdditionalFooter).Create();
+                    new NotificationDispatchOrderSheet(application, workbook, kanataLateDispatchOrders, processResult.UnarrivedOrdersForThisWeek, FileNamesWorksheetNames.WorksheetNotificationDispatchKanataLate, kanataLateDispatchPlan, kanataAdditionalFooter).Create();
                 }
 
                 // write user cancelled orders
