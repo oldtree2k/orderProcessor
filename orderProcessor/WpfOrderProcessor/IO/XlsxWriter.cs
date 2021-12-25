@@ -101,7 +101,7 @@ namespace WpfOrderProcessor
                             o => lateArrivingMerchandisesForThisWeek.Contains(o.MerchandiseName))).OrderBy(o=>o.GetMinPositiveSequenceNumber());
 
 
-                    new NotificationDispatchOrderSheet(application, workbook, kanataEarlyDispatchOrders, processResult.UnarrivedOrdersForThisWeek, FileNamesWorksheetNames.WorksheetNotificationDispatchKanataEarly, kanataEarlyDispatchPlan, kanataAdditionalFooter).Create();
+                    new NotificationDispatchOrderSheet(application, workbook, kanataEarlyDispatchOrders, processResult.UnarrivedOrdersForThisWeek, FileNamesWorksheetNames.WorksheetNotificationDispatchKanataEarly, kanataEarlyDispatchPlan, "").Create();
                     new NotificationDispatchOrderSheet(application, workbook, kanataLateDispatchOrders, processResult.UnarrivedOrdersForThisWeek, FileNamesWorksheetNames.WorksheetNotificationDispatchKanataLate, kanataLateDispatchPlan, kanataAdditionalFooter).Create();
                 }
 
