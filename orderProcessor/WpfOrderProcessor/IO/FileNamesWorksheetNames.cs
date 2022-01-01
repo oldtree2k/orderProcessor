@@ -19,6 +19,9 @@ namespace WpfOrderProcessor
 
         public const string TxtUserFileName = CommonFolderName + "users.txt";
         public const string TxtMerchandiseFileName = CommonFolderName + "merchandises.txt";
+        public const string TxtBarrhavenAdditonalFooterFileName = CommonFolderName + "barrhavenAddress.txt";
+        public const string TxtKanataEarlyAdditionalFooterFileName = CommonFolderName + "kanataEarlyAddress.txt";
+        public const string TxtKanataLateAdditionalFooterFileName = CommonFolderName + "kanataLateAddress.txt";
 
         public const string WechatOrdersWorksheetName = "订单数据";
         public const string UnarrivedOrdersWorksheetName = "未到商品明细";

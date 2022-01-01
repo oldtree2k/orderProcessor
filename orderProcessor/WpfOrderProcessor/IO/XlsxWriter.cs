@@ -3,14 +3,12 @@ using System;
 using System.Collections.Generic;
 using System.Collections.Immutable;
 using System.Linq;
+using System.IO;
 
 namespace WpfOrderProcessor
 {
     public class XlsxWriter
     {
-        private const string barrhavenAdditionalFooter = "巴屯取货地址：129 Riocan Ave, Nepean, ON K2J 5G3, 千岛寿司店正门停车场，高墙聚光灯下。";
-        private const string kanataAdditionalFooter = "卡北取货地址：Unit 134, 150 Katimavik Road, Kanata, ON K2L 2N2, 请按照通知时间准时前来取货，过期不侯。";
-
         public bool WriteManualOrders(List<Order> orders)
         {
             return WriteList(orders, FileNamesWorksheetNames.ManualOrdersFileNamePrefix, FileNamesWorksheetNames.ManualOrdersWorksheetName);
@@ -53,7 +51,18 @@ namespace WpfOrderProcessor
             return result;
         }
 
-        public bool WriteDispatcher(ProcessResult processResult, DispatchPlan kanataEarlyDispatchPlan, DispatchPlan kanataLateDispatchPlan, DispatchPlan barrhavenDispatchPlan, ImmutableHashSet<string> lateArrivingMerchandisesForThisWeek)
+        private string ReadAdditionalFooter(string fileName)
+        {
+            if (!File.Exists(fileName))
+                return "";
+
+            using (StreamReader streamReader = new StreamReader(fileName))
+            {
+                return streamReader.ReadToEnd();
+            }
+        }
+
+            public bool WriteDispatcher(ProcessResult processResult, DispatchPlan kanataEarlyDispatchPlan, DispatchPlan kanataLateDispatchPlan, DispatchPlan barrhavenDispatchPlan, ImmutableHashSet<string> lateArrivingMerchandisesForThisWeek)
         {
             Microsoft.Office.Interop.Excel.Application application = null;
             try
@@ -82,6 +91,7 @@ namespace WpfOrderProcessor
                 {
                     var barrhavenDispatchOrders = GetDispatchOrders(processResult.BarrhavenGroupedOrders);
 
+                    string barrhavenAdditionalFooter = ReadAdditionalFooter(FileNamesWorksheetNames.TxtBarrhavenAdditonalFooterFileName);
                     new StickerDispatchOrderSheet(application, workbook, barrhavenDispatchOrders, FileNamesWorksheetNames.WorksheetStickerDispatchBarrhaven).Create();
                     new NotificationDispatchOrderSheet(application, workbook, barrhavenDispatchOrders, processResult.UnarrivedOrdersForThisWeek, FileNamesWorksheetNames.WorksheetNotificationDispatchBarrhaven, barrhavenDispatchPlan, barrhavenAdditionalFooter).Create();
                 }
@@ -100,9 +110,10 @@ namespace WpfOrderProcessor
                         kanataDispatchOrders.Where(dispatchOrder => dispatchOrder.SequenceNumberOrders.Values.SelectMany(x => x).Any(
                             o => lateArrivingMerchandisesForThisWeek.Contains(o.MerchandiseName))).OrderBy(o=>o.GetMinPositiveSequenceNumber());
 
-
-                    new NotificationDispatchOrderSheet(application, workbook, kanataEarlyDispatchOrders, processResult.UnarrivedOrdersForThisWeek, FileNamesWorksheetNames.WorksheetNotificationDispatchKanataEarly, kanataEarlyDispatchPlan, "").Create();
-                    new NotificationDispatchOrderSheet(application, workbook, kanataLateDispatchOrders, processResult.UnarrivedOrdersForThisWeek, FileNamesWorksheetNames.WorksheetNotificationDispatchKanataLate, kanataLateDispatchPlan, kanataAdditionalFooter).Create();
+                    string kanataEarlyAdditionalFooter = ReadAdditionalFooter(FileNamesWorksheetNames.TxtKanataEarlyAdditionalFooterFileName);
+                    new NotificationDispatchOrderSheet(application, workbook, kanataEarlyDispatchOrders, processResult.UnarrivedOrdersForThisWeek, FileNamesWorksheetNames.WorksheetNotificationDispatchKanataEarly, kanataEarlyDispatchPlan, kanataEarlyAdditionalFooter).Create();
+                    string kanataLateAdditionalFooter = ReadAdditionalFooter(FileNamesWorksheetNames.TxtKanataLateAdditionalFooterFileName);
+                    new NotificationDispatchOrderSheet(application, workbook, kanataLateDispatchOrders, processResult.UnarrivedOrdersForThisWeek, FileNamesWorksheetNames.WorksheetNotificationDispatchKanataLate, kanataLateDispatchPlan, kanataLateAdditionalFooter).Create();
                 }
 
                 // write user cancelled orders
