@@ -76,9 +76,9 @@ namespace WpfOrderProcessor
                 int lastManualOrderIndex = manualOrderViewModel.ManualOrders.Count - 1;
                 if (lastManualOrderIndex >= 0)
                 {
+                    DgdManualOrders.Items.Refresh();
                     Order lastManualOrder = manualOrderViewModel.ManualOrders[lastManualOrderIndex];
                     DgdManualOrders.ScrollIntoView(lastManualOrder);
-                    DgdManualOrders.Items.Refresh();
                 }
 
             }
