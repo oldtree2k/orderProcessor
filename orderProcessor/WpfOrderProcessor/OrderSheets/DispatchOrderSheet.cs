@@ -12,17 +12,17 @@ namespace WpfOrderProcessor
         private const string PredefinedPriceOrderPriceDescription = "单价";
         private const string PredefinedPriceOrderAmountDescription = "小计";
         private const string PredefinedPriceOrderSumDescription = "合计";
-        private const string PaymentInfoDescription = "付款信息";
+        private const string MemoDescription = "备注";
 
-        private const int PredefinedPriceOrderNameColumnIndex = MaxOrderSheetColumnIndex + 1;
-        private const int PredefinedPriceOrderQuantityColumnIndex = MaxOrderSheetColumnIndex + 2;
-        private const int PredefinedPriceOrderPriceColumnIndex = MaxOrderSheetColumnIndex + 3;
-        private const int PredefinedPriceOrderAmountColumnIndex = MaxOrderSheetColumnIndex + 4;
+        protected const int PredefinedPriceOrderNameColumnIndex = MaxOrderSheetColumnIndex + 1;
+        protected const int PredefinedPriceOrderQuantityColumnIndex = MaxOrderSheetColumnIndex + 2;
+        protected const int PredefinedPriceOrderPriceColumnIndex = MaxOrderSheetColumnIndex + 3;
+        protected const int PredefinedPriceOrderAmountColumnIndex = MaxOrderSheetColumnIndex + 4;
         private const int PredefinedPriceOrderSumColumnIndex = MaxOrderSheetColumnIndex + 5;
-        private const int PaymentInfoColumnIndex = MaxOrderSheetColumnIndex + 6;
+        protected const int MemoColumnIndex = MaxOrderSheetColumnIndex + 6;
 
-        private const int FirstDataRowIndex = 3;
-        private readonly IOrderedEnumerable<DispatchOrder> dispatchOrders;
+        protected const int FirstDataRowIndex = 3;
+        protected readonly IOrderedEnumerable<DispatchOrder> dispatchOrders;
 
         public DispatchOrderSheet(Application application, Workbook workbook, IOrderedEnumerable<DispatchOrder> dispatchOrders, string worksheetName) : base(application, workbook, worksheetName)
         {
@@ -31,7 +31,7 @@ namespace WpfOrderProcessor
 
         protected override void WriteSheetNameRowExtra(int sheetRowIndex)
         {
-            MergeColumnsInARow(1, PaymentInfoColumnIndex, sheetRowIndex);
+            MergeColumnsInARow(1, MemoColumnIndex, sheetRowIndex);
         }
 
         protected override void SetColumnStyleExtra(int sheetRowIndex)
@@ -51,8 +51,8 @@ namespace WpfOrderProcessor
             GetRangeInAColumn(FirstDataRowIndex, sheetRowIndex, PredefinedPriceOrderSumColumnIndex).HorizontalAlignment = XlHAlign.xlHAlignGeneral;
             GetRangeInAColumn(FirstDataRowIndex, sheetRowIndex, PredefinedPriceOrderSumColumnIndex).VerticalAlignment = XlVAlign.xlVAlignCenter;
             
-            GetRangeInAColumn(FirstDataRowIndex, sheetRowIndex, PaymentInfoColumnIndex).HorizontalAlignment = XlHAlign.xlHAlignLeft;
-            GetRangeInAColumn(FirstDataRowIndex, sheetRowIndex, PaymentInfoColumnIndex).VerticalAlignment = XlVAlign.xlVAlignTop;
+            GetRangeInAColumn(FirstDataRowIndex, sheetRowIndex, MemoColumnIndex).HorizontalAlignment = XlHAlign.xlHAlignLeft;
+            GetRangeInAColumn(FirstDataRowIndex, sheetRowIndex, MemoColumnIndex).VerticalAlignment = XlVAlign.xlVAlignTop;
         }
 
         protected override void WriteColumnNameRowExtra(int sheetRowIndex)
@@ -74,9 +74,9 @@ namespace WpfOrderProcessor
             worksheet.Cells[sheetRowIndex, PredefinedPriceOrderSumColumnIndex].Value2 = PredefinedPriceOrderSumDescription;
             worksheet.Columns[PredefinedPriceOrderSumColumnIndex].EntireColumn.ColumnWidth = 6;
 
-            worksheet.Cells[sheetRowIndex, PaymentInfoColumnIndex].Value2 = PaymentInfoDescription;
-            worksheet.Columns[PaymentInfoColumnIndex].EntireColumn.ColumnWidth = 10;
-            worksheet.Columns[PaymentInfoColumnIndex].EntireColumn.WrapText = true;
+            worksheet.Cells[sheetRowIndex, MemoColumnIndex].Value2 = MemoDescription;
+            worksheet.Columns[MemoColumnIndex].EntireColumn.ColumnWidth = 10;
+            worksheet.Columns[MemoColumnIndex].EntireColumn.WrapText = true;
         }
 
         protected override void WriteSumRowsExtra(int sheetRowIndex)
@@ -133,24 +133,26 @@ namespace WpfOrderProcessor
 
                         sheetRowIndex++;
                     }
-                    MergeRowsInAColumn(firstRowIndexForSameSequenceNumber, sheetRowIndex - 1 , SequenceNumberColumnIndex);
+
+                    if (firstRowIndexForSameSequenceNumber < sheetRowIndex - 1)
+                        MergeRowsInAColumn(firstRowIndexForSameSequenceNumber, sheetRowIndex - 1 , SequenceNumberColumnIndex);
                 }
 
-                worksheet.Cells[firstRowIndexForThisPerson, PaymentInfoColumnIndex].Value2 = String.Join(Order.MemoMergeSeparator, memos);
+                worksheet.Cells[firstRowIndexForThisPerson, MemoColumnIndex].Value2 = String.Join(Order.MemoMergeSeparator, memos);
                 greyRow = !greyRow;
                 MergSamePersonAndSetSum(firstRowIndexForThisPerson, sheetRowIndex - 1);
             }
             return sheetRowIndex;
         }
 
-        private void MergSamePersonAndSetSum(int firstRowIndex, int lastRowIndex)
+        protected void MergSamePersonAndSetSum(int firstRowIndex, int lastRowIndex)
         {
             if (firstRowIndex != lastRowIndex)
             {
                 MergeRowsInAColumn(firstRowIndex, lastRowIndex, BuyerColumnIndex);
                 MergeRowsInAColumn(firstRowIndex, lastRowIndex, ReceiverColumnIndex);
                 MergeRowsInAColumn(firstRowIndex, lastRowIndex, PredefinedPriceOrderSumColumnIndex);
-                MergeRowsInAColumn(firstRowIndex, lastRowIndex, PaymentInfoColumnIndex);
+                MergeRowsInAColumn(firstRowIndex, lastRowIndex, MemoColumnIndex);
             }
 
             SetColumnSum(firstRowIndex, lastRowIndex, PredefinedPriceOrderAmountColumnIndex, firstRowIndex, PredefinedPriceOrderSumColumnIndex);
