@@ -152,13 +152,10 @@ namespace WpfOrderProcessor
 
         protected void MergSamePersonAndSetSum(int firstRowIndex, int lastRowIndex)
         {
-            if (firstRowIndex != lastRowIndex)
-            {
-                MergeRowsInAColumn(firstRowIndex, lastRowIndex, BuyerColumnIndex);
-                MergeRowsInAColumn(firstRowIndex, lastRowIndex, ReceiverColumnIndex);
-                MergeRowsInAColumn(firstRowIndex, lastRowIndex, PredefinedPriceOrderSumColumnIndex);
-                MergeRowsInAColumn(firstRowIndex, lastRowIndex, MemoColumnIndex);
-            }
+            MergeRowsInAColumn(firstRowIndex, lastRowIndex, BuyerColumnIndex);
+            MergeRowsInAColumn(firstRowIndex, lastRowIndex, ReceiverColumnIndex);
+            MergeRowsInAColumn(firstRowIndex, lastRowIndex, PredefinedPriceOrderSumColumnIndex);
+            MergeRowsInAColumn(firstRowIndex, lastRowIndex, MemoColumnIndex);
 
             SetColumnSum(firstRowIndex, lastRowIndex, PredefinedPriceOrderAmountColumnIndex, firstRowIndex, PredefinedPriceOrderSumColumnIndex);
         }

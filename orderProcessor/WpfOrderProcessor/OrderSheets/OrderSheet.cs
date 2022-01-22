@@ -102,6 +102,8 @@ namespace WpfOrderProcessor
 
         protected void SetColumnSum(int firstRowIndex, int lastRowIndex, int columnIndex, int sumRowIndex, int sumColumnIndex)
         {
+            if (firstRowIndex > lastRowIndex)
+                return;
             worksheet.Cells[sumRowIndex, sumColumnIndex].Formula = "=Sum("
                 + worksheet.Cells[firstRowIndex, columnIndex].Address
                 + ":" + worksheet.Cells[lastRowIndex, columnIndex].Address + ")";
@@ -109,6 +111,8 @@ namespace WpfOrderProcessor
 
         protected void SetColumnSum(int firstRowIndex, int lastRowIndex, int columnIndex, int sumRowIndex)
         {
+            if (firstRowIndex > lastRowIndex)
+                return;
             worksheet.Cells[sumRowIndex, columnIndex].Formula = "=Sum("
                 + worksheet.Cells[firstRowIndex, columnIndex].Address
                 + ":" + worksheet.Cells[lastRowIndex , columnIndex].Address + ")";
@@ -116,11 +120,17 @@ namespace WpfOrderProcessor
 
         protected void MergeRowsInAColumn(int firstRowIndex, int lastRowIndex, int columnIndex)
         {
+            if (firstRowIndex >= lastRowIndex)
+                return;
+
             worksheet.Range[worksheet.Cells[firstRowIndex, columnIndex].Address, worksheet.Cells[lastRowIndex, columnIndex].Address].Merge();
         }
 
         protected void MergeColumnsInARow(int firstColumnIndex, int lastColumnIndex, int rowIndex)
         {
+            if (firstColumnIndex >= lastColumnIndex)
+                return;
+
             worksheet.Range[worksheet.Cells[rowIndex, firstColumnIndex].Address, worksheet.Cells[rowIndex, lastColumnIndex].Address].Merge();
         }
 
