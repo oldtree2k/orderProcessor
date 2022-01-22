@@ -26,14 +26,16 @@ namespace WpfOrderProcessor
         private const char ChineseCommaChar = '，';
         private readonly IOrderedEnumerable<DispatchOrder> dispatchOrders;
         private readonly string additionalFooter;
+        private readonly string deliveryFilter;
 
 
-        public NotificationDispatchOrderSheet(Application application, Workbook workbook, IOrderedEnumerable<DispatchOrder> dispatchOrders, List<Order> unarrivedOrdersForThisWeek, string worksheetName, DispatchPlan dispatchPlan, string additionalFooter) : base(application, workbook, worksheetName)
+        public NotificationDispatchOrderSheet(Application application, Workbook workbook, IOrderedEnumerable<DispatchOrder> dispatchOrders, List<Order> unarrivedOrdersForThisWeek, string worksheetName, DispatchPlan dispatchPlan, string additionalFooter, string deliveryFilter) : base(application, workbook, worksheetName)
         {
             this.dispatchOrders = dispatchOrders;
             this.dispatchPlan = dispatchPlan;
             this.additionalFooter = additionalFooter;
             this.unarrivedOrdersForThisWeek = unarrivedOrdersForThisWeek;
+            this.deliveryFilter = deliveryFilter;
         }
 
         protected override void WriteSheetNameRowExtra(int sheetRowIndex)
@@ -68,6 +70,9 @@ namespace WpfOrderProcessor
 
             foreach (DispatchOrder dispatchOrder in dispatchOrders)
             {
+                if (dispatchOrder.SequenceNumberOrders.Values.SelectMany(x => x).Any(y => y.MerchandiseName.Contains(deliveryFilter)))
+                    continue;
+
                 int firstRowIndexForThisPerson = sheetRowIndex;
 
                 string orderDetails  = OrderDetailsHeader;

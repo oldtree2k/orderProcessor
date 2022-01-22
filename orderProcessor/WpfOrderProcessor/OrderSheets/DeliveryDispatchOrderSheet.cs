@@ -10,11 +10,8 @@ namespace WpfOrderProcessor
     {
         private const string TelephoneMemo = "电话：";
 
-        private readonly string deliveryFilter;
-
-        public DeliveryDispatchOrderSheet(Application application, Workbook workbook, IOrderedEnumerable<DispatchOrder> dispatchOrders, string worksheetName, string deliveryFilter) : base(application, workbook, dispatchOrders, worksheetName)
+        public DeliveryDispatchOrderSheet(Application application, Workbook workbook, IOrderedEnumerable<DispatchOrder> dispatchOrders, string worksheetName, string deliveryFilter) : base(application, workbook, dispatchOrders, worksheetName, deliveryFilter)
         {
-            this.deliveryFilter = deliveryFilter;
         }
 
         protected override int WriteOrders()

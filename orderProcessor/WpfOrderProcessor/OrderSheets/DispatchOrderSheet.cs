@@ -23,10 +23,12 @@ namespace WpfOrderProcessor
 
         protected const int FirstDataRowIndex = 3;
         protected readonly IOrderedEnumerable<DispatchOrder> dispatchOrders;
+        protected readonly string deliveryFilter;
 
-        public DispatchOrderSheet(Application application, Workbook workbook, IOrderedEnumerable<DispatchOrder> dispatchOrders, string worksheetName) : base(application, workbook, worksheetName)
+        public DispatchOrderSheet(Application application, Workbook workbook, IOrderedEnumerable<DispatchOrder> dispatchOrders, string worksheetName, string deliveryFilter) : base(application, workbook, worksheetName)
         {
             this.dispatchOrders = dispatchOrders;
+            this.deliveryFilter = deliveryFilter;
         }
 
         protected override void WriteSheetNameRowExtra(int sheetRowIndex)
@@ -104,6 +106,9 @@ namespace WpfOrderProcessor
                     int firstRowIndexForSameSequenceNumber = sheetRowIndex;
                     foreach (Order order in dispatchOrder.SequenceNumberOrders[sequenceNumber])
                     {
+                        if (order.Merchandise.OriginalName.Contains(deliveryFilter))
+                            continue;
+
                         // only set Buyer and Reciever for first row for same person
                         if (sheetRowIndex == firstRowIndexForThisPerson)
                         {
