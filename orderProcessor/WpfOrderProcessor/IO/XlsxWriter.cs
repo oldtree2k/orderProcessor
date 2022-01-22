@@ -126,8 +126,8 @@ namespace WpfOrderProcessor
                         deliveryOrders = kanataEarlyDispatchOrders;
                     if (deliveryOrders != null)
                     {
-                        new DeliveryDispatchOrderSheet(application, workbook, deliveryOrders, processResult.UnarrivedOrdersForThisWeek, FileNamesWorksheetNames.WorksheetDeliveryKanataNorth, DeliveryKanataNorth).Create();
-                        new DeliveryDispatchOrderSheet(application, workbook, deliveryOrders, processResult.UnarrivedOrdersForThisWeek, FileNamesWorksheetNames.WorksheetDeliveryKanataSouth, DeliveryKanataSouth).Create();
+                        new DeliveryDispatchOrderSheet(application, workbook, deliveryOrders, FileNamesWorksheetNames.WorksheetDeliveryKanataNorth, DeliveryKanataNorth).Create();
+                        new DeliveryDispatchOrderSheet(application, workbook, deliveryOrders, FileNamesWorksheetNames.WorksheetDeliveryKanataSouth, DeliveryKanataSouth).Create();
                     }
                 }
 
