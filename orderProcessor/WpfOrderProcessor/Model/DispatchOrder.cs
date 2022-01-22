@@ -33,21 +33,6 @@ namespace WpfOrderProcessor
                 return sequenceNumberOrders.Keys.Where(n => n > 0).Min();
             else
                 return SequenceNumberOrders.Keys.Min();
-
-
         }
-
-        public string GetMergedMemo()
-        {
-            HashSet<string> memos = new HashSet<string>();
-            sequenceNumberOrders.Values.SelectMany(orders => orders).ToList().ForEach(o =>
-                {
-                    if (!String.IsNullOrWhiteSpace(o.SellerMemo)) memos.Add(o.SellerMemo);
-                    if (!String.IsNullOrWhiteSpace(o.UserMemo)) memos.Add(o.UserMemo);
-                });
-
-            return String.Join(Order.MemoMergeSeparator, memos);
-        }
-
     }
 }

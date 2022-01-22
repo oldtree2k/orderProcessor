@@ -9,9 +9,13 @@ namespace WpfOrderProcessor
 {
     public class XlsxWriter
     {
+        private const string DeliveryKanataNorth = "卡北配送上门";
+        private const string DeliveryKanataSouth = "卡南配送上门";
+        private const string DeliveryBarrhaven = "巴屯配送上门";
+
         public bool WriteManualOrders(List<Order> orders)
         {
-            return WriteList(orders, FileNamesWorksheetNames.ManualOrdersFileNamePrefix, FileNamesWorksheetNames.ManualOrdersWorksheetName);
+            return WriteList(orders, FileNamesWorksheetNames.ManualOrdersFileNamePrefix, FileNamesWorksheetNames.WorkshetManualOrders);
         }
 
         private bool WriteList(List<Order> orders, string fileNamePrefix, string worksheetName)
@@ -114,6 +118,17 @@ namespace WpfOrderProcessor
                     new NotificationDispatchOrderSheet(application, workbook, kanataEarlyDispatchOrders, processResult.UnarrivedOrdersForThisWeek, FileNamesWorksheetNames.WorksheetNotificationDispatchKanataEarly, kanataEarlyDispatchPlan, kanataEarlyAdditionalFooter).Create();
                     string kanataLateAdditionalFooter = ReadAdditionalFooter(FileNamesWorksheetNames.TxtKanataLateAdditionalFooterFileName);
                     new NotificationDispatchOrderSheet(application, workbook, kanataLateDispatchOrders, processResult.UnarrivedOrdersForThisWeek, FileNamesWorksheetNames.WorksheetNotificationDispatchKanataLate, kanataLateDispatchPlan, kanataLateAdditionalFooter).Create();
+
+                    IOrderedEnumerable<DispatchOrder> deliveryOrders = null;
+                    if (kanataLateDispatchPlan.Day == DayOfWeek.Saturday)
+                        deliveryOrders = kanataLateDispatchOrders;
+                    if (kanataEarlyDispatchPlan.Day == DayOfWeek.Saturday)
+                        deliveryOrders = kanataEarlyDispatchOrders;
+                    if (deliveryOrders != null)
+                    {
+                        new DeliveryDispatchOrderSheet(application, workbook, deliveryOrders, processResult.UnarrivedOrdersForThisWeek, FileNamesWorksheetNames.WorksheetDeliveryKanataNorth, DeliveryKanataNorth).Create();
+                        new DeliveryDispatchOrderSheet(application, workbook, deliveryOrders, processResult.UnarrivedOrdersForThisWeek, FileNamesWorksheetNames.WorksheetDeliveryKanataSouth, DeliveryKanataSouth).Create();
+                    }
                 }
 
                 // write user cancelled orders
@@ -134,7 +149,7 @@ namespace WpfOrderProcessor
                 {
                     Workbook workbookUnarrived = application.Workbooks.Add(Type.Missing);
                     // unarrived merchandises orders
-                    new UnarrivedOrderSheet(application, workbookUnarrived, processResult.UnarrivedOrdersForThisWeek, FileNamesWorksheetNames.UnarrivedOrdersWorksheetName).Create();
+                    new UnarrivedOrderSheet(application, workbookUnarrived, processResult.UnarrivedOrdersForThisWeek, FileNamesWorksheetNames.WorksheetUnarrivedOrders).Create();
                     // save the application  
                     workbookUnarrived.SaveAs(GenerateFileName(FileNamesWorksheetNames.UnarrivedFileNamePrefix), Type.Missing, Type.Missing, Type.Missing, Type.Missing, Type.Missing, XlSaveAsAccessMode.xlExclusive, Type.Missing, Type.Missing, Type.Missing, Type.Missing);
                 }

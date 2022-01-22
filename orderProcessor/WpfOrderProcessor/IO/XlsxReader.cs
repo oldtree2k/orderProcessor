@@ -10,17 +10,17 @@ namespace WpfOrderProcessor
     {
         public List<Order> LoadWechatOrders(string fileName)
         {
-            return LoadOrders(fileName, FileNamesWorksheetNames.WechatOrdersWorksheetName);
+            return LoadOrders(fileName, FileNamesWorksheetNames.WorksheetWechatOrders);
         }
 
         public List<Order> LoadManualOrders(string fileName)
         {
-            return LoadOrders(fileName, FileNamesWorksheetNames.ManualOrdersWorksheetName);
+            return LoadOrders(fileName, FileNamesWorksheetNames.WorkshetManualOrders);
         }
 
         public List<Order> LoadUnarrivedOrders(string fileName)
         {
-            return LoadOrders(fileName, FileNamesWorksheetNames.UnarrivedOrdersWorksheetName);
+            return LoadOrders(fileName, FileNamesWorksheetNames.WorksheetUnarrivedOrders);
         }
 
         private List<Order> LoadOrders(string fileName, string sheetName)

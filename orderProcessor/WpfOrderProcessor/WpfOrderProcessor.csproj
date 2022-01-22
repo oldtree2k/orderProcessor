@@ -108,6 +108,7 @@
     </ApplicationDefinition>
     <Compile Include="Model\DispatchPlan.cs" />
     <Compile Include="Model\Controller.cs" />
+    <Compile Include="OrderSheets\DeliveryDispatchOrderSheet.cs" />
     <Compile Include="OrderSheets\NotificationDispatchOrderSheet.cs" />
     <Compile Include="OrderSheets\StickerDispatchOrderSheet.cs" />
     <Compile Include="Windows\DataGridDoubleColumn.cs" />

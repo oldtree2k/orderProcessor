@@ -23,20 +23,23 @@ namespace WpfOrderProcessor
         public const string TxtKanataEarlyAdditionalFooterFileName = CommonFolderName + "kanataEarlyAddress.txt";
         public const string TxtKanataLateAdditionalFooterFileName = CommonFolderName + "kanataLateAddress.txt";
 
-        public const string WechatOrdersWorksheetName = "订单数据";
-        public const string UnarrivedOrdersWorksheetName = "未到商品明细";
+        public const string WorksheetWechatOrders = "订单数据";
+        public const string WorksheetUnarrivedOrders = "未到商品明细";
         public const string WorksheetMerchandisesSum = "商品汇总";
         public const string WorksheetBarrhavenMerchandisesSum = "巴屯商品汇总";
+        public const string WorksheetDispatchUserCancelled = "用户取消订单";
+        public const string WorksheetDispatchSellerCancelled = "群主取消订单";
+        public const string WorksheetDispatchFinished = "完成订单";
+        public const string WorksheetDispatchKanata = "卡屯派送";
         public const string WorksheetDispatchBarrhaven = "巴屯派送";
         public const string WorksheetStickerDispatchBarrhaven = "巴屯标签";
         public const string WorksheetNotificationDispatchBarrhaven = "巴屯通知";
         public const string WorksheetNotificationDispatchKanataEarly = "卡屯早通知";
         public const string WorksheetNotificationDispatchKanataLate = "卡屯晚通知";
-        public const string WorksheetDispatchKanata = "卡屯派送";
-        public const string WorksheetDispatchUserCancelled = "用户取消订单";
-        public const string WorksheetDispatchSellerCancelled = "群主取消订单";
-        public const string WorksheetDispatchFinished = "完成订单";
-        public const string ManualOrdersWorksheetName = "手工订单";
+        public const string WorkshetManualOrders = "手工订单";
+        public const string WorksheetDeliveryKanataNorth = "卡北配送上门";
+        public const string WorksheetDeliveryKanataSouth = "卡南配送上门";
+        public const string WorksheetDeliveryBarrhaven = "巴屯配送上门";
 
         private FileNamesWorksheetNames()
         { }

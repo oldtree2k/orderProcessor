@@ -95,6 +95,8 @@ namespace WpfOrderProcessor
             foreach (DispatchOrder dispatchOrder in dispatchOrders)
             {
                 int firstRowIndexForThisPerson = sheetRowIndex;
+                HashSet<string> memos = new HashSet<string>();
+
                 List<long> sequnceNumbers = dispatchOrder.SequenceNumberOrders.Keys.ToList();
                 sequnceNumbers.Sort();
                 foreach (var sequenceNumber in sequnceNumbers)
@@ -107,7 +109,6 @@ namespace WpfOrderProcessor
                         {
                             worksheet.Cells[sheetRowIndex, BuyerColumnIndex].Value2 = order.Buyer;
                             worksheet.Cells[sheetRowIndex, ReceiverColumnIndex].Value2 = order.Receiver;
-                            worksheet.Cells[firstRowIndexForThisPerson, PaymentInfoColumnIndex].Value2 = dispatchOrder.GetMergedMemo();
                         }
 
                         // set sequence number
@@ -126,11 +127,16 @@ namespace WpfOrderProcessor
                             worksheet.Rows[sheetRowIndex].EntireRow.Interior.Pattern = XlPattern.xlPatternGray8;
                             //worksheet.Rows[sheetRowIndex].EntireRow.Interior.Color = XlRgbColor.rgbLightGray;
                         }
+
+                        if (!String.IsNullOrWhiteSpace(order.SellerMemo)) memos.Add(order.SellerMemo);
+                        if (!String.IsNullOrWhiteSpace(order.UserMemo)) memos.Add(order.UserMemo);
+
                         sheetRowIndex++;
                     }
                     MergeRowsInAColumn(firstRowIndexForSameSequenceNumber, sheetRowIndex - 1 , SequenceNumberColumnIndex);
                 }
 
+                worksheet.Cells[firstRowIndexForThisPerson, PaymentInfoColumnIndex].Value2 = String.Join(Order.MemoMergeSeparator, memos);
                 greyRow = !greyRow;
                 MergSamePersonAndSetSum(firstRowIndexForThisPerson, sheetRowIndex - 1);
             }

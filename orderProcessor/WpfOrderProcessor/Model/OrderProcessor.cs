@@ -10,7 +10,7 @@ namespace WpfOrderProcessor
         private const string OrderBeingCancelled = "申请取消中";
         private const string OrderCancelled = "订单取消";
         private const string OrderFinished = "订单完成";
-        private readonly string[] BarrhavenOrderIndicators = new string[] { "巴屯", "巴囤", "barrhaven", "八屯", "八囤", "把屯" };
+        private readonly string[] BarrhavenOrderIndicators = new string[] { "巴屯", "巴囤", "barrhaven", "八屯", "八囤", "把屯" };  // don't need 巴屯派送 since we have 巴屯 already
         private const string BarrhavenOrderIndicatorInMerchandise = "巴屯";
 
         private const string SellerMemoOriginalQuantity = "程序原订";
