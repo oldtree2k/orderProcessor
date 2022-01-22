@@ -97,11 +97,10 @@ namespace WpfOrderProcessor
                     var barrhavenDispatchOrders = GetDispatchOrders(processResult.BarrhavenGroupedOrders);
 
                     string barrhavenAdditionalFooter = ReadAdditionalFooter(FileNamesWorksheetNames.TxtBarrhavenAdditonalFooterFileName);
-                    new StickerDispatchOrderSheet(application, workbook, barrhavenDispatchOrders, FileNamesWorksheetNames.WorksheetStickerDispatchBarrhaven, DeliveryFilter).Create();
+                    //new StickerDispatchOrderSheet(application, workbook, barrhavenDispatchOrders, FileNamesWorksheetNames.WorksheetStickerDispatchBarrhaven, DeliveryFilter).Create();
                     new NotificationDispatchOrderSheet(application, workbook, barrhavenDispatchOrders, processResult.UnarrivedOrdersForThisWeek, FileNamesWorksheetNames.WorksheetNotificationDispatchBarrhaven, barrhavenDispatchPlan, barrhavenAdditionalFooter, DeliveryFilter).Create();
 
-                    if (barrhavenDispatchPlan.Day == DayOfWeek.Saturday)
-                        new DeliveryDispatchOrderSheet(application, workbook, barrhavenDispatchOrders, FileNamesWorksheetNames.WorksheetDeliveryBarrhaven, DeliveryFilterBarrhaven).Create();
+                    new DeliveryDispatchOrderSheet(application, workbook, barrhavenDispatchOrders, FileNamesWorksheetNames.WorksheetDeliveryBarrhaven, DeliveryFilterBarrhaven).Create();
                 }
 
                 // write kanata dispatch
