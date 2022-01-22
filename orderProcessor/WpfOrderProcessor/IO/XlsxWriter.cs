@@ -9,9 +9,9 @@ namespace WpfOrderProcessor
 {
     public class XlsxWriter
     {
-        private const string DeliveryKanataNorth = "卡北配送上门";
-        private const string DeliveryKanataSouth = "卡南配送上门";
-        private const string DeliveryBarrhaven = "巴屯配送上门";
+        private const string DeliveryFilterKanataNorth = "卡北配送上门";
+        private const string DeliveryFilterKanataSouth = "卡南配送上门";
+        private const string DeliveryFilterBarrhaven = "巴屯配送上门";
 
         public bool WriteManualOrders(List<Order> orders)
         {
@@ -98,6 +98,9 @@ namespace WpfOrderProcessor
                     string barrhavenAdditionalFooter = ReadAdditionalFooter(FileNamesWorksheetNames.TxtBarrhavenAdditonalFooterFileName);
                     new StickerDispatchOrderSheet(application, workbook, barrhavenDispatchOrders, FileNamesWorksheetNames.WorksheetStickerDispatchBarrhaven).Create();
                     new NotificationDispatchOrderSheet(application, workbook, barrhavenDispatchOrders, processResult.UnarrivedOrdersForThisWeek, FileNamesWorksheetNames.WorksheetNotificationDispatchBarrhaven, barrhavenDispatchPlan, barrhavenAdditionalFooter).Create();
+
+                    if (barrhavenDispatchPlan.Day == DayOfWeek.Saturday)
+                        new DeliveryDispatchOrderSheet(application, workbook, barrhavenDispatchOrders, FileNamesWorksheetNames.WorksheetDeliveryBarrhaven, DeliveryFilterBarrhaven).Create();
                 }
 
                 // write kanata dispatch
@@ -114,20 +117,26 @@ namespace WpfOrderProcessor
                         kanataDispatchOrders.Where(dispatchOrder => dispatchOrder.SequenceNumberOrders.Values.SelectMany(x => x).Any(
                             o => lateArrivingMerchandisesForThisWeek.Contains(o.MerchandiseName))).OrderBy(o=>o.GetMinPositiveSequenceNumber());
 
-                    string kanataEarlyAdditionalFooter = ReadAdditionalFooter(FileNamesWorksheetNames.TxtKanataEarlyAdditionalFooterFileName);
-                    new NotificationDispatchOrderSheet(application, workbook, kanataEarlyDispatchOrders, processResult.UnarrivedOrdersForThisWeek, FileNamesWorksheetNames.WorksheetNotificationDispatchKanataEarly, kanataEarlyDispatchPlan, kanataEarlyAdditionalFooter).Create();
-                    string kanataLateAdditionalFooter = ReadAdditionalFooter(FileNamesWorksheetNames.TxtKanataLateAdditionalFooterFileName);
-                    new NotificationDispatchOrderSheet(application, workbook, kanataLateDispatchOrders, processResult.UnarrivedOrdersForThisWeek, FileNamesWorksheetNames.WorksheetNotificationDispatchKanataLate, kanataLateDispatchPlan, kanataLateAdditionalFooter).Create();
+                    if (kanataEarlyDispatchOrders.Count() > 0)
+                    {
+                        string kanataEarlyAdditionalFooter = ReadAdditionalFooter(FileNamesWorksheetNames.TxtKanataEarlyAdditionalFooterFileName);
+                        new NotificationDispatchOrderSheet(application, workbook, kanataEarlyDispatchOrders, processResult.UnarrivedOrdersForThisWeek, FileNamesWorksheetNames.WorksheetNotificationDispatchKanataEarly, kanataEarlyDispatchPlan, kanataEarlyAdditionalFooter).Create();
+                    }
+                    if (kanataLateDispatchOrders.Count() > 0)
+                    {
+                        string kanataLateAdditionalFooter = ReadAdditionalFooter(FileNamesWorksheetNames.TxtKanataLateAdditionalFooterFileName);
+                        new NotificationDispatchOrderSheet(application, workbook, kanataLateDispatchOrders, processResult.UnarrivedOrdersForThisWeek, FileNamesWorksheetNames.WorksheetNotificationDispatchKanataLate, kanataLateDispatchPlan, kanataLateAdditionalFooter).Create();
+                    }
 
                     IOrderedEnumerable<DispatchOrder> deliveryOrders = null;
-                    if (kanataLateDispatchPlan.Day == DayOfWeek.Saturday)
+                    if (kanataLateDispatchPlan.Day == DayOfWeek.Saturday && kanataLateDispatchOrders.Count() > 0)
                         deliveryOrders = kanataLateDispatchOrders;
-                    if (kanataEarlyDispatchPlan.Day == DayOfWeek.Saturday)
+                    if (kanataEarlyDispatchPlan.Day == DayOfWeek.Saturday && kanataEarlyDispatchOrders.Count() > 0)
                         deliveryOrders = kanataEarlyDispatchOrders;
                     if (deliveryOrders != null)
                     {
-                        new DeliveryDispatchOrderSheet(application, workbook, deliveryOrders, FileNamesWorksheetNames.WorksheetDeliveryKanataNorth, DeliveryKanataNorth).Create();
-                        new DeliveryDispatchOrderSheet(application, workbook, deliveryOrders, FileNamesWorksheetNames.WorksheetDeliveryKanataSouth, DeliveryKanataSouth).Create();
+                        new DeliveryDispatchOrderSheet(application, workbook, deliveryOrders, FileNamesWorksheetNames.WorksheetDeliveryKanataNorth, DeliveryFilterKanataNorth).Create();
+                        new DeliveryDispatchOrderSheet(application, workbook, deliveryOrders, FileNamesWorksheetNames.WorksheetDeliveryKanataSouth, DeliveryFilterKanataSouth).Create();
                     }
                 }
 
