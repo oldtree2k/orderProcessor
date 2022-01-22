@@ -66,7 +66,7 @@ namespace WpfOrderProcessor
             }
         }
 
-            public bool WriteDispatcher(ProcessResult processResult, DispatchPlan kanataEarlyDispatchPlan, DispatchPlan kanataLateDispatchPlan, DispatchPlan barrhavenDispatchPlan, ImmutableHashSet<string> lateArrivingMerchandisesForThisWeek)
+        public bool WriteDispatcher(ProcessResult processResult, DispatchPlan kanataEarlyDispatchPlan, DispatchPlan kanataLateDispatchPlan, DispatchPlan barrhavenDispatchPlan, ImmutableHashSet<string> lateArrivingMerchandisesForThisWeek)
         {
             Microsoft.Office.Interop.Excel.Application application = null;
             try
