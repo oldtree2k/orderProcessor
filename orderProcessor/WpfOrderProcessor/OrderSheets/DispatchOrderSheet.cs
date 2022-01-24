@@ -106,6 +106,9 @@ namespace WpfOrderProcessor
                     int firstRowIndexForSameSequenceNumber = sheetRowIndex;
                     foreach (Order order in dispatchOrder.SequenceNumberOrders[sequenceNumber])
                     {
+                        if (!String.IsNullOrWhiteSpace(order.SellerMemo)) memos.Add(order.SellerMemo);
+                        if (!String.IsNullOrWhiteSpace(order.UserMemo)) memos.Add(order.UserMemo);
+
                         if (order.Merchandise.OriginalName.Contains(deliveryFilter))
                             continue;
 
@@ -132,9 +135,6 @@ namespace WpfOrderProcessor
                             worksheet.Rows[sheetRowIndex].EntireRow.Interior.Pattern = XlPattern.xlPatternGray8;
                             //worksheet.Rows[sheetRowIndex].EntireRow.Interior.Color = XlRgbColor.rgbLightGray;
                         }
-
-                        if (!String.IsNullOrWhiteSpace(order.SellerMemo)) memos.Add(order.SellerMemo);
-                        if (!String.IsNullOrWhiteSpace(order.UserMemo)) memos.Add(order.UserMemo);
 
                         sheetRowIndex++;
                     }
