@@ -9,6 +9,7 @@ namespace WpfOrderProcessor
     public class DeliveryDispatchOrderSheet : DispatchOrderSheet
     {
         private const string TelephoneMemo = "电话：";
+        private const string AddressMemo = "地址：";
 
         public DeliveryDispatchOrderSheet(Application application, Workbook workbook, IOrderedEnumerable<DispatchOrder> dispatchOrders, string worksheetName, string deliveryFilter) : base(application, workbook, dispatchOrders, worksheetName, deliveryFilter)
         {
@@ -27,6 +28,7 @@ namespace WpfOrderProcessor
                 int firstRowIndexForThisPerson = sheetRowIndex;
                 HashSet<string> memos = new HashSet<string>();
                 HashSet<string> telephones = new HashSet<string>();
+                HashSet<string> addresses = new HashSet<string>();
 
                 List<long> sequnceNumbers = dispatchOrder.SequenceNumberOrders.Keys.ToList();
                 sequnceNumbers.Sort();
@@ -65,6 +67,7 @@ namespace WpfOrderProcessor
                         if (!String.IsNullOrWhiteSpace(order.SellerMemo)) memos.Add(order.SellerMemo);
                         if (!String.IsNullOrWhiteSpace(order.UserMemo)) memos.Add(order.UserMemo);
                         if (!String.IsNullOrWhiteSpace(order.Telephone)) telephones.Add(order.Telephone);
+                        if (!String.IsNullOrWhiteSpace(order.Address)) addresses.Add(order.Address);
 
                         sheetRowIndex++;
                     }
@@ -76,7 +79,11 @@ namespace WpfOrderProcessor
                 if (memos.Count > 0)
                     mergedMemo = String.Join(Order.MemoMergeSeparator, memos) + Environment.NewLine;
                 mergedMemo += TelephoneMemo;
-                mergedMemo += String.Join(Order.MemoMergeSeparator, telephones);
+                mergedMemo += String.Join(Order.MemoMergeSeparator, telephones) + Environment.NewLine;
+                mergedMemo += AddressMemo;
+                mergedMemo += String.Join(Order.MemoMergeSeparator, addresses) + Environment.NewLine;
+
+
                 worksheet.Cells[firstRowIndexForThisPerson, MemoColumnIndex].Value2 = mergedMemo;
                 greyRow = !greyRow;
                 MergSamePersonAndSetSum(firstRowIndexForThisPerson, sheetRowIndex - 1);

@@ -93,6 +93,9 @@ namespace WpfOrderProcessor
         [ExcelColumn("联系电话")]
         public string Telephone { get; set; }
 
+        [ExcelColumn("收货地址")]
+        public string Address { get; set; }
+
         public static Order CloneWithoutMerchandiseQuantityAmount(Order otherOrder)
         {
             Order thisOrder = new Order();
@@ -197,6 +200,11 @@ namespace WpfOrderProcessor
             
             if (String.IsNullOrEmpty(this.Telephone))
                 this.Telephone = otherOrder.Telephone;
+
+            if (String.IsNullOrEmpty(this.Address))
+                this.Address = otherOrder.Address;
+            else if (this.Address != otherOrder.Address)
+                this.Address += MemoMergeSeparator + otherOrder.Address;
 
             return this;
         }

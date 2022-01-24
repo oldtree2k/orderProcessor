@@ -38,7 +38,7 @@ namespace WpfOrderProcessor
         private List<Order> LoadFile(string fileName, string sheetName)
         {
             var file = new LinqToExcel.ExcelQueryFactory(fileName);
-            var orders = file.WorksheetRange<Order>("A2", "P5000", sheetName);
+            var orders = file.WorksheetRange<Order>("A2", "Q5000", sheetName);
 
             return Normalize(orders);
         }

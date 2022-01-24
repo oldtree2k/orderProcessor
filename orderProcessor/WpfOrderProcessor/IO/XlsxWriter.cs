@@ -9,7 +9,7 @@ namespace WpfOrderProcessor
 {
     public class XlsxWriter
     {
-        private const string DeliveryFilter = "配送上门";
+        private const string DeliveryFilter = "送货上门";
         private const string DeliveryFilterKanataNorth = "卡北" + DeliveryFilter;
         private const string DeliveryFilterKanataSouth = "卡南" + DeliveryFilter;
         private const string DeliveryFilterBarrhaven = "巴屯" + DeliveryFilter;
