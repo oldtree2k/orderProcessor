@@ -59,6 +59,9 @@ namespace WpfOrderProcessor
 
         protected override void WriteColumnNameRowExtra(int sheetRowIndex)
         {
+            worksheet.Columns[BuyerColumnIndex].EntireColumn.ColumnWidth = 8;
+            worksheet.Columns[ReceiverColumnIndex].EntireColumn.ColumnWidth = 8;
+
             worksheet.Cells[sheetRowIndex, PredefinedPriceOrderNameColumnIndex].Value2 = PredefinedPriceOrderNameDescription;
             worksheet.Columns[PredefinedPriceOrderNameColumnIndex].EntireColumn.ColumnWidth = 18;
             worksheet.Columns[PredefinedPriceOrderNameColumnIndex].EntireColumn.WrapText = true;
@@ -77,7 +80,7 @@ namespace WpfOrderProcessor
             worksheet.Columns[PredefinedPriceOrderSumColumnIndex].EntireColumn.ColumnWidth = 6;
 
             worksheet.Cells[sheetRowIndex, MemoColumnIndex].Value2 = MemoDescription;
-            worksheet.Columns[MemoColumnIndex].EntireColumn.ColumnWidth = 10;
+            worksheet.Columns[MemoColumnIndex].EntireColumn.ColumnWidth = 20;
             worksheet.Columns[MemoColumnIndex].EntireColumn.WrapText = true;
         }
 
