@@ -135,14 +135,12 @@ namespace WpfOrderProcessor
         public Order Merge(Order otherOrder)
         {
             // real merge means the current order (this) is not empty order
-            bool realMerge = false;
+            bool isThisOrderNewEmpty = IsThisOrderNewEmpty;
             if (String.IsNullOrEmpty(this.OrderNumber))
                 this.OrderNumber = otherOrder.OrderNumber;
 
-            if (IsNewEmptyOrder)
+            if (isThisOrderNewEmpty)
                 this.SequenceNumber = otherOrder.SequenceNumber;
-            else
-                realMerge = true;
             
             if (String.IsNullOrEmpty(this.Buyer))
                 this.Buyer = otherOrder.Buyer;
@@ -180,7 +178,7 @@ namespace WpfOrderProcessor
                 this.SellerMemo += MemoMergeSeparator + otherOrder.SellerMemo;
 
             // for seller memo for real merge
-            if (realMerge)
+            if (!isThisOrderNewEmpty)
             {
                 if (String.IsNullOrWhiteSpace(this.SellerMemo))
                     this.SellerMemo = ProgramMerge + otherOrder.SequenceNumber;
@@ -203,7 +201,7 @@ namespace WpfOrderProcessor
 
             if (String.IsNullOrEmpty(this.Address))
                 this.Address = otherOrder.Address;
-            else if (this.Address != otherOrder.Address)
+            else if ((this.Address != otherOrder.Address) && (otherOrder.Address != null))
                 this.Address += MemoMergeSeparator + otherOrder.Address;
 
             return this;
@@ -215,7 +213,7 @@ namespace WpfOrderProcessor
             return temp.ToLower().Trim();
         }
 
-        private bool IsNewEmptyOrder
+        private bool IsThisOrderNewEmpty
         {
             // new order has SequenceNumber = 0
             get { return this.SequenceNumber == 0; }
