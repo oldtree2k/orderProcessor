@@ -128,16 +128,8 @@ namespace WpfOrderProcessor
                         new NotificationDispatchOrderSheet(application, workbook, kanataLateDispatchOrders, processResult.UnarrivedOrdersForThisWeek, FileNamesWorksheetNames.WorksheetNotificationDispatchKanataLate, kanataLateDispatchPlan, kanataLateAdditionalFooter, DeliveryFilter).Create();
                     }
 
-                    IOrderedEnumerable<DispatchOrder> deliveryOrders = null;
-                    if (kanataLateDispatchPlan.Day == DayOfWeek.Saturday && kanataLateDispatchOrders.Count() > 0)
-                        deliveryOrders = kanataLateDispatchOrders;
-                    if (kanataEarlyDispatchPlan.Day == DayOfWeek.Saturday && kanataEarlyDispatchOrders.Count() > 0)
-                        deliveryOrders = kanataEarlyDispatchOrders;
-                    if (deliveryOrders != null)
-                    {
-                        new DeliveryDispatchOrderSheet(application, workbook, deliveryOrders, FileNamesWorksheetNames.WorksheetDeliveryKanataNorth, DeliveryFilterKanataNorth).Create();
-                        new DeliveryDispatchOrderSheet(application, workbook, deliveryOrders, FileNamesWorksheetNames.WorksheetDeliveryKanataSouth, DeliveryFilterKanataSouth).Create();
-                    }
+                    new DeliveryDispatchOrderSheet(application, workbook, kanataDispatchOrders, FileNamesWorksheetNames.WorksheetDeliveryKanataNorth, DeliveryFilterKanataNorth).Create();
+                    new DeliveryDispatchOrderSheet(application, workbook, kanataDispatchOrders, FileNamesWorksheetNames.WorksheetDeliveryKanataSouth, DeliveryFilterKanataSouth).Create();
                 }
 
                 // write user cancelled orders
