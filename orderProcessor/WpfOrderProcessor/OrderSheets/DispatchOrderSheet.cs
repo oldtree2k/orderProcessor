@@ -13,6 +13,7 @@ namespace WpfOrderProcessor
         private const string PredefinedPriceOrderAmountDescription = "小计";
         private const string PredefinedPriceOrderSumDescription = "合计";
         private const string MemoDescription = "备注";
+        private const string Delivery = "配送";
 
         protected const int PredefinedPriceOrderNameColumnIndex = MaxOrderSheetColumnIndex + 1;
         protected const int PredefinedPriceOrderQuantityColumnIndex = MaxOrderSheetColumnIndex + 2;
@@ -101,6 +102,7 @@ namespace WpfOrderProcessor
             {
                 int firstRowIndexForThisPerson = sheetRowIndex;
                 HashSet<string> memos = new HashSet<string>();
+                bool delivery = false;
 
                 List<long> sequnceNumbers = dispatchOrder.SequenceNumberOrders.Keys.ToList();
                 sequnceNumbers.Sort();
@@ -113,7 +115,11 @@ namespace WpfOrderProcessor
                         if (!String.IsNullOrWhiteSpace(order.UserMemo)) memos.Add(order.UserMemo);
 
                         if (order.Merchandise.OriginalName.Contains(deliveryFilter))
+                        {
+                            delivery = true;
                             continue;
+                        }
+                            
 
                         // only set Buyer and Reciever for first row for same person
                         if (sheetRowIndex == firstRowIndexForThisPerson)
@@ -146,6 +152,8 @@ namespace WpfOrderProcessor
                         MergeRowsInAColumn(firstRowIndexForSameSequenceNumber, sheetRowIndex - 1 , SequenceNumberColumnIndex);
                 }
 
+                if (delivery)
+                    memos.Add(Delivery);
                 worksheet.Cells[firstRowIndexForThisPerson, MemoColumnIndex].Value2 = String.Join(Order.MemoMergeSeparator, memos);
                 greyRow = !greyRow;
                 MergSamePersonAndSetSum(firstRowIndexForThisPerson, sheetRowIndex - 1);
@@ -153,7 +161,7 @@ namespace WpfOrderProcessor
             return sheetRowIndex;
         }
 
-        protected void MergSamePersonAndSetSum(int firstRowIndex, int lastRowIndex)
+        virtual protected void MergSamePersonAndSetSum(int firstRowIndex, int lastRowIndex)
         {
             MergeRowsInAColumn(firstRowIndex, lastRowIndex, BuyerColumnIndex);
             MergeRowsInAColumn(firstRowIndex, lastRowIndex, ReceiverColumnIndex);

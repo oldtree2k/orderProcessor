@@ -11,8 +11,32 @@ namespace WpfOrderProcessor
         private const string TelephoneMemo = "电话：";
         private const string AddressMemo = "地址：";
 
+        private const string DeliveryFeeDescription = "送货费";
+        private const int DeliveryFeeColumnIndex = MaxOrderSheetColumnIndex + 7;
+
         public DeliveryDispatchOrderSheet(Application application, Workbook workbook, IOrderedEnumerable<DispatchOrder> dispatchOrders, string worksheetName, string deliveryFilter) : base(application, workbook, dispatchOrders, worksheetName, deliveryFilter)
         {
+        }
+
+        protected override void WriteSheetNameRowExtra(int sheetRowIndex)
+        {
+            MergeColumnsInARow(1, DeliveryFeeColumnIndex, sheetRowIndex);
+        }
+
+        protected override void SetColumnStyleExtra(int sheetRowIndex)
+        {
+            base.SetColumnStyleExtra(sheetRowIndex);
+            GetRangeInAColumn(FirstDataRowIndex, sheetRowIndex, DeliveryFeeColumnIndex).HorizontalAlignment = XlHAlign.xlHAlignLeft;
+            GetRangeInAColumn(FirstDataRowIndex, sheetRowIndex, DeliveryFeeColumnIndex).VerticalAlignment = XlVAlign.xlVAlignTop;
+        }
+
+        protected override void WriteColumnNameRowExtra(int sheetRowIndex)
+        {
+            base.WriteColumnNameRowExtra(sheetRowIndex);
+
+            worksheet.Cells[sheetRowIndex, DeliveryFeeColumnIndex].Value2 = DeliveryFeeDescription;
+            worksheet.Columns[DeliveryFeeColumnIndex].EntireColumn.ColumnWidth = 5;
+            worksheet.Columns[DeliveryFeeColumnIndex].EntireColumn.WrapText = true;
         }
 
         protected override int WriteOrders()
@@ -89,6 +113,13 @@ namespace WpfOrderProcessor
                 MergSamePersonAndSetSum(firstRowIndexForThisPerson, sheetRowIndex - 1);
             }
             return sheetRowIndex;
+        }
+
+
+        protected override void MergSamePersonAndSetSum(int firstRowIndex, int lastRowIndex)
+        {
+            base.MergSamePersonAndSetSum(firstRowIndex, lastRowIndex);
+            MergeRowsInAColumn(firstRowIndex, lastRowIndex, DeliveryFeeColumnIndex);
         }
     }
 }
