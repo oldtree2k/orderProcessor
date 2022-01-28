@@ -37,9 +37,9 @@ namespace WpfOrderProcessor
         public const string WorksheetNotificationDispatchKanataEarly = "卡屯早通知";
         public const string WorksheetNotificationDispatchKanataLate = "卡屯晚通知";
         public const string WorkshetManualOrders = "手工订单";
-        public const string WorksheetDeliveryKanataNorth = "卡北配送上门";
-        public const string WorksheetDeliveryKanataSouth = "卡南配送上门";
-        public const string WorksheetDeliveryBarrhaven = "巴屯配送上门";
+        public const string WorksheetDeliveryKanataNorth = "卡北送货上门";
+        public const string WorksheetDeliveryKanataSouth = "卡南送货上门";
+        public const string WorksheetDeliveryBarrhaven = "巴屯送货上门";
 
         private FileNamesWorksheetNames()
         { }

@@ -13,7 +13,7 @@ namespace WpfOrderProcessor
         private const string PredefinedPriceOrderAmountDescription = "小计";
         private const string PredefinedPriceOrderSumDescription = "合计";
         private const string MemoDescription = "备注";
-        private const string Delivery = "配送";
+        private const string Delivery = "送货";
 
         protected const int PredefinedPriceOrderNameColumnIndex = MaxOrderSheetColumnIndex + 1;
         protected const int PredefinedPriceOrderQuantityColumnIndex = MaxOrderSheetColumnIndex + 2;
