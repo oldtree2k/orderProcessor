@@ -7,19 +7,19 @@ namespace WpfOrderProcessor
 {
     public class DispatchOrderSheet : OrderSheet
     {
-        private const string PredefinedPriceOrderNameColumnDescription = "商品";
-        private const string PredefinedPriceOrderQuantityColumnDescription = "数量";
-        private const string PredefinedPriceOrderPriceColumnDescription = "单价";
-        private const string PredefinedPriceOrderAmountColumnDescription = "小计";
-        private const string PredefinedPriceOrderSumColumnDescription = "合计";
+        private const string OrderMerchandiseNameColumnDescription = "商品";
+        private const string OrderQuantityColumnDescription = "数量";
+        private const string OrderPriceColumnDescription = "单价";
+        private const string OrderAmountColumnDescription = "小计";
+        private const string OrderSumColumnDescription = "合计";
         private const string MemoColumnDescription = "备注";
         private const string Delivery = "送货";
 
-        protected const int PredefinedPriceOrderNameColumnIndex = MaxOrderSheetColumnIndex + 1;
-        protected const int PredefinedPriceOrderQuantityColumnIndex = MaxOrderSheetColumnIndex + 2;
-        protected const int PredefinedPriceOrderPriceColumnIndex = MaxOrderSheetColumnIndex + 3;
-        protected const int PredefinedPriceOrderAmountColumnIndex = MaxOrderSheetColumnIndex + 4;
-        private const int PredefinedPriceOrderSumColumnIndex = MaxOrderSheetColumnIndex + 5;
+        protected const int OrderMerchandiseNameColumnIndex = MaxOrderSheetColumnIndex + 1;
+        protected const int OrderQuantityColumnIndex = MaxOrderSheetColumnIndex + 2;
+        protected const int OrderPriceColumnIndex = MaxOrderSheetColumnIndex + 3;
+        protected const int OrderAmountColumnIndex = MaxOrderSheetColumnIndex + 4;
+        private const int OrderSumColumnIndex = MaxOrderSheetColumnIndex + 5;
         protected const int MemoColumnIndex = MaxOrderSheetColumnIndex + 6;
 
         protected const int FirstDataRowIndex = 3;
@@ -39,20 +39,20 @@ namespace WpfOrderProcessor
 
         protected override void SetColumnStyleExtra(int sheetRowIndex)
         {
-            GetRangeInAColumn(FirstDataRowIndex, sheetRowIndex, PredefinedPriceOrderNameColumnIndex).HorizontalAlignment = XlHAlign.xlHAlignLeft;
-            GetRangeInAColumn(FirstDataRowIndex, sheetRowIndex, PredefinedPriceOrderNameColumnIndex).VerticalAlignment = XlVAlign.xlVAlignCenter;
+            GetRangeInAColumn(FirstDataRowIndex, sheetRowIndex, OrderMerchandiseNameColumnIndex).HorizontalAlignment = XlHAlign.xlHAlignLeft;
+            GetRangeInAColumn(FirstDataRowIndex, sheetRowIndex, OrderMerchandiseNameColumnIndex).VerticalAlignment = XlVAlign.xlVAlignCenter;
 
-            GetRangeInAColumn(FirstDataRowIndex, sheetRowIndex, PredefinedPriceOrderQuantityColumnIndex).HorizontalAlignment = XlHAlign.xlHAlignGeneral;
-            GetRangeInAColumn(FirstDataRowIndex, sheetRowIndex, PredefinedPriceOrderQuantityColumnIndex).VerticalAlignment = XlVAlign.xlVAlignCenter;
+            GetRangeInAColumn(FirstDataRowIndex, sheetRowIndex, OrderQuantityColumnIndex).HorizontalAlignment = XlHAlign.xlHAlignGeneral;
+            GetRangeInAColumn(FirstDataRowIndex, sheetRowIndex, OrderQuantityColumnIndex).VerticalAlignment = XlVAlign.xlVAlignCenter;
 
-            GetRangeInAColumn(FirstDataRowIndex, sheetRowIndex, PredefinedPriceOrderPriceColumnIndex).HorizontalAlignment = XlHAlign.xlHAlignGeneral;
-            GetRangeInAColumn(FirstDataRowIndex, sheetRowIndex, PredefinedPriceOrderPriceColumnIndex).VerticalAlignment = XlVAlign.xlVAlignCenter;
+            GetRangeInAColumn(FirstDataRowIndex, sheetRowIndex, OrderPriceColumnIndex).HorizontalAlignment = XlHAlign.xlHAlignGeneral;
+            GetRangeInAColumn(FirstDataRowIndex, sheetRowIndex, OrderPriceColumnIndex).VerticalAlignment = XlVAlign.xlVAlignCenter;
 
-            GetRangeInAColumn(FirstDataRowIndex, sheetRowIndex, PredefinedPriceOrderAmountColumnIndex).HorizontalAlignment = XlHAlign.xlHAlignGeneral;
-            GetRangeInAColumn(FirstDataRowIndex, sheetRowIndex, PredefinedPriceOrderAmountColumnIndex).VerticalAlignment = XlVAlign.xlVAlignCenter;
+            GetRangeInAColumn(FirstDataRowIndex, sheetRowIndex, OrderAmountColumnIndex).HorizontalAlignment = XlHAlign.xlHAlignGeneral;
+            GetRangeInAColumn(FirstDataRowIndex, sheetRowIndex, OrderAmountColumnIndex).VerticalAlignment = XlVAlign.xlVAlignCenter;
 
-            GetRangeInAColumn(FirstDataRowIndex, sheetRowIndex, PredefinedPriceOrderSumColumnIndex).HorizontalAlignment = XlHAlign.xlHAlignGeneral;
-            GetRangeInAColumn(FirstDataRowIndex, sheetRowIndex, PredefinedPriceOrderSumColumnIndex).VerticalAlignment = XlVAlign.xlVAlignCenter;
+            GetRangeInAColumn(FirstDataRowIndex, sheetRowIndex, OrderSumColumnIndex).HorizontalAlignment = XlHAlign.xlHAlignGeneral;
+            GetRangeInAColumn(FirstDataRowIndex, sheetRowIndex, OrderSumColumnIndex).VerticalAlignment = XlVAlign.xlVAlignCenter;
             
             GetRangeInAColumn(FirstDataRowIndex, sheetRowIndex, MemoColumnIndex).HorizontalAlignment = XlHAlign.xlHAlignLeft;
             GetRangeInAColumn(FirstDataRowIndex, sheetRowIndex, MemoColumnIndex).VerticalAlignment = XlVAlign.xlVAlignTop;
@@ -63,22 +63,22 @@ namespace WpfOrderProcessor
             worksheet.Columns[BuyerColumnIndex].EntireColumn.ColumnWidth = 8;
             worksheet.Columns[ReceiverColumnIndex].EntireColumn.ColumnWidth = 8;
 
-            worksheet.Cells[sheetRowIndex, PredefinedPriceOrderNameColumnIndex].Value2 = PredefinedPriceOrderNameColumnDescription;
-            worksheet.Columns[PredefinedPriceOrderNameColumnIndex].EntireColumn.ColumnWidth = 18;
-            worksheet.Columns[PredefinedPriceOrderNameColumnIndex].EntireColumn.WrapText = true;
+            worksheet.Cells[sheetRowIndex, OrderMerchandiseNameColumnIndex].Value2 = OrderMerchandiseNameColumnDescription;
+            worksheet.Columns[OrderMerchandiseNameColumnIndex].EntireColumn.ColumnWidth = 18;
+            worksheet.Columns[OrderMerchandiseNameColumnIndex].EntireColumn.WrapText = true;
 
-            worksheet.Cells[sheetRowIndex, PredefinedPriceOrderQuantityColumnIndex].Value2 = PredefinedPriceOrderQuantityColumnDescription;
-            worksheet.Columns[PredefinedPriceOrderQuantityColumnIndex].EntireColumn.ColumnWidth = 3;
+            worksheet.Cells[sheetRowIndex, OrderQuantityColumnIndex].Value2 = OrderQuantityColumnDescription;
+            worksheet.Columns[OrderQuantityColumnIndex].EntireColumn.ColumnWidth = 3;
 
-            worksheet.Cells[sheetRowIndex, PredefinedPriceOrderPriceColumnIndex].Value2 = PredefinedPriceOrderPriceColumnDescription;
-            worksheet.Columns[PredefinedPriceOrderPriceColumnIndex].EntireColumn.ColumnWidth = 6;
+            worksheet.Cells[sheetRowIndex, OrderPriceColumnIndex].Value2 = OrderPriceColumnDescription;
+            worksheet.Columns[OrderPriceColumnIndex].EntireColumn.ColumnWidth = 6;
 
-            worksheet.Cells[sheetRowIndex, PredefinedPriceOrderAmountColumnIndex].Value2 = PredefinedPriceOrderAmountColumnDescription;
-            worksheet.Columns[PredefinedPriceOrderAmountColumnIndex].EntireColumn.ColumnWidth = 6;
+            worksheet.Cells[sheetRowIndex, OrderAmountColumnIndex].Value2 = OrderAmountColumnDescription;
+            worksheet.Columns[OrderAmountColumnIndex].EntireColumn.ColumnWidth = 6;
             
 
-            worksheet.Cells[sheetRowIndex, PredefinedPriceOrderSumColumnIndex].Value2 = PredefinedPriceOrderSumColumnDescription;
-            worksheet.Columns[PredefinedPriceOrderSumColumnIndex].EntireColumn.ColumnWidth = 6;
+            worksheet.Cells[sheetRowIndex, OrderSumColumnIndex].Value2 = OrderSumColumnDescription;
+            worksheet.Columns[OrderSumColumnIndex].EntireColumn.ColumnWidth = 6;
 
             worksheet.Cells[sheetRowIndex, MemoColumnIndex].Value2 = MemoColumnDescription;
             worksheet.Columns[MemoColumnIndex].EntireColumn.ColumnWidth = 20;
@@ -90,7 +90,7 @@ namespace WpfOrderProcessor
             //Add row of total
             worksheet.Cells[sheetRowIndex, BuyerColumnIndex].Value2 = TotalDescription;
 
-            SetColumnSum(FirstDataRowIndex, sheetRowIndex - 1, PredefinedPriceOrderSumColumnIndex, sheetRowIndex);
+            SetColumnSum(FirstDataRowIndex, sheetRowIndex - 1, OrderSumColumnIndex, sheetRowIndex);
         }
 
         protected override int WriteOrders()
@@ -132,11 +132,11 @@ namespace WpfOrderProcessor
                         if (sheetRowIndex == firstRowIndexForSameSequenceNumber)
                             worksheet.Cells[sheetRowIndex, SequenceNumberColumnIndex].Value2 = GetPositiveSequenceNumber(order.SequenceNumber);
 
-                        worksheet.Cells[sheetRowIndex, PredefinedPriceOrderNameColumnIndex].Value2 = order.Merchandise.ShortName;
-                        worksheet.Cells[sheetRowIndex, PredefinedPriceOrderPriceColumnIndex].Value2 = order.Amount / order.Quantity;
-                        worksheet.Cells[sheetRowIndex, PredefinedPriceOrderQuantityColumnIndex].Value2 = order.Quantity;
+                        worksheet.Cells[sheetRowIndex, OrderMerchandiseNameColumnIndex].Value2 = order.Merchandise.ShortName;
+                        worksheet.Cells[sheetRowIndex, OrderPriceColumnIndex].Value2 = order.Amount / order.Quantity;
+                        worksheet.Cells[sheetRowIndex, OrderQuantityColumnIndex].Value2 = order.Quantity;
                         double amount = order.Merchandise.NeedWeight ? 0 : order.Amount;
-                        worksheet.Cells[sheetRowIndex, PredefinedPriceOrderAmountColumnIndex].Value2 = amount;
+                        worksheet.Cells[sheetRowIndex, OrderAmountColumnIndex].Value2 = amount;
 
                         worksheet.Rows[sheetRowIndex].EntireRow.Borders.Color = XlRgbColor.rgbBlack;
                         if (greyRow)
@@ -165,10 +165,10 @@ namespace WpfOrderProcessor
         {
             MergeRowsInAColumn(firstRowIndex, lastRowIndex, BuyerColumnIndex);
             MergeRowsInAColumn(firstRowIndex, lastRowIndex, ReceiverColumnIndex);
-            MergeRowsInAColumn(firstRowIndex, lastRowIndex, PredefinedPriceOrderSumColumnIndex);
+            MergeRowsInAColumn(firstRowIndex, lastRowIndex, OrderSumColumnIndex);
             MergeRowsInAColumn(firstRowIndex, lastRowIndex, MemoColumnIndex);
 
-            SetColumnSum(firstRowIndex, lastRowIndex, PredefinedPriceOrderAmountColumnIndex, firstRowIndex, PredefinedPriceOrderSumColumnIndex);
+            SetColumnSum(firstRowIndex, lastRowIndex, OrderAmountColumnIndex, firstRowIndex, OrderSumColumnIndex);
         }
     }
 }

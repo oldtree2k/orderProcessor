@@ -91,11 +91,11 @@ namespace WpfOrderProcessor
                         if (sheetRowIndex == firstRowIndexForSameSequenceNumber)
                             worksheet.Cells[sheetRowIndex, SequenceNumberColumnIndex].Value2 = GetPositiveSequenceNumber(order.SequenceNumber);
 
-                        worksheet.Cells[sheetRowIndex, PredefinedPriceOrderNameColumnIndex].Value2 = order.Merchandise.ShortName;
-                        worksheet.Cells[sheetRowIndex, PredefinedPriceOrderPriceColumnIndex].Value2 = order.Amount / order.Quantity;
-                        worksheet.Cells[sheetRowIndex, PredefinedPriceOrderQuantityColumnIndex].Value2 = order.Quantity;
+                        worksheet.Cells[sheetRowIndex, OrderMerchandiseNameColumnIndex].Value2 = order.Merchandise.ShortName;
+                        worksheet.Cells[sheetRowIndex, OrderPriceColumnIndex].Value2 = order.Amount / order.Quantity;
+                        worksheet.Cells[sheetRowIndex, OrderQuantityColumnIndex].Value2 = order.Quantity;
                         double amount = order.Merchandise.NeedWeight ? 0 : order.Amount;
-                        worksheet.Cells[sheetRowIndex, PredefinedPriceOrderAmountColumnIndex].Value2 = amount;
+                        worksheet.Cells[sheetRowIndex, OrderAmountColumnIndex].Value2 = amount;
 
                         worksheet.Rows[sheetRowIndex].EntireRow.Borders.Color = XlRgbColor.rgbBlack;
                         if (greyRow)

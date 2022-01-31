@@ -8,8 +8,8 @@ namespace WpfOrderProcessor
 {
     public class NotificationDispatchOrderSheet : OrderSheet
     {
-        private const string PredefinedPriceOrderNotificationDescription = "商品明细";
-        private const int PredefinedPriceOrderNotificationColumnIndex = MaxOrderSheetColumnIndex + 1;
+        private const string OrderNotificationColumnDescription = "商品明细";
+        private const int OrderNotificationColumnIndex = MaxOrderSheetColumnIndex + 1;
         private const int FirstDataRowIndex = 3;
         private readonly DispatchPlan dispatchPlan;
         private const string NotificationHeader = "您好!您本周在娜娜生鲜团订购的商品已经到货了，提货细节如下：\r\n";
@@ -40,20 +40,20 @@ namespace WpfOrderProcessor
 
         protected override void WriteSheetNameRowExtra(int sheetRowIndex)
         {
-            MergeColumnsInARow(1, PredefinedPriceOrderNotificationColumnIndex, sheetRowIndex);
+            MergeColumnsInARow(1, OrderNotificationColumnIndex, sheetRowIndex);
         }
 
         protected override void SetColumnStyleExtra(int sheetRowIndex)
         {
-            GetRangeInAColumn(FirstDataRowIndex, sheetRowIndex, PredefinedPriceOrderNotificationColumnIndex).HorizontalAlignment = XlHAlign.xlHAlignLeft;
-            GetRangeInAColumn(FirstDataRowIndex, sheetRowIndex, PredefinedPriceOrderNotificationColumnIndex).VerticalAlignment = XlVAlign.xlVAlignCenter;
+            GetRangeInAColumn(FirstDataRowIndex, sheetRowIndex, OrderNotificationColumnIndex).HorizontalAlignment = XlHAlign.xlHAlignLeft;
+            GetRangeInAColumn(FirstDataRowIndex, sheetRowIndex, OrderNotificationColumnIndex).VerticalAlignment = XlVAlign.xlVAlignCenter;
         }
 
         protected override void WriteColumnNameRowExtra(int sheetRowIndex)
         {
-            worksheet.Cells[sheetRowIndex, PredefinedPriceOrderNotificationColumnIndex].Value2 = PredefinedPriceOrderNotificationDescription;
-            worksheet.Columns[PredefinedPriceOrderNotificationColumnIndex].EntireColumn.ColumnWidth = 48;
-            worksheet.Columns[PredefinedPriceOrderNotificationColumnIndex].EntireColumn.WrapText = true;
+            worksheet.Cells[sheetRowIndex, OrderNotificationColumnIndex].Value2 = OrderNotificationColumnDescription;
+            worksheet.Columns[OrderNotificationColumnIndex].EntireColumn.ColumnWidth = 48;
+            worksheet.Columns[OrderNotificationColumnIndex].EntireColumn.WrapText = true;
         }
 
         protected override void WriteSumRowsExtra(int sheetRowIndex)
@@ -138,7 +138,7 @@ namespace WpfOrderProcessor
                 message += NotificationFooter;
                 message += Environment.NewLine;
                 message += additionalFooter;
-                worksheet.Cells[firstRowIndexForThisPerson, PredefinedPriceOrderNotificationColumnIndex].Value2 = message;
+                worksheet.Cells[firstRowIndexForThisPerson, OrderNotificationColumnIndex].Value2 = message;
                 sheetRowIndex++;
             }
             return sheetRowIndex;
