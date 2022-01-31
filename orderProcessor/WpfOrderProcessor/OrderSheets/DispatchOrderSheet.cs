@@ -7,12 +7,12 @@ namespace WpfOrderProcessor
 {
     public class DispatchOrderSheet : OrderSheet
     {
-        private const string PredefinedPriceOrderNameDescription = "商品";
-        private const string PredefinedPriceOrderQuantityDescription = "数量";
-        private const string PredefinedPriceOrderPriceDescription = "单价";
-        private const string PredefinedPriceOrderAmountDescription = "小计";
-        private const string PredefinedPriceOrderSumDescription = "合计";
-        private const string MemoDescription = "备注";
+        private const string PredefinedPriceOrderNameColumnDescription = "商品";
+        private const string PredefinedPriceOrderQuantityColumnDescription = "数量";
+        private const string PredefinedPriceOrderPriceColumnDescription = "单价";
+        private const string PredefinedPriceOrderAmountColumnDescription = "小计";
+        private const string PredefinedPriceOrderSumColumnDescription = "合计";
+        private const string MemoColumnDescription = "备注";
         private const string Delivery = "送货";
 
         protected const int PredefinedPriceOrderNameColumnIndex = MaxOrderSheetColumnIndex + 1;
@@ -63,24 +63,24 @@ namespace WpfOrderProcessor
             worksheet.Columns[BuyerColumnIndex].EntireColumn.ColumnWidth = 8;
             worksheet.Columns[ReceiverColumnIndex].EntireColumn.ColumnWidth = 8;
 
-            worksheet.Cells[sheetRowIndex, PredefinedPriceOrderNameColumnIndex].Value2 = PredefinedPriceOrderNameDescription;
+            worksheet.Cells[sheetRowIndex, PredefinedPriceOrderNameColumnIndex].Value2 = PredefinedPriceOrderNameColumnDescription;
             worksheet.Columns[PredefinedPriceOrderNameColumnIndex].EntireColumn.ColumnWidth = 18;
             worksheet.Columns[PredefinedPriceOrderNameColumnIndex].EntireColumn.WrapText = true;
 
-            worksheet.Cells[sheetRowIndex, PredefinedPriceOrderQuantityColumnIndex].Value2 = PredefinedPriceOrderQuantityDescription;
+            worksheet.Cells[sheetRowIndex, PredefinedPriceOrderQuantityColumnIndex].Value2 = PredefinedPriceOrderQuantityColumnDescription;
             worksheet.Columns[PredefinedPriceOrderQuantityColumnIndex].EntireColumn.ColumnWidth = 3;
 
-            worksheet.Cells[sheetRowIndex, PredefinedPriceOrderPriceColumnIndex].Value2 = PredefinedPriceOrderPriceDescription;
+            worksheet.Cells[sheetRowIndex, PredefinedPriceOrderPriceColumnIndex].Value2 = PredefinedPriceOrderPriceColumnDescription;
             worksheet.Columns[PredefinedPriceOrderPriceColumnIndex].EntireColumn.ColumnWidth = 6;
 
-            worksheet.Cells[sheetRowIndex, PredefinedPriceOrderAmountColumnIndex].Value2 = PredefinedPriceOrderAmountDescription;
+            worksheet.Cells[sheetRowIndex, PredefinedPriceOrderAmountColumnIndex].Value2 = PredefinedPriceOrderAmountColumnDescription;
             worksheet.Columns[PredefinedPriceOrderAmountColumnIndex].EntireColumn.ColumnWidth = 6;
             
 
-            worksheet.Cells[sheetRowIndex, PredefinedPriceOrderSumColumnIndex].Value2 = PredefinedPriceOrderSumDescription;
+            worksheet.Cells[sheetRowIndex, PredefinedPriceOrderSumColumnIndex].Value2 = PredefinedPriceOrderSumColumnDescription;
             worksheet.Columns[PredefinedPriceOrderSumColumnIndex].EntireColumn.ColumnWidth = 6;
 
-            worksheet.Cells[sheetRowIndex, MemoColumnIndex].Value2 = MemoDescription;
+            worksheet.Cells[sheetRowIndex, MemoColumnIndex].Value2 = MemoColumnDescription;
             worksheet.Columns[MemoColumnIndex].EntireColumn.ColumnWidth = 20;
             worksheet.Columns[MemoColumnIndex].EntireColumn.WrapText = true;
         }

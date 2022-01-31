@@ -11,8 +11,11 @@ namespace WpfOrderProcessor
         private const string TelephoneMemo = "电话：";
         private const string AddressMemo = "地址：";
 
-        private const string DeliveryFeeDescription = "送货费";
+        private const string DeliveryFeeColumnDescription = "送货";
+        private const string DeliveryOrderColumnDescription = "送序";
+        private const string DeliveryFeeMemo = "另加送货费：";
         private const int DeliveryFeeColumnIndex = MaxOrderSheetColumnIndex + 7;
+        private const int DeliveryOrderColumnIndex = MaxOrderSheetColumnIndex + 8;
 
         public DeliveryDispatchOrderSheet(Application application, Workbook workbook, IOrderedEnumerable<DispatchOrder> dispatchOrders, string worksheetName, string deliveryFilter) : base(application, workbook, dispatchOrders, worksheetName, deliveryFilter)
         {
@@ -20,7 +23,7 @@ namespace WpfOrderProcessor
 
         protected override void WriteSheetNameRowExtra(int sheetRowIndex)
         {
-            MergeColumnsInARow(1, DeliveryFeeColumnIndex, sheetRowIndex);
+            MergeColumnsInARow(1, DeliveryOrderColumnIndex, sheetRowIndex);
         }
 
         protected override void SetColumnStyleExtra(int sheetRowIndex)
@@ -28,15 +31,22 @@ namespace WpfOrderProcessor
             base.SetColumnStyleExtra(sheetRowIndex);
             GetRangeInAColumn(FirstDataRowIndex, sheetRowIndex, DeliveryFeeColumnIndex).HorizontalAlignment = XlHAlign.xlHAlignLeft;
             GetRangeInAColumn(FirstDataRowIndex, sheetRowIndex, DeliveryFeeColumnIndex).VerticalAlignment = XlVAlign.xlVAlignTop;
+
+            GetRangeInAColumn(FirstDataRowIndex, sheetRowIndex, DeliveryOrderColumnIndex).HorizontalAlignment = XlHAlign.xlHAlignLeft;
+            GetRangeInAColumn(FirstDataRowIndex, sheetRowIndex, DeliveryOrderColumnIndex).VerticalAlignment = XlVAlign.xlVAlignTop;
         }
 
         protected override void WriteColumnNameRowExtra(int sheetRowIndex)
         {
             base.WriteColumnNameRowExtra(sheetRowIndex);
 
-            worksheet.Cells[sheetRowIndex, DeliveryFeeColumnIndex].Value2 = DeliveryFeeDescription;
+            worksheet.Cells[sheetRowIndex, DeliveryFeeColumnIndex].Value2 = DeliveryFeeColumnDescription;
             worksheet.Columns[DeliveryFeeColumnIndex].EntireColumn.ColumnWidth = 5;
             worksheet.Columns[DeliveryFeeColumnIndex].EntireColumn.WrapText = true;
+
+            worksheet.Cells[sheetRowIndex, DeliveryOrderColumnIndex].Value2 = DeliveryOrderColumnDescription;
+            worksheet.Columns[DeliveryOrderColumnIndex].EntireColumn.ColumnWidth = 5;
+            worksheet.Columns[DeliveryOrderColumnIndex].EntireColumn.WrapText = true;
         }
 
         protected override int WriteOrders()
@@ -70,10 +80,11 @@ namespace WpfOrderProcessor
                             continue;
 
                         // only set Buyer and Reciever for first row for same person
-                            if (sheetRowIndex == firstRowIndexForThisPerson)
+                        if (sheetRowIndex == firstRowIndexForThisPerson)
                         {
                             worksheet.Cells[sheetRowIndex, BuyerColumnIndex].Value2 = order.Buyer;
                             worksheet.Cells[sheetRowIndex, ReceiverColumnIndex].Value2 = order.Receiver;
+                            worksheet.Cells[sheetRowIndex, DeliveryFeeColumnIndex].Value2 = DeliveryFeeMemo;
                         }
 
                         // set sequence number
@@ -120,6 +131,7 @@ namespace WpfOrderProcessor
         {
             base.MergSamePersonAndSetSum(firstRowIndex, lastRowIndex);
             MergeRowsInAColumn(firstRowIndex, lastRowIndex, DeliveryFeeColumnIndex);
+            MergeRowsInAColumn(firstRowIndex, lastRowIndex, DeliveryOrderColumnIndex);
         }
     }
 }
