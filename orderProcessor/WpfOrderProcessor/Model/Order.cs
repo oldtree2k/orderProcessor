@@ -137,6 +137,8 @@ namespace WpfOrderProcessor
         {
             // real merge means the current order (this) is not empty order
             bool isThisOrderNewAndEmpty = IsThisOrderNewAndEmpty;
+
+            // don't merge other orderNumber when this orderNumber is not null
             if (String.IsNullOrEmpty(this.OrderNumber))
                 this.OrderNumber = otherOrder.OrderNumber;
 
@@ -165,18 +167,12 @@ namespace WpfOrderProcessor
                 this.OrderStatus = otherOrder.OrderStatus;
             if (String.IsNullOrEmpty(this.OrderTime))
                 this.OrderTime = otherOrder.OrderTime;
-            
+
             // merge UserMemo
-            if (String.IsNullOrEmpty(this.UserMemo))
-                this.UserMemo = otherOrder.UserMemo;
-            else
-                this.UserMemo += MemoMergeSeparator + otherOrder.UserMemo;
+            this.UserMemo = MergeWhenNotNull(this.UserMemo, otherOrder.UserMemo);
             
             // merge SellerMemo
-            if (String.IsNullOrEmpty(this.SellerMemo))
-                this.SellerMemo = otherOrder.SellerMemo;
-            else
-                this.SellerMemo += MemoMergeSeparator + otherOrder.SellerMemo;
+            this.SellerMemo = MergeWhenNotNull(this.SellerMemo, otherOrder.SellerMemo);
 
             // for seller memo for real merge
             // if we don't have this if, then we will have a message start with "程序合并#" but we actually haven't started merge yet
@@ -199,17 +195,20 @@ namespace WpfOrderProcessor
             else if (this.Receiver != otherOrder.Receiver)
                 throw new ArgumentException();
             
-            if (String.IsNullOrEmpty(this.Telephone))
-                this.Telephone = otherOrder.Telephone;
-
-            if (String.IsNullOrEmpty(this.Address))
-                this.Address = otherOrder.Address;
-            else if ((this.Address != otherOrder.Address) && (otherOrder.Address != null))
-                this.Address += MemoMergeSeparator + otherOrder.Address;
+            this.Telephone = MergeWhenNotNull(this.Telephone, otherOrder.Telephone);
+            this.Address = MergeWhenNotNull(this.Address, otherOrder.Address);
 
             return this;
         }
 
+        private string MergeWhenNotNull(string first, string second)
+        {
+            if (String.IsNullOrEmpty(first))
+                return second;
+            else if (!String.IsNullOrEmpty(second) && (first != second))
+                return first + MemoMergeSeparator + second;
+            else return first;
+        }
 
         private string LowerAndTrim(string temp)
         {

@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Collections.Immutable;
 using System.Linq;
 using System.Text;
+using System.Text.RegularExpressions;
 using Microsoft.Office.Interop.Excel;
 
 namespace WpfOrderProcessor
@@ -14,7 +15,7 @@ namespace WpfOrderProcessor
         private const string Telephone = "电话：";
         private const string Address = "地址：";
         private const string Memo = "备注：";
-        private const string MemoTitle = "我们的司机会根据您在订单里输入的以下信息送货上门（请忽略可能出现的程序合并信息）：";
+        private const string MemoTitle = "我们的司机会根据您提供的以下信息送货上门：";
 
         public NotificationDeliveryOrderSheet(Application application, Workbook workbook, IOrderedEnumerable<DispatchOrder> dispatchOrders, List<Order> unarrivedOrdersForThisWeek, string worksheetName, string additionalFooter, string deliveryFilter)
             : base(application, workbook, dispatchOrders, unarrivedOrdersForThisWeek, worksheetName, additionalFooter)
@@ -26,6 +27,8 @@ namespace WpfOrderProcessor
         {
             int sheetRowIndex = FirstDataRowIndex;
             bool greyRow = true;
+            string regexPattern = string.Format(@"{0}\d+\|?", Order.ProgramMerge);
+            Regex regex = new Regex(regexPattern);
 
             foreach (DispatchOrder dispatchOrder in dispatchOrders)
             {
@@ -49,7 +52,12 @@ namespace WpfOrderProcessor
 
                     foreach (Order order in dispatchOrder.SequenceNumberOrders[sequenceNumber])
                     {
-                        if (!String.IsNullOrWhiteSpace(order.SellerMemo)) memos.Add(order.SellerMemo);
+                        if (!String.IsNullOrWhiteSpace(order.SellerMemo))
+                        {
+                            string sellerMemo = regex.Replace(order.SellerMemo, "");
+                            if (!String.IsNullOrEmpty(sellerMemo))
+                                memos.Add(sellerMemo);
+                        }
                         if (!String.IsNullOrWhiteSpace(order.UserMemo)) memos.Add(order.UserMemo);
                         if (!String.IsNullOrWhiteSpace(order.Telephone)) telephones.Add(order.Telephone);
                         if (!String.IsNullOrWhiteSpace(order.Address)) addresses.Add(order.Address);
@@ -98,7 +106,7 @@ namespace WpfOrderProcessor
                 sb.AppendLine();
 
                 sb.AppendLine(additionalFooter);
-                worksheet.Cells[firstRowIndexForThisPerson, OrderNotificationColumnIndex].Value2 = sb.ToString(); ;
+                worksheet.Cells[firstRowIndexForThisPerson, OrderNotificationColumnIndex].Value2 = sb.ToString();
                 sheetRowIndex++;
             }
             return sheetRowIndex;
