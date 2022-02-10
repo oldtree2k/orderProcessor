@@ -119,6 +119,7 @@ namespace WpfOrderProcessor
             thisOrder.PickupPlace = otherOrder.PickupPlace;
             thisOrder.Receiver = otherOrder.Receiver;
             thisOrder.Telephone = otherOrder.Telephone;
+            thisOrder.Address = otherOrder.Address;
         }
 
         public static Order Clone(Order otherOrder)
