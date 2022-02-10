@@ -2,17 +2,18 @@
 using System.Collections.Generic;
 using System.Collections.Immutable;
 using System.Linq;
+using System.Text;
 using Microsoft.Office.Interop.Excel;
 
 namespace WpfOrderProcessor
 {
-    public class NotificationDispatchOrderSheet : OrderSheet
+    public class NotificationPickupOrderSheet : OrderSheet
     {
         private const string OrderNotificationColumnDescription = "商品明细";
         private const int OrderNotificationColumnIndex = MaxOrderSheetColumnIndex + 1;
         private const int FirstDataRowIndex = 3;
         private readonly DispatchPlan dispatchPlan;
-        private const string NotificationHeader = "您好!您本周在娜娜生鲜团订购的商品已经到货了，提货细节如下：\r\n";
+        private const string NotificationHeader = "您好！您本周在娜娜生鲜团订购的商品已经到货了，提货细节如下：";
         private const string NotificationFooter = "请自备现金及时前来取货，若不能按时取货请私信群主。取货需要自报订单号，现金可以找零，谢谢惠顾。";
         private const string OrderDetailsHeader = "订单详情：";
         private const string SequenceNumbersHeader = "订单号：";
@@ -27,9 +28,9 @@ namespace WpfOrderProcessor
         private readonly IOrderedEnumerable<DispatchOrder> dispatchOrders;
         private readonly string additionalFooter;
         private readonly string deliveryFilter;
+        private const int MessageCapacity = 800;
 
-
-        public NotificationDispatchOrderSheet(Application application, Workbook workbook, IOrderedEnumerable<DispatchOrder> dispatchOrders, List<Order> unarrivedOrdersForThisWeek, string worksheetName, DispatchPlan dispatchPlan, string additionalFooter, string deliveryFilter) : base(application, workbook, worksheetName)
+        public NotificationPickupOrderSheet(Application application, Workbook workbook, IOrderedEnumerable<DispatchOrder> dispatchOrders, List<Order> unarrivedOrdersForThisWeek, string worksheetName, DispatchPlan dispatchPlan, string additionalFooter, string deliveryFilter) : base(application, workbook, worksheetName)
         {
             this.dispatchOrders = dispatchOrders;
             this.dispatchPlan = dispatchPlan;
@@ -75,7 +76,7 @@ namespace WpfOrderProcessor
 
                 int firstRowIndexForThisPerson = sheetRowIndex;
 
-                string orderDetails  = OrderDetailsHeader;
+                List<string> orderDetails = new List<string>();
                 string sequenceNumbers = SequenceNumbersHeader;
                 double total = 0;
                 bool hasWeightMerchandise = false;
@@ -93,11 +94,17 @@ namespace WpfOrderProcessor
                             worksheet.Cells[sheetRowIndex, BuyerColumnIndex].Value2 = order.Buyer;
                             worksheet.Cells[sheetRowIndex, ReceiverColumnIndex].Value2 = order.Receiver;
                         }
-                        orderDetails += order.Merchandise.ShortName + " " + order.Quantity.ToString() + ChineseComma;
-                        if (!order.Merchandise.NeedWeight)
-                            total += order.Amount;
-                        else
+                        if (order.Merchandise.NeedWeight)
+                        {
                             hasWeightMerchandise = true;
+                            orderDetails.Add(order.Merchandise.ShortName + "（" + Merchandise.NeedWeightDescription + "）： " + order.Quantity.ToString());
+                        }
+                        else
+                        {
+                            total += order.Amount;
+                            orderDetails.Add(order.Merchandise.ShortName + "： " + order.Quantity.ToString());
+                        }
+
 
                         if (greyRow)
                         {
@@ -106,8 +113,6 @@ namespace WpfOrderProcessor
                         }
                     }
                 }
-                sequenceNumbers = RemoveEndComma(sequenceNumbers);
-                orderDetails = RemoveEndComma(orderDetails);
 
                 string unarrivedOrders = UnarrivedOrdersHeader;
                 var unarrivedOrdersForThisPerson = this.unarrivedOrdersForThisWeek.Where(o => o.User == dispatchOrder.User);
@@ -119,26 +124,33 @@ namespace WpfOrderProcessor
 
                 greyRow = !greyRow;
                 worksheet.Rows[sheetRowIndex].EntireRow.Borders.Color = XlRgbColor.rgbBlack;
-                string message = NotificationHeader;
 
-                message += sequenceNumbers + Environment.NewLine;
-                message += orderDetails + Environment.NewLine;
+
+                StringBuilder sb = new StringBuilder(MessageCapacity);
+                sb.AppendLine(NotificationHeader);
+
+                sequenceNumbers = RemoveEndComma(sequenceNumbers);
+                sb.AppendLine(sequenceNumbers);
+
+                sb.AppendLine(OrderDetailsHeader);
+                orderDetails.ForEach(x => sb.AppendLine(x));
+
                 if (unarrivedOrders != UnarrivedOrdersHeader)
                 {
-                    message += unarrivedOrders + Environment.NewLine;
+                    sb.AppendLine(unarrivedOrders);
                 }
-                message += TotalHeader + total;
+                sb.Append(TotalHeader + total);
 
                 if (hasWeightMerchandise)
-                    message += TotalIncludesNoWeight;
-                message += Environment.NewLine;
+                    sb.Append(TotalIncludesNoWeight);
+                sb.AppendLine();
+                sb.AppendLine();
 
-                message += GetMessageDateTime(ref groupCounter, ref dispatchStartTime, dispatchPlan.EndTime);
+                sb.AppendLine(GetMessageDateTime(ref groupCounter, ref dispatchStartTime, dispatchPlan.EndTime));
 
-                message += NotificationFooter;
-                message += Environment.NewLine;
-                message += additionalFooter;
-                worksheet.Cells[firstRowIndexForThisPerson, OrderNotificationColumnIndex].Value2 = message;
+                sb.AppendLine(NotificationFooter);
+                sb.AppendLine(additionalFooter);
+                worksheet.Cells[firstRowIndexForThisPerson, OrderNotificationColumnIndex].Value2 = sb.ToString();
                 sheetRowIndex++;
             }
             return sheetRowIndex;

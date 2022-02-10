@@ -6,7 +6,7 @@ namespace WpfOrderProcessor
     public class Merchandise : IComparable<Merchandise>, IEquatable<Merchandise>
     {
         private const int ShortNameLength = 10;
-        private const string NeedWeightDescription = "称重";
+        public const string NeedWeightDescription = "称重";
 
         public string OriginalName { get;  }
         public string ShortName { get; }

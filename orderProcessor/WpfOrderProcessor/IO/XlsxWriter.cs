@@ -98,9 +98,12 @@ namespace WpfOrderProcessor
 
                     string barrhavenAdditionalFooter = ReadAdditionalFooter(FileNamesWorksheetNames.TxtBarrhavenAdditonalFooterFileName);
                     //new StickerDispatchOrderSheet(application, workbook, barrhavenDispatchOrders, FileNamesWorksheetNames.WorksheetStickerDispatchBarrhaven, DeliveryFilter).Create();
-                    new NotificationDispatchOrderSheet(application, workbook, barrhavenDispatchOrders, processResult.UnarrivedOrdersForThisWeek, FileNamesWorksheetNames.WorksheetNotificationDispatchBarrhaven, barrhavenDispatchPlan, barrhavenAdditionalFooter, DeliveryFilter).Create();
+                    new NotificationPickupOrderSheet(application, workbook, barrhavenDispatchOrders, processResult.UnarrivedOrdersForThisWeek, FileNamesWorksheetNames.WorksheetNotificationPickupBarrhaven, barrhavenDispatchPlan, barrhavenAdditionalFooter, DeliveryFilter).Create();
 
                     new DeliveryDispatchOrderSheet(application, workbook, barrhavenDispatchOrders, FileNamesWorksheetNames.WorksheetDeliveryBarrhaven, DeliveryFilterBarrhaven).Create();
+                    string barrhavenDeliveryAdditionalFooter = ReadAdditionalFooter(FileNamesWorksheetNames.TxtBarrhavenDeliveryAdditionalFooterFileName);
+                    new NotificationDeliveryOrderSheet(application, workbook, barrhavenDispatchOrders, processResult.UnarrivedOrdersForThisWeek, FileNamesWorksheetNames.WorksheetNotificationDeliveryBarrhaven, barrhavenDeliveryAdditionalFooter, DeliveryFilter).Create();
+
                 }
 
                 // write kanata dispatch
@@ -120,16 +123,19 @@ namespace WpfOrderProcessor
                     if (kanataEarlyDispatchOrders.Count() > 0)
                     {
                         string kanataEarlyAdditionalFooter = ReadAdditionalFooter(FileNamesWorksheetNames.TxtKanataEarlyAdditionalFooterFileName);
-                        new NotificationDispatchOrderSheet(application, workbook, kanataEarlyDispatchOrders, processResult.UnarrivedOrdersForThisWeek, FileNamesWorksheetNames.WorksheetNotificationDispatchKanataEarly, kanataEarlyDispatchPlan, kanataEarlyAdditionalFooter, DeliveryFilter).Create();
+                        new NotificationPickupOrderSheet(application, workbook, kanataEarlyDispatchOrders, processResult.UnarrivedOrdersForThisWeek, FileNamesWorksheetNames.WorksheetNotificationPickupKanataEarly, kanataEarlyDispatchPlan, kanataEarlyAdditionalFooter, DeliveryFilter).Create();
                     }
                     if (kanataLateDispatchOrders.Count() > 0)
                     {
                         string kanataLateAdditionalFooter = ReadAdditionalFooter(FileNamesWorksheetNames.TxtKanataLateAdditionalFooterFileName);
-                        new NotificationDispatchOrderSheet(application, workbook, kanataLateDispatchOrders, processResult.UnarrivedOrdersForThisWeek, FileNamesWorksheetNames.WorksheetNotificationDispatchKanataLate, kanataLateDispatchPlan, kanataLateAdditionalFooter, DeliveryFilter).Create();
+                        new NotificationPickupOrderSheet(application, workbook, kanataLateDispatchOrders, processResult.UnarrivedOrdersForThisWeek, FileNamesWorksheetNames.WorksheetNotificationPickupKanataLate, kanataLateDispatchPlan, kanataLateAdditionalFooter, DeliveryFilter).Create();
                     }
 
                     new DeliveryDispatchOrderSheet(application, workbook, kanataDispatchOrders, FileNamesWorksheetNames.WorksheetDeliveryKanataNorth, DeliveryFilterKanataNorth).Create();
                     new DeliveryDispatchOrderSheet(application, workbook, kanataDispatchOrders, FileNamesWorksheetNames.WorksheetDeliveryKanataSouth, DeliveryFilterKanataSouth).Create();
+
+                    string kanataDeliveryAdditionalFooter = ReadAdditionalFooter(FileNamesWorksheetNames.TxtKanataDeliveryAdditionalFooterFileName);
+                    new NotificationDeliveryOrderSheet(application, workbook, kanataDispatchOrders, processResult.UnarrivedOrdersForThisWeek, FileNamesWorksheetNames.WorksheetNotificationDeliveryKanata, kanataDeliveryAdditionalFooter, DeliveryFilter).Create();
                 }
 
                 // write user cancelled orders

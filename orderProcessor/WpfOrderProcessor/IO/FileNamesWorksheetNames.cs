@@ -22,6 +22,8 @@ namespace WpfOrderProcessor
         public const string TxtBarrhavenAdditonalFooterFileName = CommonFolderName + "barrhavenAddress.txt";
         public const string TxtKanataEarlyAdditionalFooterFileName = CommonFolderName + "kanataEarlyAddress.txt";
         public const string TxtKanataLateAdditionalFooterFileName = CommonFolderName + "kanataLateAddress.txt";
+        public const string TxtKanataDeliveryAdditionalFooterFileName = CommonFolderName + "kanataDeliveryDate.txt";
+        public const string TxtBarrhavenDeliveryAdditionalFooterFileName = CommonFolderName + "barrhavenDeliveryDate.txt";
 
         public const string WorksheetWechatOrders = "订单数据";
         public const string WorksheetUnarrivedOrders = "未到商品明细";
@@ -33,9 +35,11 @@ namespace WpfOrderProcessor
         public const string WorksheetDispatchKanata = "卡屯派送";
         public const string WorksheetDispatchBarrhaven = "巴屯派送";
         public const string WorksheetStickerDispatchBarrhaven = "巴屯标签";
-        public const string WorksheetNotificationDispatchBarrhaven = "巴屯通知";
-        public const string WorksheetNotificationDispatchKanataEarly = "卡屯早通知";
-        public const string WorksheetNotificationDispatchKanataLate = "卡屯晚通知";
+        public const string WorksheetNotificationPickupBarrhaven = "巴屯通知";
+        public const string WorksheetNotificationPickupKanataEarly = "卡屯早通知";
+        public const string WorksheetNotificationPickupKanataLate = "卡屯晚通知";
+        public const string WorksheetNotificationDeliveryKanata = "卡屯送货通知";
+        public const string WorksheetNotificationDeliveryBarrhaven = "巴屯送货通知";
         public const string WorkshetManualOrders = "手工订单";
         public const string WorksheetDeliveryKanataNorth = "卡北送货上门";
         public const string WorksheetDeliveryKanataSouth = "卡南送货上门";
