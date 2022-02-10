@@ -63,15 +63,15 @@ namespace WpfOrderProcessor
                             worksheet.Cells[sheetRowIndex, BuyerColumnIndex].Value2 = order.Buyer;
                             worksheet.Cells[sheetRowIndex, ReceiverColumnIndex].Value2 = order.Receiver;
                         }
-                        if (!order.Merchandise.NeedWeight)
-                        {
-                            total += order.Amount;
-                            orderDetails.Add(order.Merchandise.ShortName + "： " + order.Quantity.ToString());
-                        }
-                        else
+                        if (order.Merchandise.NeedWeight)
                         {
                             hasWeightMerchandise = true;
                             orderDetails.Add(order.Merchandise.ShortName + "（" + Merchandise.NeedWeightDescription + "）： " + order.Quantity.ToString());
+                        }
+                        else
+                        {
+                            total += order.Amount;
+                            orderDetails.Add(order.Merchandise.ShortName + "： " + order.Quantity.ToString());
                         }
 
                         if (greyRow)
