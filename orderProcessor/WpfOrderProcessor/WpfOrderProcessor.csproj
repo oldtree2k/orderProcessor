@@ -109,6 +109,7 @@
     <Compile Include="Model\DispatchPlan.cs" />
     <Compile Include="Model\Controller.cs" />
     <Compile Include="OrderSheets\DeliveryDispatchOrderSheet.cs" />
+    <Compile Include="OrderSheets\NotificationOrderSheet.cs" />
     <Compile Include="OrderSheets\NotificationPickupOrderSheet.cs" />
     <Compile Include="OrderSheets\NotificationDeliveryOrderSheet.cs" />
     <Compile Include="OrderSheets\StickerDispatchOrderSheet.cs" />

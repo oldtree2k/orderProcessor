@@ -7,58 +7,19 @@ using Microsoft.Office.Interop.Excel;
 
 namespace WpfOrderProcessor
 {
-    public class NotificationDeliveryOrderSheet : OrderSheet
+    public class NotificationDeliveryOrderSheet : NotificationOrderSheet
     {
-        private const string OrderNotificationColumnDescription = "商品明细";
-        private const int OrderNotificationColumnIndex = MaxOrderSheetColumnIndex + 1;
-        private const int FirstDataRowIndex = 3;
-        private const string NotificationHeader = "您好！您本周在娜娜生鲜团订购的商品已经到货了：";
-        private const string SequenceNumbersHeader = "订单号：";
-        private const string OrderDetailsHeader = "订单详情：";
-        private const string TotalIncludesNoWeight = "（此金额不包括称重商品）";
-        private const string TotalHeader = "合计金额（不含送货费）：$";
-        private const string UnarrivedOrdersHeader = "本周未到商品（自动延期到下周）：";
-        private readonly List<Order> unarrivedOrdersForThisWeek;
-        private const string ChineseComma = "，";
-        private const char ChineseCommaChar = '，';
-        private readonly IOrderedEnumerable<DispatchOrder> dispatchOrders;
-        private readonly string additionalFooter;
+        private const string DoesNotIncludeDeliveryFee = "（不含送货费）";
         private readonly string deliveryFilter;
-        private const string TelephoneMemo = "电话：";
-        private const string AddressMemo = "地址：";
+        private const string Telephone = "电话：";
+        private const string Address = "地址：";
         private const string Memo = "备注：";
         private const string MemoTitle = "我们的司机会根据您在订单里输入的以下信息送货上门（请忽略可能出现的程序合并信息）：";
-        private const int MessageCapacity = 800;
 
-        public NotificationDeliveryOrderSheet(Application application, Workbook workbook, IOrderedEnumerable<DispatchOrder> dispatchOrders, List<Order> unarrivedOrdersForThisWeek, string worksheetName, string additionalFooter, string deliveryFilter) : base(application, workbook, worksheetName)
+        public NotificationDeliveryOrderSheet(Application application, Workbook workbook, IOrderedEnumerable<DispatchOrder> dispatchOrders, List<Order> unarrivedOrdersForThisWeek, string worksheetName, string additionalFooter, string deliveryFilter)
+            : base(application, workbook, dispatchOrders, unarrivedOrdersForThisWeek, worksheetName, additionalFooter)
         {
-            this.dispatchOrders = dispatchOrders;
-            this.additionalFooter = additionalFooter;
-            this.unarrivedOrdersForThisWeek = unarrivedOrdersForThisWeek;
             this.deliveryFilter = deliveryFilter;
-        }
-
-        protected override void WriteSheetNameRowExtra(int sheetRowIndex)
-        {
-            MergeColumnsInARow(1, OrderNotificationColumnIndex, sheetRowIndex);
-        }
-
-        protected override void SetColumnStyleExtra(int sheetRowIndex)
-        {
-            GetRangeInAColumn(FirstDataRowIndex, sheetRowIndex, OrderNotificationColumnIndex).HorizontalAlignment = XlHAlign.xlHAlignLeft;
-            GetRangeInAColumn(FirstDataRowIndex, sheetRowIndex, OrderNotificationColumnIndex).VerticalAlignment = XlVAlign.xlVAlignCenter;
-        }
-
-        protected override void WriteColumnNameRowExtra(int sheetRowIndex)
-        {
-            worksheet.Cells[sheetRowIndex, OrderNotificationColumnIndex].Value2 = OrderNotificationColumnDescription;
-            worksheet.Columns[OrderNotificationColumnIndex].EntireColumn.ColumnWidth = 48;
-            worksheet.Columns[OrderNotificationColumnIndex].EntireColumn.WrapText = true;
-        }
-
-        protected override void WriteSumRowsExtra(int sheetRowIndex)
-        {
-            //Add row of total
         }
 
         protected override int WriteOrders()
@@ -121,41 +82,18 @@ namespace WpfOrderProcessor
                     }
                 }
 
-                string unarrivedOrders = UnarrivedOrdersHeader;
-                var unarrivedOrdersForThisPerson = this.unarrivedOrdersForThisWeek.Where(o => o.User == dispatchOrder.User);
-                foreach (var unarrivedOrder in unarrivedOrdersForThisPerson)
-                {
-                    unarrivedOrders += unarrivedOrder.Merchandise.ShortName + ChineseComma;
-                }
-                unarrivedOrders = RemoveEndComma(unarrivedOrders);
-
                 greyRow = !greyRow;
                 worksheet.Rows[sheetRowIndex].EntireRow.Borders.Color = XlRgbColor.rgbBlack;
 
-                StringBuilder sb = new StringBuilder(MessageCapacity);
-                sb.AppendLine(NotificationHeader);
-
-                sequenceNumbers = RemoveEndComma(sequenceNumbers);
-                sb.AppendLine(sequenceNumbers);
-
-                sb.AppendLine(OrderDetailsHeader);
-                orderDetails.ForEach(x => sb.AppendLine(x));
-
-                if (unarrivedOrders != UnarrivedOrdersHeader)
-                {
-                    sb.AppendLine(unarrivedOrders);
-                }
-                sb.Append(TotalHeader + total);
-                if (hasWeightMerchandise)
-                    sb.Append(TotalIncludesNoWeight);
-                sb.AppendLine();
-                sb.AppendLine();
+                string totalLine = GetTotalLine(total, hasWeightMerchandise);
+                totalLine += DoesNotIncludeDeliveryFee;
+                StringBuilder sb = GetCommonNotificationMessage(dispatchOrder.User, sequenceNumbers, orderDetails, totalLine);
 
                 sb.AppendLine(MemoTitle);
                 if (memos.Count > 0)
                     sb.AppendLine(Memo + String.Join(Order.MemoMergeSeparator, memos));
-                sb.AppendLine(TelephoneMemo + String.Join(Order.MemoMergeSeparator, telephones));
-                sb.AppendLine(AddressMemo + String.Join(Order.MemoMergeSeparator, addresses));
+                sb.AppendLine(Telephone + String.Join(Order.MemoMergeSeparator, telephones));
+                sb.AppendLine(Address + String.Join(Order.MemoMergeSeparator, addresses));
 
                 sb.AppendLine();
 
@@ -164,14 +102,6 @@ namespace WpfOrderProcessor
                 sheetRowIndex++;
             }
             return sheetRowIndex;
-        }
-
-        private string RemoveEndComma(string input)
-        {
-            if (input.EndsWith(ChineseComma))
-                input = input.TrimEnd(ChineseCommaChar);
-
-            return input;
         }
     }
 }
