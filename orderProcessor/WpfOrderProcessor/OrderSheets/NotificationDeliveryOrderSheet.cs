@@ -87,7 +87,7 @@ namespace WpfOrderProcessor
 
                 string totalLine = GetTotalLine(total, hasWeightMerchandise);
                 totalLine += DoesNotIncludeDeliveryFee;
-                StringBuilder sb = GetCommonNotificationMessage(dispatchOrder.User, sequenceNumbers, orderDetails, totalLine);
+                StringBuilder sb = GetCommonNotificationMessage(dispatchOrder.User, unarrivedOrdersForThisWeek, sequenceNumbers, orderDetails, totalLine);
 
                 sb.AppendLine(MemoTitle);
                 if (memos.Count > 0)

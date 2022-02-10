@@ -18,7 +18,7 @@ namespace WpfOrderProcessor
         private const string TotalIncludesNoWeight = "（此金额不包括称重商品）";
         private const string TotalHeader = "合计金额：$";
         private const string UnarrivedOrdersHeader = "本周未到商品（自动延期到下周）：";
-        private readonly List<Order> unarrivedOrdersForThisWeek;
+        protected readonly List<Order> unarrivedOrdersForThisWeek;
         protected const string ChineseComma = "，";
         private const char ChineseCommaChar = '，';
         protected readonly IOrderedEnumerable<DispatchOrder> dispatchOrders;
@@ -55,15 +55,8 @@ namespace WpfOrderProcessor
             //Add row of total
         }
 
-        protected StringBuilder GetCommonNotificationMessage(User user, string sequenceNumbers, List<string> orderDetails, string total)
+        protected StringBuilder GetCommonNotificationMessage(User user, List<Order> unarrivedOrders, string sequenceNumbers, List<string> orderDetails, string total)
         {
-            string unarrivedOrders = UnarrivedOrdersHeader;
-            var unarrivedOrdersForThisPerson = this.unarrivedOrdersForThisWeek.Where(o => o.User == user);
-            foreach (var unarrivedOrder in unarrivedOrdersForThisPerson)
-            {
-                unarrivedOrders += unarrivedOrder.Merchandise.ShortName + ChineseComma;
-            }
-            unarrivedOrders = RemoveEndComma(unarrivedOrders);
 
             StringBuilder sb = new StringBuilder(MessageCapacity);
             sb.AppendLine(NotificationHeader);
@@ -74,9 +67,16 @@ namespace WpfOrderProcessor
             sb.AppendLine(OrderDetailsHeader);
             orderDetails.ForEach(x => sb.AppendLine(x));
 
-            if (unarrivedOrders != UnarrivedOrdersHeader)
+            var unarrivedOrdersForThisPerson = unarrivedOrders.Where(o => o.User == user);
+            if (unarrivedOrdersForThisPerson.Any())
             {
-                sb.AppendLine(unarrivedOrders);
+                string unarrivedOrdersLine = UnarrivedOrdersHeader;
+                foreach (var unarrivedOrder in unarrivedOrdersForThisPerson)
+                {
+                    unarrivedOrdersLine += unarrivedOrder.Merchandise.ShortName + ChineseComma;
+                }
+                unarrivedOrdersLine = RemoveEndComma(unarrivedOrdersLine);
+                sb.AppendLine(unarrivedOrdersLine);
             }
             sb.AppendLine(total);
             sb.AppendLine();

@@ -75,7 +75,7 @@ namespace WpfOrderProcessor
                 greyRow = !greyRow;
                 worksheet.Rows[sheetRowIndex].EntireRow.Borders.Color = XlRgbColor.rgbBlack;
 
-                StringBuilder sb = GetCommonNotificationMessage(dispatchOrder.User, sequenceNumbers, orderDetails, GetTotalLine(total, hasWeightMerchandise));
+                StringBuilder sb = GetCommonNotificationMessage(dispatchOrder.User, unarrivedOrdersForThisWeek, sequenceNumbers, orderDetails, GetTotalLine(total, hasWeightMerchandise));
 
                 sb.AppendLine(GetDispatchDateTime(ref groupCounter, ref dispatchStartTime, dispatchPlan.EndTime));
 
