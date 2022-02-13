@@ -217,8 +217,7 @@ namespace WpfOrderProcessor
         public void ResetValuesForNextOrder()
         {
             SequenceNumber = controller.GetNextManualOrderSequnceNumber();
-            Buyer = "";
-            Receiver = "";
+            MerchandiseName = "";
             Amount = 0;
             Quantity = 0;
             SellerMemo = "";
