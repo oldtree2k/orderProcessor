@@ -43,9 +43,10 @@ namespace WpfOrderProcessor
             return controller.LoadFiles(wechatFileName, unarrivedOrdersFromLastWeekFileName, manualOrdersFromThisWeekFileName);
         }
 
-        public void Process(int kanataEarlyDispatchDayOfWeek, DateTime kanataEarlyDispatchStartTime, DateTime kanataEarlyDispatchEndTime, int kanataLateDispatchDayOfWeek, 
-                    DateTime kanataLateDispatchStartTime, DateTime kanataLateDispatchEndTime, uint kanataPickGap, uint kanataGroupNumber,
-                    int barrhavenDispatchDayOfWeek, DateTime barrhavenDispatchStartTime, DateTime barrhavenDispatchEndTime, uint barrhavenPickGap, uint barrhavenGroupNumber)
+        public void Process(int kanataEarlyDispatchDayOfWeek, DateTime kanataEarlyDispatchStartTime, DateTime kanataEarlyDispatchEndTime, 
+            int kanataLateDispatchDayOfWeek, DateTime kanataLateDispatchStartTime, DateTime kanataLateDispatchEndTime, uint kanataPickGap, uint kanataGroupNumber,
+            int barrhavenDispatchDayOfWeek, DateTime barrhavenDispatchStartTime, DateTime barrhavenDispatchEndTime, uint barrhavenPickGap, uint barrhavenGroupNumber,
+            int kanataDeliveryDayOfWeek, int barrhavenDeliveryDayOfWeek)
         {
             DispatchPlan kanataEarlyDispatchPlan = new DispatchPlan 
                 { Day = (DayOfWeek)kanataEarlyDispatchDayOfWeek, StartTime = kanataEarlyDispatchStartTime, EndTime = kanataEarlyDispatchEndTime, Gap = kanataPickGap, GroupNumber = kanataGroupNumber};
@@ -53,7 +54,7 @@ namespace WpfOrderProcessor
                 { Day = (DayOfWeek)kanataLateDispatchDayOfWeek, StartTime = kanataLateDispatchStartTime, EndTime = kanataLateDispatchEndTime, Gap = kanataPickGap, GroupNumber = kanataGroupNumber};
             DispatchPlan barrhavenDispatchPlan = new DispatchPlan 
                 { Day = (DayOfWeek)barrhavenDispatchDayOfWeek, StartTime = barrhavenDispatchStartTime, EndTime = barrhavenDispatchEndTime, Gap = barrhavenPickGap, GroupNumber = barrhavenGroupNumber};
-            controller.Process(kanataEarlyDispatchPlan, kanataLateDispatchPlan, barrhavenDispatchPlan);
+            controller.Process(kanataEarlyDispatchPlan, kanataLateDispatchPlan, barrhavenDispatchPlan, (DayOfWeek)kanataDeliveryDayOfWeek, (DayOfWeek)barrhavenDeliveryDayOfWeek);
         }
 
         internal void ReloadChangedMerchandiesesForThisWeek()

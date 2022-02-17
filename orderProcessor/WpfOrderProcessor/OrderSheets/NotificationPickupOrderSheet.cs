@@ -87,13 +87,9 @@ namespace WpfOrderProcessor
             return sheetRowIndex;
         }
 
-        private string CombineDayAndTime(DayOfWeek dayofWeek, DateTime dateTime)
+        private string CombineDayAndTime(DayOfWeek dayOfWeek, DateTime dateTime)
         {
-            DateTime today = DateTime.Today;
-            // The (... + 7) % 7 ensures we end up with a value in the range [0, 6]
-            int daysUntilDayOfWeek = ((int)dayofWeek - (int)today.DayOfWeek + 7) % 7;
-            DateTime nextDayOfWeek = today.AddDays(daysUntilDayOfWeek);
-            return nextDayOfWeek.ToString("yyyy-MM-dd dddd ") + dateTime.ToString("hh:mm tt");
+            return GetComingDay(dayOfWeek) + dateTime.ToString(" hh:mm tt");
         }
 
         private string GetDispatchDateTime(ref int counter, ref DateTime dispatchStartTime, DateTime dispatchEndTime)

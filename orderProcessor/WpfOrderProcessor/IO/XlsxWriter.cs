@@ -67,7 +67,8 @@ namespace WpfOrderProcessor
             }
         }
 
-        public bool WriteDispatcher(ProcessResult processResult, DispatchPlan kanataEarlyDispatchPlan, DispatchPlan kanataLateDispatchPlan, DispatchPlan barrhavenDispatchPlan, ImmutableHashSet<string> lateArrivingMerchandisesForThisWeek)
+        public bool WriteDispatcher(ProcessResult processResult, DispatchPlan kanataEarlyDispatchPlan, DispatchPlan kanataLateDispatchPlan, DispatchPlan barrhavenDispatchPlan, 
+            ImmutableHashSet<string> lateArrivingMerchandisesForThisWeek, DayOfWeek kanataDeliveryDayOfWeek, DayOfWeek barrhavenDeliveryDayOfWeek)
         {
             Microsoft.Office.Interop.Excel.Application application = null;
             try
@@ -102,7 +103,7 @@ namespace WpfOrderProcessor
 
                     new DeliveryDispatchOrderSheet(application, workbook, barrhavenDispatchOrders, FileNamesWorksheetNames.WorksheetDeliveryBarrhaven, DeliveryFilterBarrhaven).Create();
                     string barrhavenDeliveryAdditionalFooter = ReadAdditionalFooter(FileNamesWorksheetNames.TxtBarrhavenDeliveryAdditionalFooterFileName);
-                    new NotificationDeliveryOrderSheet(application, workbook, barrhavenDispatchOrders, processResult.UnarrivedOrdersForThisWeek, FileNamesWorksheetNames.WorksheetNotificationDeliveryBarrhaven, barrhavenDeliveryAdditionalFooter, DeliveryFilter).Create();
+                    new NotificationDeliveryOrderSheet(application, workbook, barrhavenDispatchOrders, processResult.UnarrivedOrdersForThisWeek, FileNamesWorksheetNames.WorksheetNotificationDeliveryBarrhaven, barrhavenDeliveryAdditionalFooter, DeliveryFilter, barrhavenDeliveryDayOfWeek).Create();
 
                 }
 
@@ -135,7 +136,7 @@ namespace WpfOrderProcessor
                     new DeliveryDispatchOrderSheet(application, workbook, kanataDispatchOrders, FileNamesWorksheetNames.WorksheetDeliveryKanataSouth, DeliveryFilterKanataSouth).Create();
 
                     string kanataDeliveryAdditionalFooter = ReadAdditionalFooter(FileNamesWorksheetNames.TxtKanataDeliveryAdditionalFooterFileName);
-                    new NotificationDeliveryOrderSheet(application, workbook, kanataDispatchOrders, processResult.UnarrivedOrdersForThisWeek, FileNamesWorksheetNames.WorksheetNotificationDeliveryKanata, kanataDeliveryAdditionalFooter, DeliveryFilter).Create();
+                    new NotificationDeliveryOrderSheet(application, workbook, kanataDispatchOrders, processResult.UnarrivedOrdersForThisWeek, FileNamesWorksheetNames.WorksheetNotificationDeliveryKanata, kanataDeliveryAdditionalFooter, DeliveryFilter, kanataDeliveryDayOfWeek).Create();
                 }
 
                 // write user cancelled orders

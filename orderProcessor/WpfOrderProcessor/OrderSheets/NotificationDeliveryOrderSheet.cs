@@ -11,16 +11,20 @@ namespace WpfOrderProcessor
     public class NotificationDeliveryOrderSheet : NotificationOrderSheet
     {
         private const string DoesNotIncludeDeliveryFee = "（不含送货费）";
-        private readonly string deliveryFilter;
         private const string Telephone = "电话：";
         private const string Address = "地址：";
         private const string Memo = "备注：";
         private const string MemoTitle = "我们的司机会根据您提供的以下信息送货上门：";
+        private const string DevlieryDayHeader = "送货日期：";
+        private readonly string deliveryFilter;
+        private readonly DayOfWeek deliveryDayOfWeek;
 
-        public NotificationDeliveryOrderSheet(Application application, Workbook workbook, IOrderedEnumerable<DispatchOrder> dispatchOrders, List<Order> unarrivedOrdersForThisWeek, string worksheetName, string additionalFooter, string deliveryFilter)
+        public NotificationDeliveryOrderSheet(Application application, Workbook workbook, IOrderedEnumerable<DispatchOrder> dispatchOrders, 
+            List<Order> unarrivedOrdersForThisWeek, string worksheetName, string additionalFooter, string deliveryFilter, DayOfWeek deliveryDayOfWeek)
             : base(application, workbook, dispatchOrders, unarrivedOrdersForThisWeek, worksheetName, additionalFooter)
         {
             this.deliveryFilter = deliveryFilter;
+            this.deliveryDayOfWeek = deliveryDayOfWeek;
         }
 
         protected override int WriteOrders()
@@ -105,6 +109,7 @@ namespace WpfOrderProcessor
 
                 sb.AppendLine();
 
+                sb.AppendLine(DevlieryDayHeader + GetComingDay(deliveryDayOfWeek));
                 sb.AppendLine(additionalFooter);
                 worksheet.Cells[firstRowIndexForThisPerson, OrderNotificationColumnIndex].Value2 = sb.ToString();
                 sheetRowIndex++;

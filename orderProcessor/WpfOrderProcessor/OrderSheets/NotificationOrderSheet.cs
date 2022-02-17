@@ -100,5 +100,14 @@ namespace WpfOrderProcessor
 
             return input;
         }
+
+        protected string GetComingDay(DayOfWeek dayOfWeek)
+        {
+            DateTime today = DateTime.Today;
+            // The (... + 7) % 7 ensures we end up with a value in the range [0, 6]
+            int daysUntilDayOfWeek = ((int)dayOfWeek - (int)today.DayOfWeek + 7) % 7;
+            DateTime nextDayOfWeek = today.AddDays(daysUntilDayOfWeek);
+            return nextDayOfWeek.ToString("yyyy-MM-dd dddd");
+        }
     }
 }
