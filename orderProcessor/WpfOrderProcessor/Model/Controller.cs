@@ -175,12 +175,12 @@ namespace WpfOrderProcessor
             return merchandises;
         }
 
-        public void Process(DispatchPlan kanataEarlyDispatchPlan, DispatchPlan kanataLateDispatchPlan, DispatchPlan barrhavenDispatchPlan, 
+        public void Process(PickupPlan kanataEarlyPickupPlan, PickupPlan kanataLatePickupPlan, PickupPlan barrhavenPickupPlan, 
             DayOfWeek kanataDeliveryDayOfWeek, DayOfWeek barrhavenDeliveryDayOfWeek)
         {
             var orders = MergeOrders(wechatOrdersFromThisWeek, unarrivedOrdersFromLastWeek, manualOrdersFromThisWeek);
             ProcessResult processResult = orderProcessor.Process(orders, unarrivedMerchandisesForThisWeek, priceAdjustedMerchandisesForThisWeek);
-            xlsxWriter.WriteDispatcher(processResult, kanataEarlyDispatchPlan, kanataLateDispatchPlan, barrhavenDispatchPlan, lateArrivingMerchandisesForThisWeek,
+            xlsxWriter.WriteDispatcher(processResult, kanataEarlyPickupPlan, kanataLatePickupPlan, barrhavenPickupPlan, lateArrivingMerchandisesForThisWeek,
                 kanataDeliveryDayOfWeek, barrhavenDeliveryDayOfWeek);
             new UserWriter().WriteUsers(distinctUsers);
             new MerchandiseWriter().WriteMerchandises(distinctMerchandises);

@@ -2,7 +2,7 @@
 
 namespace WpfOrderProcessor
 {
-    public class DispatchPlan
+    public class PickupPlan
     {
         public DayOfWeek Day
         {

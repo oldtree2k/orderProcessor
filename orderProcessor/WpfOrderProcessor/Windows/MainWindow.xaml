@@ -84,7 +84,7 @@
                 <RowDefinition Height="25"/>
             </Grid.RowDefinitions>
             <Label Grid.Row="0" Grid.Column="0" Content="卡屯早自提日" HorizontalAlignment="Stretch" VerticalAlignment="Bottom"/>
-            <ComboBox Name="CbKanataEarlyDispatchDay" Grid.Row="1" Grid.Column="0" VerticalAlignment="Stretch" >
+            <ComboBox Name="CbKanataEarlyPickupDay" Grid.Row="1" Grid.Column="0" VerticalAlignment="Stretch" >
                 <ComboBoxItem Content="周日"/>
                 <ComboBoxItem Content="周一"/>
                 <ComboBoxItem Content="周二"/>
@@ -94,12 +94,12 @@
                 <ComboBoxItem Content="周六" IsSelected="true"/>
             </ComboBox>
             <Label Grid.Row="0" Grid.Column="1" Content="早自提开始" HorizontalAlignment="Stretch" VerticalAlignment="Bottom"/>
-            <xctk:TimePicker Name="TpKanataEarlyDispatchStartTime" Grid.Row="1" Grid.Column="1" Value="11:00am"></xctk:TimePicker>
+            <xctk:TimePicker Name="TpKanataEarlyPickupStartTime" Grid.Row="1" Grid.Column="1" Value="11:00am"></xctk:TimePicker>
             <Label Grid.Row="0" Grid.Column="2" Content="早自提截止" HorizontalAlignment="Stretch" VerticalAlignment="Bottom"/>
-            <xctk:TimePicker Name="TpKanataEarlyDispatchEndTime" Grid.Row="1" Grid.Column="2" Value="2:00pm"></xctk:TimePicker>
+            <xctk:TimePicker Name="TpKanataEarlyPickupEndTime" Grid.Row="1" Grid.Column="2" Value="2:00pm"></xctk:TimePicker>
 
             <Label Grid.Row="0" Grid.Column="3" Content="卡屯晚自提日" HorizontalAlignment="Stretch" VerticalAlignment="Bottom"/>
-            <ComboBox Name="CbKanataLateDispatchDay" Grid.Row="1" Grid.Column="3" VerticalAlignment="Stretch" >
+            <ComboBox Name="CbKanataLatePickupDay" Grid.Row="1" Grid.Column="3" VerticalAlignment="Stretch" >
                 <ComboBoxItem Content="周日" IsSelected="true"/>
                 <ComboBoxItem Content="周一"/>
                 <ComboBoxItem Content="周二"/>
@@ -109,9 +109,9 @@
                 <ComboBoxItem Content="周六"/>
             </ComboBox>
             <Label Grid.Row="0" Grid.Column="4" Content="晚自提开始" HorizontalAlignment="Stretch" VerticalAlignment="Bottom"/>
-            <xctk:TimePicker Name="TpKanataLateDispatchStartTime" Grid.Row="1" Grid.Column="4" Value="11:00am"></xctk:TimePicker>
+            <xctk:TimePicker Name="TpKanataLatePickupStartTime" Grid.Row="1" Grid.Column="4" Value="11:00am"></xctk:TimePicker>
             <Label Grid.Row="0" Grid.Column="5" Content="晚自提截止" HorizontalAlignment="Stretch" VerticalAlignment="Bottom"/>
-            <xctk:TimePicker Name="TpKanataLateDispatchEndTime" Grid.Row="1" Grid.Column="5" Value="2:00pm"></xctk:TimePicker>
+            <xctk:TimePicker Name="TpKanataLatePickupEndTime" Grid.Row="1" Grid.Column="5" Value="2:00pm"></xctk:TimePicker>
             <Label Grid.Row="0" Grid.Column="6" Content="每组人数" HorizontalAlignment="Stretch" VerticalAlignment="Bottom"/>
             <xctk:UIntegerUpDown Name="IudKanataGroupNumber" Grid.Row="1" Grid.Column="6" Value="30"></xctk:UIntegerUpDown>
             <Label Grid.Row="0" Grid.Column="7" Content="间隔分钟" HorizontalAlignment="Stretch" VerticalAlignment="Bottom"/>
@@ -133,7 +133,7 @@
                 <RowDefinition Height="25"/>
             </Grid.RowDefinitions>
             <Label Grid.Row="0" Grid.Column="0" Content="巴屯自提日期" HorizontalAlignment="Stretch" VerticalAlignment="Bottom"/>
-            <ComboBox Name="CbBarrhavenDispatchDay" Grid.Row="1" Grid.Column="0" >
+            <ComboBox Name="CbBarrhavenPickupDay" Grid.Row="1" Grid.Column="0" >
                 <ComboBoxItem Content="周日"/>
                 <ComboBoxItem Content="周一"/>
                 <ComboBoxItem Content="周二"/>
@@ -143,9 +143,9 @@
                 <ComboBoxItem Content="周六" IsSelected="true"/>
             </ComboBox>
             <Label Grid.Row="0" Grid.Column="1" Content="自提开始" HorizontalAlignment="Stretch" VerticalAlignment="Bottom"/>
-            <xctk:TimePicker Name="TpBarrhavenDispatchStartTime" Grid.Row="1" Grid.Column="1" Value="6:30pm"></xctk:TimePicker>
+            <xctk:TimePicker Name="TpBarrhavenPickupStartTime" Grid.Row="1" Grid.Column="1" Value="6:30pm"></xctk:TimePicker>
             <Label Grid.Row="0" Grid.Column="2" Content="自提截止" HorizontalAlignment="Stretch" VerticalAlignment="Bottom"/>
-            <xctk:TimePicker Name="TpBarrhavenDispatchEndTime" Grid.Row="1" Grid.Column="2" Value="8:00pm"></xctk:TimePicker>
+            <xctk:TimePicker Name="TpBarrhavenPickupEndTime" Grid.Row="1" Grid.Column="2" Value="8:00pm"></xctk:TimePicker>
             <Label Grid.Row="0" Grid.Column="3" Content="每组人数" HorizontalAlignment="Stretch" VerticalAlignment="Bottom"/>
             <xctk:UIntegerUpDown Name="IudBarrhavenGroupNumber" Grid.Row="1" Grid.Column="3" Value="30"></xctk:UIntegerUpDown>
             <Label Grid.Row="0" Grid.Column="4" Content="间隔分钟" HorizontalAlignment="Stretch" VerticalAlignment="Bottom"/>

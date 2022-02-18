@@ -9,13 +9,13 @@ namespace WpfOrderProcessor
 {
     public class NotificationPickupOrderSheet : NotificationOrderSheet
     {
-        private readonly DispatchPlan dispatchPlan;
+        private readonly PickupPlan dispatchPlan;
         private const string DispatchStartTimeHeader = "取货开始时间：";
         private const string DispatchEndTimeHeader = "取货截止时间：";
         private readonly string deliveryFilter;
         private const string NotificationFooter = "请自备现金及时前来取货，若不能按时取货请私信群主。取货需要自报订单号，现金可以找零，谢谢惠顾。";
 
-        public NotificationPickupOrderSheet(Application application, Workbook workbook, IOrderedEnumerable<DispatchOrder> dispatchOrders, List<Order> unarrivedOrdersForThisWeek, string worksheetName, DispatchPlan dispatchPlan, string additionalFooter, string deliveryFilter) 
+        public NotificationPickupOrderSheet(Application application, Workbook workbook, IOrderedEnumerable<DispatchOrder> dispatchOrders, List<Order> unarrivedOrdersForThisWeek, string worksheetName, PickupPlan dispatchPlan, string additionalFooter, string deliveryFilter) 
             : base(application, workbook, dispatchOrders, unarrivedOrdersForThisWeek, worksheetName, additionalFooter)
         {
             this.dispatchPlan = dispatchPlan;

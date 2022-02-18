@@ -67,7 +67,7 @@ namespace WpfOrderProcessor
             }
         }
 
-        public bool WriteDispatcher(ProcessResult processResult, DispatchPlan kanataEarlyDispatchPlan, DispatchPlan kanataLateDispatchPlan, DispatchPlan barrhavenDispatchPlan, 
+        public bool WriteDispatcher(ProcessResult processResult, PickupPlan kanataEarlyPickupPlan, PickupPlan kanataLatePickupPlan, PickupPlan barrhavenPickupPlan, 
             ImmutableHashSet<string> lateArrivingMerchandisesForThisWeek, DayOfWeek kanataDeliveryDayOfWeek, DayOfWeek barrhavenDeliveryDayOfWeek)
         {
             Microsoft.Office.Interop.Excel.Application application = null;
@@ -99,7 +99,7 @@ namespace WpfOrderProcessor
 
                     string barrhavenAdditionalFooter = ReadAdditionalFooter(FileNamesWorksheetNames.TxtBarrhavenAdditonalFooterFileName);
                     //new StickerDispatchOrderSheet(application, workbook, barrhavenDispatchOrders, FileNamesWorksheetNames.WorksheetStickerDispatchBarrhaven, DeliveryFilter).Create();
-                    new NotificationPickupOrderSheet(application, workbook, barrhavenDispatchOrders, processResult.UnarrivedOrdersForThisWeek, FileNamesWorksheetNames.WorksheetNotificationPickupBarrhaven, barrhavenDispatchPlan, barrhavenAdditionalFooter, DeliveryFilter).Create();
+                    new NotificationPickupOrderSheet(application, workbook, barrhavenDispatchOrders, processResult.UnarrivedOrdersForThisWeek, FileNamesWorksheetNames.WorksheetNotificationPickupBarrhaven, barrhavenPickupPlan, barrhavenAdditionalFooter, DeliveryFilter).Create();
 
                     new DeliveryDispatchOrderSheet(application, workbook, barrhavenDispatchOrders, FileNamesWorksheetNames.WorksheetDeliveryBarrhaven, DeliveryFilterBarrhaven).Create();
                     string barrhavenDeliveryAdditionalFooter = ReadAdditionalFooter(FileNamesWorksheetNames.TxtBarrhavenDeliveryAdditionalFooterFileName);
@@ -124,12 +124,12 @@ namespace WpfOrderProcessor
                     if (kanataEarlyDispatchOrders.Count() > 0)
                     {
                         string kanataEarlyAdditionalFooter = ReadAdditionalFooter(FileNamesWorksheetNames.TxtKanataEarlyAdditionalFooterFileName);
-                        new NotificationPickupOrderSheet(application, workbook, kanataEarlyDispatchOrders, processResult.UnarrivedOrdersForThisWeek, FileNamesWorksheetNames.WorksheetNotificationPickupKanataEarly, kanataEarlyDispatchPlan, kanataEarlyAdditionalFooter, DeliveryFilter).Create();
+                        new NotificationPickupOrderSheet(application, workbook, kanataEarlyDispatchOrders, processResult.UnarrivedOrdersForThisWeek, FileNamesWorksheetNames.WorksheetNotificationPickupKanataEarly, kanataEarlyPickupPlan, kanataEarlyAdditionalFooter, DeliveryFilter).Create();
                     }
                     if (kanataLateDispatchOrders.Count() > 0)
                     {
                         string kanataLateAdditionalFooter = ReadAdditionalFooter(FileNamesWorksheetNames.TxtKanataLateAdditionalFooterFileName);
-                        new NotificationPickupOrderSheet(application, workbook, kanataLateDispatchOrders, processResult.UnarrivedOrdersForThisWeek, FileNamesWorksheetNames.WorksheetNotificationPickupKanataLate, kanataLateDispatchPlan, kanataLateAdditionalFooter, DeliveryFilter).Create();
+                        new NotificationPickupOrderSheet(application, workbook, kanataLateDispatchOrders, processResult.UnarrivedOrdersForThisWeek, FileNamesWorksheetNames.WorksheetNotificationPickupKanataLate, kanataLatePickupPlan, kanataLateAdditionalFooter, DeliveryFilter).Create();
                     }
 
                     new DeliveryDispatchOrderSheet(application, workbook, kanataDispatchOrders, FileNamesWorksheetNames.WorksheetDeliveryKanataNorth, DeliveryFilterKanataNorth).Create();

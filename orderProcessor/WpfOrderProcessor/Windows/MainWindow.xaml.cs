@@ -12,9 +12,9 @@ namespace WpfOrderProcessor
     public partial class MainWindow : Window
     {
         private readonly MainViewModel mainViewModel;
-        private readonly DateTime defaultDispatchPlanTime = new DateTime(1, 1, 1, 23, 0, 0);
-        private const uint DefaultDispatchPlanGap = 30;
-        private const uint DefaultDispatchPlanGroupNumber = 30;
+        private readonly DateTime defaultPickupPlanTime = new DateTime(1, 1, 1, 23, 0, 0);
+        private const uint DefaultPickupPlanGap = 30;
+        private const uint DefaultPickupPlanGroupNumber = 30;
 
         public MainWindow()
         {
@@ -143,19 +143,19 @@ namespace WpfOrderProcessor
             RootGrid.IsEnabled = false;
             Mouse.OverrideCursor = Cursors.Wait; // set the cursor to loading spinner
 
-            int kanataEarlyDispatchDayOfWeek = CbKanataEarlyDispatchDay.SelectedIndex;
-            int kanataLateDispatchDayOfWeek = CbKanataLateDispatchDay.SelectedIndex;
-            DateTime kanataEarlyDispatchStartTime = TpKanataEarlyDispatchStartTime.Value.GetValueOrDefault(defaultDispatchPlanTime);
-            DateTime kanataEarlyDispatchEndTime = TpKanataEarlyDispatchEndTime.Value.GetValueOrDefault(defaultDispatchPlanTime);
-            DateTime kanataLateDispatchStartTime = TpKanataLateDispatchStartTime.Value.GetValueOrDefault(defaultDispatchPlanTime);
-            DateTime kanataLateDispatchEndTime = TpKanataLateDispatchEndTime.Value.GetValueOrDefault(defaultDispatchPlanTime);
-            uint kanataPickGap = IudKanataPickGap.Value.GetValueOrDefault(DefaultDispatchPlanGap);
-            uint kanataGroupNumber = IudKanataGroupNumber.Value.GetValueOrDefault(DefaultDispatchPlanGroupNumber);
-            int barrhavenDispatchDayOfWeek = CbBarrhavenDispatchDay.SelectedIndex;
-            DateTime barrhavenDispatchStartTime = TpBarrhavenDispatchStartTime.Value.GetValueOrDefault(defaultDispatchPlanTime);
-            DateTime barrhavenDispatchEndTime = TpBarrhavenDispatchEndTime.Value.GetValueOrDefault(defaultDispatchPlanTime);
-            uint barrhavenPickGap = IudBarrhavenPickGap.Value.GetValueOrDefault(DefaultDispatchPlanGroupNumber);
-            uint barrhavenGroupNumber = IudBarrhavenGroupNumber.Value.GetValueOrDefault(DefaultDispatchPlanGroupNumber);
+            int kanataEarlyPickupDayOfWeek = CbKanataEarlyPickupDay.SelectedIndex;
+            int kanataLatePickupDayOfWeek = CbKanataLatePickupDay.SelectedIndex;
+            DateTime kanataEarlyPickupStartTime = TpKanataEarlyPickupStartTime.Value.GetValueOrDefault(defaultPickupPlanTime);
+            DateTime kanataEarlyPickupEndTime = TpKanataEarlyPickupEndTime.Value.GetValueOrDefault(defaultPickupPlanTime);
+            DateTime kanataLatePickupStartTime = TpKanataLatePickupStartTime.Value.GetValueOrDefault(defaultPickupPlanTime);
+            DateTime kanataLatePickupEndTime = TpKanataLatePickupEndTime.Value.GetValueOrDefault(defaultPickupPlanTime);
+            uint kanataPickGap = IudKanataPickGap.Value.GetValueOrDefault(DefaultPickupPlanGap);
+            uint kanataGroupNumber = IudKanataGroupNumber.Value.GetValueOrDefault(DefaultPickupPlanGroupNumber);
+            int barrhavenPickupDayOfWeek = CbBarrhavenPickupDay.SelectedIndex;
+            DateTime barrhavenPickupStartTime = TpBarrhavenPickupStartTime.Value.GetValueOrDefault(defaultPickupPlanTime);
+            DateTime barrhavenPickupEndTime = TpBarrhavenPickupEndTime.Value.GetValueOrDefault(defaultPickupPlanTime);
+            uint barrhavenPickGap = IudBarrhavenPickGap.Value.GetValueOrDefault(DefaultPickupPlanGroupNumber);
+            uint barrhavenGroupNumber = IudBarrhavenGroupNumber.Value.GetValueOrDefault(DefaultPickupPlanGroupNumber);
             int kanataDeliveryDayOfWeek = CbKanataDeliveryhDay.SelectedIndex;
             int barrhavenDeliveryDayOfWeek = CbBarrhavenDeliveryDay.SelectedIndex;
 
@@ -163,9 +163,9 @@ namespace WpfOrderProcessor
             {
                 DateTime start = DateTime.Now;
                 
-                mainViewModel.Process(kanataEarlyDispatchDayOfWeek, kanataEarlyDispatchStartTime, kanataEarlyDispatchEndTime, 
-                    kanataLateDispatchDayOfWeek, kanataLateDispatchStartTime, kanataLateDispatchEndTime, kanataPickGap, kanataGroupNumber,
-                    barrhavenDispatchDayOfWeek, barrhavenDispatchStartTime, barrhavenDispatchEndTime, barrhavenPickGap, barrhavenGroupNumber, 
+                mainViewModel.Process(kanataEarlyPickupDayOfWeek, kanataEarlyPickupStartTime, kanataEarlyPickupEndTime, 
+                    kanataLatePickupDayOfWeek, kanataLatePickupStartTime, kanataLatePickupEndTime, kanataPickGap, kanataGroupNumber,
+                    barrhavenPickupDayOfWeek, barrhavenPickupStartTime, barrhavenPickupEndTime, barrhavenPickGap, barrhavenGroupNumber, 
                     kanataDeliveryDayOfWeek, barrhavenDeliveryDayOfWeek);
                 long processTime = (long)((DateTime.Now - start).TotalSeconds);
                 MessageBox.Show(processTime.ToString());
