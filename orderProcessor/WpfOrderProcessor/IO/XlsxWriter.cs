@@ -101,7 +101,7 @@ namespace WpfOrderProcessor
                     //new StickerDispatchOrderSheet(application, workbook, barrhavenDispatchOrders, FileNamesWorksheetNames.WorksheetStickerDispatchBarrhaven, DeliveryFilter).Create();
                     new NotificationPickupOrderSheet(application, workbook, barrhavenDispatchOrders, processResult.UnarrivedOrdersForThisWeek, FileNamesWorksheetNames.WorksheetNotificationPickupBarrhaven, barrhavenPickupPlan, barrhavenAdditionalFooter, DeliveryFilter).Create();
 
-                    new DeliveryDispatchOrderSheet(application, workbook, barrhavenDispatchOrders, FileNamesWorksheetNames.WorksheetDeliveryBarrhaven, DeliveryFilterBarrhaven).Create();
+                    new DeliveryDispatchOrderSheet(application, workbook, barrhavenDispatchOrders, FileNamesWorksheetNames.WorksheetDeliveryBarrhaven, DeliveryFilter).Create();
                     string barrhavenDeliveryAdditionalFooter = ReadAdditionalFooter(FileNamesWorksheetNames.TxtBarrhavenDeliveryAdditionalFooterFileName);
                     new NotificationDeliveryOrderSheet(application, workbook, barrhavenDispatchOrders, processResult.UnarrivedOrdersForThisWeek, FileNamesWorksheetNames.WorksheetNotificationDeliveryBarrhaven, barrhavenDeliveryAdditionalFooter, DeliveryFilter, barrhavenDeliveryDayOfWeek).Create();
 
