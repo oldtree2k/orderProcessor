@@ -40,7 +40,7 @@
                 <RowDefinition Height="Auto"/>
             </Grid.RowDefinitions>
             <Label Grid.Row="0" Content="接龙程序导出文件名：" HorizontalAlignment="Stretch" VerticalAlignment="Bottom"/>
-            <TextBox Name="TbWechatFileName" Text="d:\order\220127.xlsx" Grid.Row="1" HorizontalAlignment="Stretch" VerticalAlignment="Stretch"/>
+            <TextBox Name="TbWechatFileName" Text="c:\order\220127.xlsx" Grid.Row="1" HorizontalAlignment="Stretch" VerticalAlignment="Stretch"/>
             <Button Name="BtnWechatFileName" Click="BtnWechatFileName_Click" Content="..." Grid.Row="1" Grid.Column="1" HorizontalAlignment="Stretch" VerticalAlignment="Stretch"/>
 
             <CheckBox Name="CbUnarrivedOrdersFromLastWeekFileName" Unchecked="CbUnarrivedOrdersFromLastWeekFileName_Unchecked" Grid.Row="2" Content="上周未到商品订单文件名：" HorizontalAlignment="Stretch" VerticalAlignment="Bottom" Checked="CbUnarrivedOrdersFromLastWeekFileName_Checked"/>

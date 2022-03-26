@@ -8,7 +8,7 @@ namespace WpfOrderProcessor
 {
     public sealed class FileNamesWorksheetNames
     {
-        public const string CommonFolderName = @"D:\order\";
+        public const string CommonFolderName = @"C:\order\";
         public const string ManualOrdersFileName = "手工订单";
         public const string ManualOrdersFileNamePrefix = CommonFolderName + ManualOrdersFileName;
         public const string UnarrivedFileName = "未到商品订单";
