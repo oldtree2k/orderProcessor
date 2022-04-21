@@ -39,6 +39,7 @@ namespace WpfOrderProcessor
         protected override void WriteColumnNameRowExtra(int sheetRowIndex)
         {
             int columnIndex = FirstMerchandiseColumnIndex;
+            worksheet.Rows[sheetRowIndex].EntireRow.RowHeight = 300;
             GetRangeInARow(columnIndex, columnIndex + distinctSortedMerchandises.Count, sheetRowIndex).Orientation = XlOrientation.xlVertical;
             GetRangeInARow(columnIndex, columnIndex + distinctSortedMerchandises.Count, sheetRowIndex).VerticalAlignment = XlVAlign.xlVAlignTop;
 
