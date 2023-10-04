@@ -12,6 +12,7 @@ namespace WpfOrderProcessor
         private List<Order> manualOrders;
         private List<User> users;
         private List<Merchandise> merchandises;
+        private List<Merchandise> frequentMerchandises;
         private string buyer;
         private string receiver;
         private string merchandiseName;
@@ -25,6 +26,7 @@ namespace WpfOrderProcessor
             ManualOrders = controller.GetManualOrders();
             Users = controller.GetDistinctUsers();
             merchandises = controller.GetAllMerchandises();
+            frequentMerchandises = new List<Merchandise>();
             sequenceNumber = controller.GetNextManualOrderSequnceNumber();
         }
 
@@ -65,6 +67,17 @@ namespace WpfOrderProcessor
                 OnPropertyChanged();
             }
         }
+
+        public List<Merchandise> FrequentMerchandises
+        {
+            get { return frequentMerchandises; }
+            set
+            {
+                frequentMerchandises = value;
+                OnPropertyChanged();
+            }
+        }
+
 
         public long SequenceNumber
         {
@@ -194,6 +207,15 @@ namespace WpfOrderProcessor
             };
 
             controller.AddManualOrder(order);
+
+            if (!frequentMerchandises.Any(x => x.OriginalName == order.MerchandiseName))
+            {
+                List<Merchandise> newFrequentMerchandises = new List<Merchandise>();
+                frequentMerchandises.ForEach(x => newFrequentMerchandises.Add(x));
+                newFrequentMerchandises.Add(new Merchandise(order.MerchandiseName));
+                FrequentMerchandises = newFrequentMerchandises;
+            }
+
             return true;
         }
 

@@ -42,6 +42,7 @@ namespace WpfOrderProcessor
 
         private void DgdUser_MouseDoubleClick(object sender, MouseButtonEventArgs e)
         {
+            if (DgdUser.SelectedItem == null) return;
             var user = (User)DgdUser.SelectedItem;
             manualOrderViewModel.Buyer = user.Buyer;
             manualOrderViewModel.Receiver = user.Receiver;
@@ -49,7 +50,15 @@ namespace WpfOrderProcessor
 
         private void DgdMerchandise_MouseDoubleClick(object sender, MouseButtonEventArgs e)
         {
+            if (DgdMerchandise.SelectedItem == null) return;
             var merchandise = (Merchandise)DgdMerchandise.SelectedItem;
+            manualOrderViewModel.MerchandiseName = merchandise.OriginalName;
+        }
+
+        private void DgdFrequentMerchandise_MouseDoubleClick(object sender, MouseButtonEventArgs e)
+        {
+            if (DgdFrequentMerchandise.SelectedItem == null) return;
+            var merchandise = (Merchandise)DgdFrequentMerchandise.SelectedItem;
             manualOrderViewModel.MerchandiseName = merchandise.OriginalName;
         }
 

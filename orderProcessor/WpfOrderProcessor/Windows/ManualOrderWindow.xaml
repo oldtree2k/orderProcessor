@@ -42,9 +42,9 @@
             <ColumnDefinition Width="*"/>
         </Grid.ColumnDefinitions>
         <Grid.RowDefinitions>
-            <RowDefinition Height="5*"/>
+            <RowDefinition Height="4*"/>
             <RowDefinition Height="5"/>
-            <RowDefinition Height="5*"/>
+            <RowDefinition Height="6*"/>
             <RowDefinition Height="5"/>
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>
@@ -64,28 +64,54 @@
         <Separator Grid.Row="1" HorizontalAlignment="Stretch" VerticalAlignment="Stretch"/>
         <Grid Grid.Row="2" Margin="10,5,10,5">
             <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="4*"/>
-                <ColumnDefinition Width="6*"/>
+                <ColumnDefinition Width="5*"/>
+                <ColumnDefinition Width="5*"/>
             </Grid.ColumnDefinitions>
             <Grid.RowDefinitions>
                 <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="5"/>
                 <RowDefinition Height="Auto"/>
                 <RowDefinition Height="*"/>
             </Grid.RowDefinitions>
-            <Label Grid.Row="0" Grid.Column="0" Content="查询用户：" HorizontalAlignment="Left" VerticalAlignment="Top"/>
-            <TextBox Name="TbSearchUser" Grid.Row="1" Grid.Column="0" HorizontalAlignment="Stretch" TextChanged="TbSearchUser_TextChanged" />
-            <DataGrid Name="DgdUser" ItemsSource="{Binding Users}" MouseDoubleClick="DgdUser_MouseDoubleClick" Grid.Row="2" Grid.Column="0" IsReadOnly="True" AutoGenerateColumns="False" SelectionMode="Single">
+            <Grid Grid.Column="0" Grid.Row="0">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="auto"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+                <Label Grid.Column="0" Grid.Row="0" Content="查询用户：" HorizontalAlignment="Left" VerticalAlignment="Top"/>
+                <TextBox Name="TbSearchUser" Grid.Column="1" Grid.Row="0" HorizontalAlignment="Stretch" VerticalAlignment="Center" TextChanged="TbSearchUser_TextChanged" />
+            </Grid>
+            <DataGrid Name="DgdUser" ItemsSource="{Binding Users}" MouseDoubleClick="DgdUser_MouseDoubleClick" Grid.Row="1" Grid.Column="0" IsReadOnly="True" AutoGenerateColumns="False" SelectionMode="Single">
                 <DataGrid.Columns>
                     <DataGridTextColumn Header="购买人" Binding="{Binding Path=Buyer}" Width="Auto"/>
                     <DataGridTextColumn Header="收货人" Binding="{Binding Path=Receiver}" Width="*"/>
                 </DataGrid.Columns>
             </DataGrid>
-            
-            <Label Grid.Row="0" Grid.Column="1" Content="查询商品：" HorizontalAlignment="Left" VerticalAlignment="Top"/>
-            <TextBox Name="TbSearchMerchandise" TextChanged="TbSearchMerchandise_TextChanged"  Grid.Row="1" Grid.Column="1" HorizontalAlignment="Stretch"/>
-            <DataGrid Name="DgdMerchandise" ItemsSource="{Binding Merchandises}" MouseDoubleClick="DgdMerchandise_MouseDoubleClick" Grid.Row="2" Grid.Column="1" IsReadOnly="True" AutoGenerateColumns="False" SelectionMode="Single">
+            <Separator Grid.Row="2" Grid.Column="0" HorizontalAlignment="Stretch" VerticalAlignment="Stretch"/>
+            <Grid Grid.Column="0" Grid.Row="3">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="auto"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+                <Label Grid.Row="0" Grid.Column="0" Content="查询商品：" HorizontalAlignment="Left" VerticalAlignment="Top"/>
+                <TextBox Name="TbSearchMerchandise" TextChanged="TbSearchMerchandise_TextChanged"  Grid.Row="0" Grid.Column="1" HorizontalAlignment="Stretch" VerticalAlignment="Center"/>
+            </Grid>
+            <DataGrid Name="DgdMerchandise" ItemsSource="{Binding Merchandises}" MouseDoubleClick="DgdMerchandise_MouseDoubleClick" Grid.Row="4" Grid.Column="0" IsReadOnly="True" HeadersVisibility="None" AutoGenerateColumns="False" SelectionMode="Single">
                 <DataGrid.Columns>
                     <DataGridTextColumn Header="商品名称" Binding="{Binding Path=OriginalName}" Width="*"/>
+                </DataGrid.Columns>
+            </DataGrid>
+
+            <DataGrid Name="DgdFrequentMerchandise" ItemsSource="{Binding FrequentMerchandises}" MouseDoubleClick="DgdFrequentMerchandise_MouseDoubleClick" Grid.RowSpan="5" Grid.Row="0" Grid.Column="1" IsReadOnly="True" AutoGenerateColumns="False" SelectionMode="Single">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="常用商品名称" Binding="{Binding Path=OriginalName}" Width="*"/>
                 </DataGrid.Columns>
             </DataGrid>
         </Grid>
