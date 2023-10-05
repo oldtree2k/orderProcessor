@@ -75,14 +75,10 @@ namespace WpfOrderProcessor
         [ExcelColumn("自提点")]
         public string PickupPlace { get; set; }
 
-        [ExcelColumn("收货人")]
-        public string Receiver 
+        public string Receiver
         {
-            get { return this.receiver; }
-            set 
-            {
-                if (value != null)
-                    this.receiver = LowerAndTrim(value); } 
+            get { return this.Buyer; }
+            set { }
         }
 
         public User User
