@@ -53,6 +53,7 @@ namespace WpfOrderProcessor
             if (DgdMerchandise.SelectedItem == null) return;
             var merchandise = (Merchandise)DgdMerchandise.SelectedItem;
             manualOrderViewModel.MerchandiseName = merchandise.OriginalName;
+            TbQuantity.Focus();
         }
 
         private void DgdFrequentMerchandise_MouseDoubleClick(object sender, MouseButtonEventArgs e)
@@ -60,6 +61,7 @@ namespace WpfOrderProcessor
             if (DgdFrequentMerchandise.SelectedItem == null) return;
             var merchandise = (Merchandise)DgdFrequentMerchandise.SelectedItem;
             manualOrderViewModel.MerchandiseName = merchandise.OriginalName;
+            TbQuantity.Focus();
         }
 
         private void BtnAddOrder_Click(object sender, RoutedEventArgs e)
@@ -115,6 +117,16 @@ namespace WpfOrderProcessor
                 System.Threading.CancellationToken.None,
                 TaskContinuationOptions.None,
                 TaskScheduler.FromCurrentSynchronizationContext());
+        }
+
+        private void TbAmount_GotFocus(object sender, RoutedEventArgs e)
+        {
+            TbAmount.SelectAll();
+        }
+
+        private void TbQuantity_GotFocus(object sender, RoutedEventArgs e)
+        {
+            TbQuantity.SelectAll();
         }
     }
 }

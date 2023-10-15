@@ -5,7 +5,7 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:WpfOrderProcessor"
         mc:Ignorable="d"
-        Title="手工订单" Height="600" Width="800" MinHeight="500" MinWidth="600">
+        Title="手工订单" Height="1080" Width="1920" MinHeight="600" MinWidth="800">
     <Window.Resources>
         <ControlTemplate x:Key="ValidationTemplate">
             <DockPanel>
@@ -82,10 +82,10 @@
                 <Grid.RowDefinitions>
                     <RowDefinition Height="Auto"/>
                 </Grid.RowDefinitions>
-                <Label Grid.Column="0" Grid.Row="0" Content="查询用户：" HorizontalAlignment="Left" VerticalAlignment="Top"/>
-                <TextBox Name="TbSearchUser" Grid.Column="1" Grid.Row="0" HorizontalAlignment="Stretch" VerticalAlignment="Center" TextChanged="TbSearchUser_TextChanged" />
+                <Label Grid.Column="0" Grid.Row="0" Content="查询用户：" HorizontalAlignment="Left" VerticalAlignment="Top" FontSize="14"/>
+                <TextBox Name="TbSearchUser" Grid.Column="1" Grid.Row="0" HorizontalAlignment="Stretch" VerticalAlignment="Center" TextChanged="TbSearchUser_TextChanged" FontSize="14" />
             </Grid>
-            <DataGrid Name="DgdUser" ItemsSource="{Binding Users}" MouseDoubleClick="DgdUser_MouseDoubleClick" Grid.Row="1" Grid.Column="0" IsReadOnly="True" AutoGenerateColumns="False" SelectionMode="Single">
+            <DataGrid Name="DgdUser" ItemsSource="{Binding Users}" MouseDoubleClick="DgdUser_MouseDoubleClick" Grid.Row="1" Grid.Column="0" IsReadOnly="True" AutoGenerateColumns="False" SelectionMode="Single" FontSize="14">
                 <DataGrid.Columns>
                     <DataGridTextColumn Header="购买人" Binding="{Binding Path=Buyer}" Width="Auto"/>
                     <DataGridTextColumn Header="收货人" Binding="{Binding Path=Receiver}" Width="*"/>
@@ -100,10 +100,10 @@
                 <Grid.RowDefinitions>
                     <RowDefinition Height="Auto"/>
                 </Grid.RowDefinitions>
-                <Label Grid.Row="0" Grid.Column="0" Content="查询商品：" HorizontalAlignment="Left" VerticalAlignment="Top"/>
-                <TextBox Name="TbSearchMerchandise" TextChanged="TbSearchMerchandise_TextChanged"  Grid.Row="0" Grid.Column="1" HorizontalAlignment="Stretch" VerticalAlignment="Center"/>
+                <Label Grid.Row="0" Grid.Column="0" Content="查询商品：" HorizontalAlignment="Left" VerticalAlignment="Top" FontSize="14"/>
+                <TextBox Name="TbSearchMerchandise" TextChanged="TbSearchMerchandise_TextChanged"  Grid.Row="0" Grid.Column="1" HorizontalAlignment="Stretch" VerticalAlignment="Center" FontSize="14"/>
             </Grid>
-            <DataGrid Name="DgdMerchandise" ItemsSource="{Binding Merchandises}" MouseDoubleClick="DgdMerchandise_MouseDoubleClick" Grid.Row="4" Grid.Column="0" IsReadOnly="True" HeadersVisibility="None" AutoGenerateColumns="False" SelectionMode="Single">
+            <DataGrid Name="DgdMerchandise" ItemsSource="{Binding Merchandises}" MouseDoubleClick="DgdMerchandise_MouseDoubleClick" Grid.Row="4" Grid.Column="0" IsReadOnly="True" HeadersVisibility="None" AutoGenerateColumns="False" SelectionMode="Single" FontSize="14">
                 <DataGrid.Columns>
                     <DataGridTextColumn Header="商品名称" Binding="{Binding Path=OriginalName}" Width="*"/>
                 </DataGrid.Columns>
@@ -173,7 +173,7 @@
             </TextBox>
 
             <Label Grid.Row="2" Grid.Column="0" Content="数量："/>
-            <TextBox Name="TbQuantity" Grid.Row="3" Grid.Column="0">
+            <TextBox Name="TbQuantity" Grid.Row="3" Grid.Column="0" GotFocus="TbQuantity_GotFocus">
                 <TextBox.Text>
                     <Binding Path="Quantity" UpdateSourceTrigger="PropertyChanged" NotifyOnValidationError="True">
                         <Binding.ValidationRules>
@@ -183,7 +183,7 @@
                 </TextBox.Text>
             </TextBox>
             <Label Grid.Row="2" Grid.Column="1" Content="金额："/>
-            <TextBox Name="TbAmount" Grid.Row="3" Grid.Column="1">
+            <TextBox Name="TbAmount" Grid.Row="3" Grid.Column="1" GotFocus="TbAmount_GotFocus">
                 <TextBox.Text>
                     <Binding Path="Amount" UpdateSourceTrigger="PropertyChanged" >
                         <Binding.ValidationRules>
@@ -198,15 +198,15 @@
         </Grid>
         <Grid Grid.Row="5" Margin="10,0,10,10">
             <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="1*"/>
+                <ColumnDefinition Width="1*"/>
+                <ColumnDefinition Width="1*"/>
                 <ColumnDefinition Width="4*"/>
-                <ColumnDefinition Width="1*"/>
-                <ColumnDefinition Width="1*"/>
-                <ColumnDefinition Width="1*"/>
             </Grid.ColumnDefinitions>
             <Grid.RowDefinitions>
                 <RowDefinition Height="Auto"/>
             </Grid.RowDefinitions>
-            <Button Name="BtnAddOrder" Click="BtnAddOrder_Click" Content="添加" Grid.Column="1" Width="75" HorizontalAlignment="Right">
+            <Button Name="BtnAddOrder" Click="BtnAddOrder_Click" Content="添加" Grid.Column="0" Width="75" HorizontalAlignment="Right">
                 <Button.Style>
                     <Style TargetType="Button">
                         <Setter Property="IsEnabled" Value="False"/>
@@ -227,9 +227,9 @@
                 </Button.Style>
 
             </Button>
-            <Button Name="BtnSave" Click="BtnSave_Click" Content="存盘" Grid.Column="2" Width="75" HorizontalAlignment="Right">
+            <Button Name="BtnSave" Click="BtnSave_Click" Content="存盘" Grid.Column="1" Width="75" HorizontalAlignment="Right">
             </Button>
-            <Button Name="BtnClose" Click="BtnClose_Click" Content="关闭"  Grid.Column="3" Width="75" HorizontalAlignment="Right"/>
+            <Button Name="BtnClose" Click="BtnClose_Click" Content="关闭"  Grid.Column="2" Width="75" HorizontalAlignment="Right"/>
         </Grid>
         
     </Grid>
