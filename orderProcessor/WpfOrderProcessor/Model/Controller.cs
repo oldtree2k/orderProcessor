@@ -45,9 +45,15 @@ namespace WpfOrderProcessor
 
         public bool LoadFiles(string wechatFileName, string unarrivedOrdersFromLastWeekFileName, string manualOrdersFromThisWeekFileName)
         {
-            wechatOrdersFromThisWeek = xlsxReader.LoadWechatOrders(wechatFileName);
-            if (wechatOrdersFromThisWeek == null || wechatOrdersFromThisWeek.Count == 0)
-                return false;
+            List<Order> wechatOrdersFromThisWeek;
+            if (wechatFileName.Trim().Length == 0)
+                wechatOrdersFromThisWeek = new List<Order>();
+            else
+            { 
+                wechatOrdersFromThisWeek = xlsxReader.LoadWechatOrders(wechatFileName);
+                if (wechatOrdersFromThisWeek == null || wechatOrdersFromThisWeek.Count == 0)
+                    return false;
+            }
 
             unarrivedOrdersFromLastWeek = xlsxReader.LoadUnarrivedOrders(unarrivedOrdersFromLastWeekFileName);
             if (unarrivedOrdersFromLastWeek == null) return false;

@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Collections.Immutable;
 using System.Linq;
 using Microsoft.Office.Interop.Excel;
 
@@ -25,11 +26,13 @@ namespace WpfOrderProcessor
         protected const int FirstDataRowIndex = 3;
         protected readonly IOrderedEnumerable<DispatchOrder> dispatchOrders;
         protected readonly string deliveryFilter;
+        protected readonly ImmutableHashSet<string> lateArrivingMerchandisesForThisWeek;
 
-        public DispatchOrderSheet(Application application, Workbook workbook, IOrderedEnumerable<DispatchOrder> dispatchOrders, string worksheetName, string deliveryFilter) : base(application, workbook, worksheetName)
+        public DispatchOrderSheet(Application application, Workbook workbook, IOrderedEnumerable<DispatchOrder> dispatchOrders, string worksheetName, string deliveryFilter, ImmutableHashSet<string> lateArrivingMerchandisesForThisWeek) : base(application, workbook, worksheetName)
         {
             this.dispatchOrders = dispatchOrders;
             this.deliveryFilter = deliveryFilter;
+            this.lateArrivingMerchandisesForThisWeek = lateArrivingMerchandisesForThisWeek;
         }
 
         protected override void WriteSheetNameRowExtra(int sheetRowIndex)
@@ -143,6 +146,11 @@ namespace WpfOrderProcessor
                         {
                             worksheet.Rows[sheetRowIndex].EntireRow.Interior.Pattern = XlPattern.xlPatternGray8;
                             //worksheet.Rows[sheetRowIndex].EntireRow.Interior.Color = XlRgbColor.rgbLightGray;
+                        }
+
+                        if (this.lateArrivingMerchandisesForThisWeek.Contains(order.MerchandiseName))
+                        {
+                            worksheet.Rows[sheetRowIndex].EntireRow.Interior.Pattern = XlPattern.xlPatternLightHorizontal;
                         }
 
                         sheetRowIndex++;

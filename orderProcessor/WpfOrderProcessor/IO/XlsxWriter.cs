@@ -92,7 +92,7 @@ namespace WpfOrderProcessor
                     new MerchandiseOrderSheet(application, workbook, processResult.OngoingMerchandises, processResult.BarrhavenGroupedOrders, FileNamesWorksheetNames.WorksheetBarrhavenMerchandisesSum).Create();
 
                 // write barrhaven dispatch
-                GenerateDispatchOrders(application, workbook, processResult.BarrhavenGroupedOrders, FileNamesWorksheetNames.WorksheetDispatchBarrhaven);
+                GenerateDispatchOrders(application, workbook, processResult.BarrhavenGroupedOrders, FileNamesWorksheetNames.WorksheetDispatchBarrhaven, lateArrivingMerchandisesForThisWeek);
                 if (processResult.BarrhavenGroupedOrders.Count > 0)
                 {
                     var barrhavenDispatchOrders = GetDispatchOrders(processResult.BarrhavenGroupedOrders);
@@ -101,14 +101,14 @@ namespace WpfOrderProcessor
                     //new StickerDispatchOrderSheet(application, workbook, barrhavenDispatchOrders, FileNamesWorksheetNames.WorksheetStickerDispatchBarrhaven, DeliveryFilter).Create();
                     new NotificationPickupOrderSheet(application, workbook, barrhavenDispatchOrders, processResult.UnarrivedOrdersForThisWeek, FileNamesWorksheetNames.WorksheetNotificationPickupBarrhaven, barrhavenPickupPlan, barrhavenAdditionalFooter, DeliveryFilter).Create();
 
-                    new DeliveryDispatchOrderSheet(application, workbook, barrhavenDispatchOrders, FileNamesWorksheetNames.WorksheetDeliveryBarrhaven, DeliveryFilter).Create();
+                    new DeliveryDispatchOrderSheet(application, workbook, barrhavenDispatchOrders, FileNamesWorksheetNames.WorksheetDeliveryBarrhaven, DeliveryFilter, lateArrivingMerchandisesForThisWeek).Create();
                     string barrhavenDeliveryAdditionalFooter = ReadAdditionalFooter(FileNamesWorksheetNames.TxtBarrhavenDeliveryAdditionalFooterFileName);
                     new NotificationDeliveryOrderSheet(application, workbook, barrhavenDispatchOrders, processResult.UnarrivedOrdersForThisWeek, FileNamesWorksheetNames.WorksheetNotificationDeliveryBarrhaven, barrhavenDeliveryAdditionalFooter, DeliveryFilter, barrhavenDeliveryDayOfWeek).Create();
 
                 }
 
                 // write kanata dispatch
-                GenerateDispatchOrders(application, workbook, processResult.KanataGroupedOrders, FileNamesWorksheetNames.WorksheetDispatchKanata);
+                GenerateDispatchOrders(application, workbook, processResult.KanataGroupedOrders, FileNamesWorksheetNames.WorksheetDispatchKanata, lateArrivingMerchandisesForThisWeek);
                 if (processResult.KanataGroupedOrders.Count > 0)
                 {
                     var kanataDispatchOrders = GetDispatchOrders(processResult.KanataGroupedOrders);
@@ -132,21 +132,21 @@ namespace WpfOrderProcessor
                         new NotificationPickupOrderSheet(application, workbook, kanataLateDispatchOrders, processResult.UnarrivedOrdersForThisWeek, FileNamesWorksheetNames.WorksheetNotificationPickupKanataLate, kanataLatePickupPlan, kanataLateAdditionalFooter, DeliveryFilter).Create();
                     }
 
-                    new DeliveryDispatchOrderSheet(application, workbook, kanataDispatchOrders, FileNamesWorksheetNames.WorksheetDeliveryKanataNorth, DeliveryFilterKanataNorth).Create();
-                    new DeliveryDispatchOrderSheet(application, workbook, kanataDispatchOrders, FileNamesWorksheetNames.WorksheetDeliveryKanataSouth, DeliveryFilterKanataSouth).Create();
+                    new DeliveryDispatchOrderSheet(application, workbook, kanataDispatchOrders, FileNamesWorksheetNames.WorksheetDeliveryKanataNorth, DeliveryFilterKanataNorth, lateArrivingMerchandisesForThisWeek).Create();
+                    new DeliveryDispatchOrderSheet(application, workbook, kanataDispatchOrders, FileNamesWorksheetNames.WorksheetDeliveryKanataSouth, DeliveryFilterKanataSouth, lateArrivingMerchandisesForThisWeek).Create();
 
                     string kanataDeliveryAdditionalFooter = ReadAdditionalFooter(FileNamesWorksheetNames.TxtKanataDeliveryAdditionalFooterFileName);
                     new NotificationDeliveryOrderSheet(application, workbook, kanataDispatchOrders, processResult.UnarrivedOrdersForThisWeek, FileNamesWorksheetNames.WorksheetNotificationDeliveryKanata, kanataDeliveryAdditionalFooter, DeliveryFilter, kanataDeliveryDayOfWeek).Create();
                 }
 
                 // write user cancelled orders
-                GenerateDispatchOrders(application, workbook, processResult.UserCancelledOrders, FileNamesWorksheetNames.WorksheetDispatchUserCancelled);
+                GenerateDispatchOrders(application, workbook, processResult.UserCancelledOrders, FileNamesWorksheetNames.WorksheetDispatchUserCancelled, lateArrivingMerchandisesForThisWeek);
 
                 // write seller cancelled orders
-                GenerateDispatchOrders(application, workbook, processResult.SellerCancelledOrders, FileNamesWorksheetNames.WorksheetDispatchSellerCancelled);
+                GenerateDispatchOrders(application, workbook, processResult.SellerCancelledOrders, FileNamesWorksheetNames.WorksheetDispatchSellerCancelled, lateArrivingMerchandisesForThisWeek);
 
                 // write cancelled orders
-                GenerateDispatchOrders(application, workbook, processResult.FinishedOrders, FileNamesWorksheetNames.WorksheetDispatchFinished);
+                GenerateDispatchOrders(application, workbook, processResult.FinishedOrders, FileNamesWorksheetNames.WorksheetDispatchFinished, lateArrivingMerchandisesForThisWeek);
 
 
                 // save the application  
@@ -175,10 +175,10 @@ namespace WpfOrderProcessor
             }
         }
 
-        private void GenerateDispatchOrders(Microsoft.Office.Interop.Excel.Application application, Workbook workbook, List<Order> orders, string sheetName)
+        private void GenerateDispatchOrders(Microsoft.Office.Interop.Excel.Application application, Workbook workbook, List<Order> orders, string sheetName, ImmutableHashSet<string> lateArrivingMerchandisesForThisWeek)
         {
             if (orders.Count > 0)
-                new DispatchOrderSheet(application, workbook, GetDispatchOrders(orders), sheetName, DeliveryFilter).Create();
+                new DispatchOrderSheet(application, workbook, GetDispatchOrders(orders), sheetName, DeliveryFilter, lateArrivingMerchandisesForThisWeek).Create();
         }
 
         private string GenerateFileName(string fileName)

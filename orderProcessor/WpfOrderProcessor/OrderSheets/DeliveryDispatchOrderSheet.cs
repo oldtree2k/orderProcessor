@@ -17,7 +17,7 @@ namespace WpfOrderProcessor
         private const int DeliveryFeeColumnIndex = MaxOrderSheetColumnIndex + 7;
         private const int DeliveryOrderColumnIndex = MaxOrderSheetColumnIndex + 8;
 
-        public DeliveryDispatchOrderSheet(Application application, Workbook workbook, IOrderedEnumerable<DispatchOrder> dispatchOrders, string worksheetName, string deliveryFilter) : base(application, workbook, dispatchOrders, worksheetName, deliveryFilter)
+        public DeliveryDispatchOrderSheet(Application application, Workbook workbook, IOrderedEnumerable<DispatchOrder> dispatchOrders, string worksheetName, string deliveryFilter, ImmutableHashSet<string> lateArrivingMerchandisesForThisWeek) : base(application, workbook, dispatchOrders, worksheetName, deliveryFilter, lateArrivingMerchandisesForThisWeek)
         {
         }
 
