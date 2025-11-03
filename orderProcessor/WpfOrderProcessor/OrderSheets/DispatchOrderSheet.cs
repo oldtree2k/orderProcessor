@@ -150,7 +150,8 @@ namespace WpfOrderProcessor
 
                         if (this.lateArrivingMerchandisesForThisWeek.Contains(order.MerchandiseName))
                         {
-                            worksheet.Rows[sheetRowIndex].EntireRow.Interior.Pattern = XlPattern.xlPatternLightHorizontal;
+                            //worksheet.Rows[sheetRowIndex].EntireRow.Interior.Pattern = XlPattern.xlPatternLightHorizontal;
+                            worksheet.Range[worksheet.Cells[sheetRowIndex, OrderMerchandiseNameColumnIndex], worksheet.Cells[sheetRowIndex, OrderAmountColumnIndex]].Interior.Pattern = XlPattern.xlPatternLightHorizontal;
                         }
 
                         sheetRowIndex++;
